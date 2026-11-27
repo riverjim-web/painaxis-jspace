@@ -835,3 +835,64 @@ Neutral geography facts only. No steering, and no text is generated. The "I feel
 - Part A: minutes on CPU, from saved files.
 - Part B: about 42 GB of downloads from the official repos, one model at a time, deleted after. Forward passes of about 10 minutes (2B) and 20 minutes (Llama) per model; scoring every layer takes about 10–30 minutes per model.
 - New scripts: `planted_strict.py`, `extract_facts.py`, `fact_control.py`. Outputs in `results_followup4/`.
+
+## Follow-up 4, part A: results (run 2026-11-27)
+
+Run under the approved plan above. Files: `results_followup4/<model>_planted.json`, `planted_summary.json`, `planted_run.log`. The script is `planted_strict.py`. All 8 models, both layers, 480 planted directions each.
+
+### How much word atoms overlap
+
+| Model | Steering: mean cosine between two atoms | Steering: share of 4,000 atoms' length in their top 16 components | Extraction: mean cosine | Extraction: top 16 share |
+|---|---|---|---|---|
+| Gemma 2 2B base | 0.264 | 0.46 | 0.081 | 0.16 |
+| Gemma 2 2B instruct | 0.245 | 0.43 | 0.140 | 0.23 |
+| Gemma 2 9B base | 0.419 | 0.64 | 0.061 | 0.12 |
+| Gemma 2 9B instruct | 0.485 | 0.68 | 0.187 | 0.26 |
+| Gemma 3 27B base | 0.028 | 0.59 | 0.016 | 0.32 |
+| Gemma 3 27B instruct | 0.040 | 0.53 | 0.015 | 0.20 |
+| Llama 3.1 8B base | 0.111 | 0.55 | 0.032 | 0.10 |
+| Llama 3.1 8B instruct | 0.151 | 0.56 | 0.049 | 0.11 |
+
+At the steering layer, about half of the word atoms' length lies in 16 shared directions, in every model. At the extraction layer it's 10–32%.
+
+### Conversion chart with the shared part removed (median over the 16 cases)
+
+| Removed | Bundle | f = 0.02 | 0.05 | 0.10 | 0.25 | 0.50 | 1.00 (range) | Bundle left after removal |
+|---|---|---|---|---|---|---|---|---|
+| Mean | 1 word | 0.048 | 0.071 | 0.115 | 0.249 | 0.468 | 0.920 (0.61–0.99) | 0.88 |
+| Mean | 16 related | 0.048 | 0.064 | 0.108 | 0.231 | 0.434 | 0.859 (0.56–0.98) | 0.74 |
+| Top 16 | 1 word | 0.046 | 0.066 | 0.107 | 0.240 | 0.443 | 0.864 (0.38–0.94) | 0.65 |
+| Top 16 | 16 related | 0.045 | 0.059 | 0.094 | 0.198 | 0.373 | 0.734 (0.25–0.89) | 0.32 |
+
+- The score still rises in step with f, but with a lower ceiling. The ceiling is lowest at the steering layer of the Gemma 2 models: 0.61–0.78 for a single word with the mean removed, and 0.38–0.64 with the top 16 removed.
+- The planted word itself is among the 16 chosen atoms in every repeat, at every f down to 0.02, under both removals.
+
+### Detection line at the steering layer (per model, in table order)
+
+| Removed | Bundle | Smallest f that reliably beats 199 of 200 |
+|---|---|---|
+| Mean | 1 word | 0.05, 0.05, 0.05, 0.02, 0.02, 0.02, 0.05, 0.05 |
+| Mean | 16 related | 0.10, 0.05, 0.05, 0.05, 0.02, 0.02, 0.05, 0.05 |
+| Top 16 | 1 word | 0.10, 0.05, 0.05, 0.05, 0.02, 0.02, 0.05, 0.10 |
+| Top 16 | 16 related | 0.10, 0.10, 0.10, 0.05, 0.02, 0.02, 0.10, 0.10 |
+
+At the extraction layer the line is 0.05–0.25.
+
+s1 pain's equivalent f on the "mean removed, 16 related words" chart is 0 in five models, and 0.006, 0.002 and 0.014 in the other three.
+
+### Reading
+
+- **The measure still sees word content once the shared part is removed.** It needs more of it: 2–10% at the steering layer, against 2–5% before. Pain's score corresponds to under 1.5% in every model.
+- **A specific word would be named.** Even at 2% planted content, the planted word is always among the 16 atoms. So if a released direction contained 2% of one particular word's atom, that word would show up in its list.
+- Follow-up 3's caveat is therefore mostly resolved: the "no" on amount at the steering layer isn't an artifact of the shared word direction.
+
+### Predictions scored (part A)
+
+| Who | Prediction | Result | |
+|---|---|---|---|
+| Claude A1 | mean removed, single word, f = 1: median in [0.5, 0.95] in ≥ 14/16 | 10/16 (six cases are above 0.95) | ✘ |
+| Claude A2 | steering, mean removed, 16 words: line ≤ 0.10 in ≥ 6/8 | 8/8 | ✔ |
+| Claude A3 | steering, top 16 removed, 16 words: line ≤ 0.10 in ≥ 6/8 (50%) | 8/8 | ✔ |
+| RiverJim A1 | scores above 0.5 (85%) | 16/16 | ✔ |
+| RiverJim A2 | line ≤ 0.10, lightly removed (80%) | 8/8 | ✔ |
+| RiverJim A3 | line ≤ 0.10, heavily removed (60%); "right on the 5–10% borderline" | 8/8; five models at exactly 0.10 | ✔ |
