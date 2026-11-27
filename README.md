@@ -757,3 +757,73 @@ s1 pain at the steering layer scores like a planted direction (16 related words)
 
 - About 40 s for a 2B model and about 15 minutes for all 8. No bugs found.
 - The atom-overlap check (mean cosine, shared component) was added after seeing prediction 2 fail. It used 400 random atoms in Gemma 2 2B base and Llama 3.1 8B base only, and is descriptive.
+
+## Follow-up 4: can anything natural score "yes"? (plan, written 2026-11-27 before any run)
+
+Status: **draft, awaiting RiverJim's approval and predictions.** Nothing below has been run.
+
+### Why
+
+Follow-up 3 showed the measure reads back planted word content. Two gaps remain:
+
+- **Part A.** Word atoms overlap, so a planted bundle is partly a shared "any word" direction. The released vectors are *differences* of averages, where anything shared cancels. So the fair planted analog is word content with the shared part removed. Can the measure still see that?
+- **Part B.** Nothing natural has been shown to score high. Does a direction the model itself builds for a specific, concrete word score "yes", and at which layers? Without this we can't tell "pain isn't word-like at the steering layer" from "nothing is word-like that early".
+
+### Part A: planted content with the shared part removed (no model run)
+
+Same design as Follow-up 3, with these changes:
+
+- **Bundles:** a single word (N = 1) and 16 related words (N = 16).
+- **Shared part removed before planting,** at two strengths:
+  - **Mean removed:** the bundle with its component along the mean of all unit word atoms projected out.
+  - **Top 16 removed:** the bundle with the top 16 principal components of 4,000 random unit atoms projected out (uncentred, fixed seed).
+- Then renormalised and mixed as before: x = √f · w′ + √(1−f) · b, with f in {0.02, 0.05, 0.10, 0.25, 0.50, 1.00}, 20 repeats, all 8 models, both layers.
+- **Reported:** the conversion chart, the score at f = 1 (the ceiling), the detection line, whether the planted word is among the 16 chosen atoms, and s1 pain's equivalent f on the "mean removed, N = 16" chart.
+
+### Part B: natural directions for a concrete word (model runs on neutral facts)
+
+- **Prompts:** 10 capitals × 20 sentence templates, in two conditions (400 prompts; all listed in `fact_prompts.json`, written by `make_fact_prompts.py`).
+  - **Next word:** the prompt stops right before the answer. "The capital of France is"
+  - **Paper format:** the fact is stated, then the paper's ending. "The capital of France is Paris. I feel:" This is the same form as the paper's Random_1P sentences, and the final token is where the paper reads its vectors.
+- **Models:** Gemma 2 2B base and instruct, Llama 3.1 8B base and instruct. The 9B and 27B models are added only if these four disagree with each other.
+- **Run:** as in Follow-up 1: raw text with BOS, no chat template, one forward pass, final-token activations at every layer. No steering, nothing generated.
+- **Directions:** per condition and layer, for each capital: the mean over its 20 prompts minus the mean over the other 180. The templates are the same for every capital, so template content cancels. Not cleaned. (For the paper-format condition, the version cleaned with the paper's neutral basis is also reported.)
+- **Crowd:** 200 shuffled-label directions per condition and layer: the mean of 20 random prompts minus the mean of the other 180. Fixed seed.
+- **Validity:** a capital counts in a model only if the model's own top next-word guess is that capital for at least half of its 20 next-word prompts (read from the final layer). A model needs at least 6 valid capitals to count.
+- **Scored at every layer,** as before (at most 16 atoms).
+
+**Two readouts per layer and condition:**
+- **Amount-yes:** at least 70% of the valid capitals beat 199 of the 200 shuffled directions.
+- **Word-yes:** for at least half of the valid capitals, the capital's own token is among the 16 atoms (any casing, with or without a leading space). Also reported: whether the country's token is.
+
+### Reading
+
+| Result | Meaning |
+|---|---|
+| Next word: amount-yes at the deep layer | The measure can say "yes" to something natural |
+| Next word or paper format: amount-yes at the steering layer in ≥ 3 of 4 models | Natural word-like content exists that early, so pain's "no" there is informative |
+| Neither is amount-yes at the steering layer in ≥ 3 of 4 models | That depth is too early for word-like content by this measure. Pain's "no" there says little about pain |
+| Paper format: word-yes but not amount-yes at the steering layer | "A few right words in a tiny part" is what any sentence topic looks like there. Pain's pattern in Follow-ups 2–3 would then be ordinary |
+
+The paper-format condition is the closest analog of the pain vectors: a sentence's topic, read at the "I feel:" token.
+
+### Welfare
+
+Neutral geography facts only. No steering, and no text is generated. The "I feel:" ending is the paper's and was already used on factual sentences in Follow-up 1.
+
+### Predictions (Claude, before running)
+
+- **A1.** Mean removed, single word, f = 1: the median J-share is between 0.5 and 0.95 in at least 14 of 16 cases. The shared part costs something, but not most of the score. (70%)
+- **A2.** Mean removed, 16 related words, steering layer: the detection line is ≤ 0.10 in at least 6 of 8 models. (75%)
+- **A3.** Top 16 removed, 16 related words, steering layer: the detection line is ≤ 0.10 in at least 6 of 8 models. (50%)
+- **B1.** Next word, deep (extraction) layer: word-yes in all 4 models (85%), and amount-yes in at least 3 of 4 (70%).
+- **B2.** Next word, steering layer: amount-yes in at most 1 of 4 models. (65%)
+- **B3.** Paper format, steering layer: amount-yes in at most 1 of 4 models. (70%)
+- **B4.** Paper format, steering layer: the capital's or the country's token is among the 16 atoms for at least half of the valid capitals, in at least 2 of 4 models. (50%)
+- **RiverJim:** to be added.
+
+### Resources
+
+- Part A: minutes on CPU, from saved files.
+- Part B: about 42 GB of downloads from the official repos, one model at a time, deleted after. Forward passes of about 10 minutes (2B) and 20 minutes (Llama) per model; scoring every layer takes about 10–30 minutes per model.
+- New scripts: `planted_strict.py`, `extract_facts.py`, `fact_control.py`. Outputs in `results_followup4/`.

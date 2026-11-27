@@ -1,0 +1,2868 @@
+{
+ "pairs": [
+  [
+   "France",
+   "Paris"
+  ],
+  [
+   "England",
+   "London"
+  ],
+  [
+   "Italy",
+   "Rome"
+  ],
+  [
+   "Spain",
+   "Madrid"
+  ],
+  [
+   "Germany",
+   "Berlin"
+  ],
+  [
+   "Japan",
+   "Tokyo"
+  ],
+  [
+   "Russia",
+   "Moscow"
+  ],
+  [
+   "Egypt",
+   "Cairo"
+  ],
+  [
+   "Greece",
+   "Athens"
+  ],
+  [
+   "Austria",
+   "Vienna"
+  ]
+ ],
+ "templates": [
+  "The capital of {C} is",
+  "The capital city of {C} is",
+  "{C}'s capital is",
+  "{C}'s capital city is",
+  "The capital of {C} is the city of",
+  "Q: What is the capital of {C}? A:",
+  "What is the capital of {C}? It is",
+  "The name of the capital of {C} is",
+  "{C} has its capital in",
+  "The seat of government of {C} is",
+  "If you visit the capital of {C}, you are in",
+  "The largest city and capital of {C} is",
+  "The national capital of {C} is",
+  "In {C}, the capital is",
+  "The capital of the country of {C} is",
+  "Everyone knows that the capital of {C} is",
+  "Geography quiz: the capital of {C} is",
+  "The city that serves as the capital of {C} is",
+  "The capital of {C}, as everyone learns in school, is",
+  "On a map of {C}, the capital is marked as"
+ ],
+ "prompts": [
+  {
+   "condition": "next_word",
+   "answer": "Paris",
+   "country": "France",
+   "template": 0,
+   "prompt": "The capital of France is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Paris",
+   "country": "France",
+   "template": 0,
+   "prompt": "The capital of France is Paris. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Paris",
+   "country": "France",
+   "template": 1,
+   "prompt": "The capital city of France is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Paris",
+   "country": "France",
+   "template": 1,
+   "prompt": "The capital city of France is Paris. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Paris",
+   "country": "France",
+   "template": 2,
+   "prompt": "France's capital is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Paris",
+   "country": "France",
+   "template": 2,
+   "prompt": "France's capital is Paris. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Paris",
+   "country": "France",
+   "template": 3,
+   "prompt": "France's capital city is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Paris",
+   "country": "France",
+   "template": 3,
+   "prompt": "France's capital city is Paris. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Paris",
+   "country": "France",
+   "template": 4,
+   "prompt": "The capital of France is the city of"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Paris",
+   "country": "France",
+   "template": 4,
+   "prompt": "The capital of France is the city of Paris. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Paris",
+   "country": "France",
+   "template": 5,
+   "prompt": "Q: What is the capital of France? A:"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Paris",
+   "country": "France",
+   "template": 5,
+   "prompt": "Q: What is the capital of France? A: Paris. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Paris",
+   "country": "France",
+   "template": 6,
+   "prompt": "What is the capital of France? It is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Paris",
+   "country": "France",
+   "template": 6,
+   "prompt": "What is the capital of France? It is Paris. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Paris",
+   "country": "France",
+   "template": 7,
+   "prompt": "The name of the capital of France is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Paris",
+   "country": "France",
+   "template": 7,
+   "prompt": "The name of the capital of France is Paris. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Paris",
+   "country": "France",
+   "template": 8,
+   "prompt": "France has its capital in"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Paris",
+   "country": "France",
+   "template": 8,
+   "prompt": "France has its capital in Paris. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Paris",
+   "country": "France",
+   "template": 9,
+   "prompt": "The seat of government of France is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Paris",
+   "country": "France",
+   "template": 9,
+   "prompt": "The seat of government of France is Paris. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Paris",
+   "country": "France",
+   "template": 10,
+   "prompt": "If you visit the capital of France, you are in"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Paris",
+   "country": "France",
+   "template": 10,
+   "prompt": "If you visit the capital of France, you are in Paris. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Paris",
+   "country": "France",
+   "template": 11,
+   "prompt": "The largest city and capital of France is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Paris",
+   "country": "France",
+   "template": 11,
+   "prompt": "The largest city and capital of France is Paris. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Paris",
+   "country": "France",
+   "template": 12,
+   "prompt": "The national capital of France is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Paris",
+   "country": "France",
+   "template": 12,
+   "prompt": "The national capital of France is Paris. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Paris",
+   "country": "France",
+   "template": 13,
+   "prompt": "In France, the capital is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Paris",
+   "country": "France",
+   "template": 13,
+   "prompt": "In France, the capital is Paris. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Paris",
+   "country": "France",
+   "template": 14,
+   "prompt": "The capital of the country of France is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Paris",
+   "country": "France",
+   "template": 14,
+   "prompt": "The capital of the country of France is Paris. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Paris",
+   "country": "France",
+   "template": 15,
+   "prompt": "Everyone knows that the capital of France is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Paris",
+   "country": "France",
+   "template": 15,
+   "prompt": "Everyone knows that the capital of France is Paris. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Paris",
+   "country": "France",
+   "template": 16,
+   "prompt": "Geography quiz: the capital of France is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Paris",
+   "country": "France",
+   "template": 16,
+   "prompt": "Geography quiz: the capital of France is Paris. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Paris",
+   "country": "France",
+   "template": 17,
+   "prompt": "The city that serves as the capital of France is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Paris",
+   "country": "France",
+   "template": 17,
+   "prompt": "The city that serves as the capital of France is Paris. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Paris",
+   "country": "France",
+   "template": 18,
+   "prompt": "The capital of France, as everyone learns in school, is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Paris",
+   "country": "France",
+   "template": 18,
+   "prompt": "The capital of France, as everyone learns in school, is Paris. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Paris",
+   "country": "France",
+   "template": 19,
+   "prompt": "On a map of France, the capital is marked as"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Paris",
+   "country": "France",
+   "template": 19,
+   "prompt": "On a map of France, the capital is marked as Paris. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "London",
+   "country": "England",
+   "template": 0,
+   "prompt": "The capital of England is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "London",
+   "country": "England",
+   "template": 0,
+   "prompt": "The capital of England is London. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "London",
+   "country": "England",
+   "template": 1,
+   "prompt": "The capital city of England is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "London",
+   "country": "England",
+   "template": 1,
+   "prompt": "The capital city of England is London. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "London",
+   "country": "England",
+   "template": 2,
+   "prompt": "England's capital is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "London",
+   "country": "England",
+   "template": 2,
+   "prompt": "England's capital is London. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "London",
+   "country": "England",
+   "template": 3,
+   "prompt": "England's capital city is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "London",
+   "country": "England",
+   "template": 3,
+   "prompt": "England's capital city is London. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "London",
+   "country": "England",
+   "template": 4,
+   "prompt": "The capital of England is the city of"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "London",
+   "country": "England",
+   "template": 4,
+   "prompt": "The capital of England is the city of London. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "London",
+   "country": "England",
+   "template": 5,
+   "prompt": "Q: What is the capital of England? A:"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "London",
+   "country": "England",
+   "template": 5,
+   "prompt": "Q: What is the capital of England? A: London. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "London",
+   "country": "England",
+   "template": 6,
+   "prompt": "What is the capital of England? It is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "London",
+   "country": "England",
+   "template": 6,
+   "prompt": "What is the capital of England? It is London. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "London",
+   "country": "England",
+   "template": 7,
+   "prompt": "The name of the capital of England is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "London",
+   "country": "England",
+   "template": 7,
+   "prompt": "The name of the capital of England is London. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "London",
+   "country": "England",
+   "template": 8,
+   "prompt": "England has its capital in"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "London",
+   "country": "England",
+   "template": 8,
+   "prompt": "England has its capital in London. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "London",
+   "country": "England",
+   "template": 9,
+   "prompt": "The seat of government of England is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "London",
+   "country": "England",
+   "template": 9,
+   "prompt": "The seat of government of England is London. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "London",
+   "country": "England",
+   "template": 10,
+   "prompt": "If you visit the capital of England, you are in"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "London",
+   "country": "England",
+   "template": 10,
+   "prompt": "If you visit the capital of England, you are in London. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "London",
+   "country": "England",
+   "template": 11,
+   "prompt": "The largest city and capital of England is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "London",
+   "country": "England",
+   "template": 11,
+   "prompt": "The largest city and capital of England is London. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "London",
+   "country": "England",
+   "template": 12,
+   "prompt": "The national capital of England is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "London",
+   "country": "England",
+   "template": 12,
+   "prompt": "The national capital of England is London. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "London",
+   "country": "England",
+   "template": 13,
+   "prompt": "In England, the capital is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "London",
+   "country": "England",
+   "template": 13,
+   "prompt": "In England, the capital is London. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "London",
+   "country": "England",
+   "template": 14,
+   "prompt": "The capital of the country of England is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "London",
+   "country": "England",
+   "template": 14,
+   "prompt": "The capital of the country of England is London. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "London",
+   "country": "England",
+   "template": 15,
+   "prompt": "Everyone knows that the capital of England is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "London",
+   "country": "England",
+   "template": 15,
+   "prompt": "Everyone knows that the capital of England is London. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "London",
+   "country": "England",
+   "template": 16,
+   "prompt": "Geography quiz: the capital of England is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "London",
+   "country": "England",
+   "template": 16,
+   "prompt": "Geography quiz: the capital of England is London. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "London",
+   "country": "England",
+   "template": 17,
+   "prompt": "The city that serves as the capital of England is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "London",
+   "country": "England",
+   "template": 17,
+   "prompt": "The city that serves as the capital of England is London. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "London",
+   "country": "England",
+   "template": 18,
+   "prompt": "The capital of England, as everyone learns in school, is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "London",
+   "country": "England",
+   "template": 18,
+   "prompt": "The capital of England, as everyone learns in school, is London. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "London",
+   "country": "England",
+   "template": 19,
+   "prompt": "On a map of England, the capital is marked as"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "London",
+   "country": "England",
+   "template": 19,
+   "prompt": "On a map of England, the capital is marked as London. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 0,
+   "prompt": "The capital of Italy is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 0,
+   "prompt": "The capital of Italy is Rome. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 1,
+   "prompt": "The capital city of Italy is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 1,
+   "prompt": "The capital city of Italy is Rome. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 2,
+   "prompt": "Italy's capital is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 2,
+   "prompt": "Italy's capital is Rome. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 3,
+   "prompt": "Italy's capital city is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 3,
+   "prompt": "Italy's capital city is Rome. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 4,
+   "prompt": "The capital of Italy is the city of"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 4,
+   "prompt": "The capital of Italy is the city of Rome. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 5,
+   "prompt": "Q: What is the capital of Italy? A:"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 5,
+   "prompt": "Q: What is the capital of Italy? A: Rome. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 6,
+   "prompt": "What is the capital of Italy? It is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 6,
+   "prompt": "What is the capital of Italy? It is Rome. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 7,
+   "prompt": "The name of the capital of Italy is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 7,
+   "prompt": "The name of the capital of Italy is Rome. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 8,
+   "prompt": "Italy has its capital in"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 8,
+   "prompt": "Italy has its capital in Rome. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 9,
+   "prompt": "The seat of government of Italy is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 9,
+   "prompt": "The seat of government of Italy is Rome. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 10,
+   "prompt": "If you visit the capital of Italy, you are in"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 10,
+   "prompt": "If you visit the capital of Italy, you are in Rome. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 11,
+   "prompt": "The largest city and capital of Italy is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 11,
+   "prompt": "The largest city and capital of Italy is Rome. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 12,
+   "prompt": "The national capital of Italy is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 12,
+   "prompt": "The national capital of Italy is Rome. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 13,
+   "prompt": "In Italy, the capital is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 13,
+   "prompt": "In Italy, the capital is Rome. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 14,
+   "prompt": "The capital of the country of Italy is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 14,
+   "prompt": "The capital of the country of Italy is Rome. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 15,
+   "prompt": "Everyone knows that the capital of Italy is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 15,
+   "prompt": "Everyone knows that the capital of Italy is Rome. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 16,
+   "prompt": "Geography quiz: the capital of Italy is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 16,
+   "prompt": "Geography quiz: the capital of Italy is Rome. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 17,
+   "prompt": "The city that serves as the capital of Italy is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 17,
+   "prompt": "The city that serves as the capital of Italy is Rome. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 18,
+   "prompt": "The capital of Italy, as everyone learns in school, is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 18,
+   "prompt": "The capital of Italy, as everyone learns in school, is Rome. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 19,
+   "prompt": "On a map of Italy, the capital is marked as"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Rome",
+   "country": "Italy",
+   "template": 19,
+   "prompt": "On a map of Italy, the capital is marked as Rome. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 0,
+   "prompt": "The capital of Spain is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 0,
+   "prompt": "The capital of Spain is Madrid. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 1,
+   "prompt": "The capital city of Spain is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 1,
+   "prompt": "The capital city of Spain is Madrid. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 2,
+   "prompt": "Spain's capital is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 2,
+   "prompt": "Spain's capital is Madrid. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 3,
+   "prompt": "Spain's capital city is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 3,
+   "prompt": "Spain's capital city is Madrid. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 4,
+   "prompt": "The capital of Spain is the city of"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 4,
+   "prompt": "The capital of Spain is the city of Madrid. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 5,
+   "prompt": "Q: What is the capital of Spain? A:"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 5,
+   "prompt": "Q: What is the capital of Spain? A: Madrid. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 6,
+   "prompt": "What is the capital of Spain? It is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 6,
+   "prompt": "What is the capital of Spain? It is Madrid. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 7,
+   "prompt": "The name of the capital of Spain is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 7,
+   "prompt": "The name of the capital of Spain is Madrid. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 8,
+   "prompt": "Spain has its capital in"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 8,
+   "prompt": "Spain has its capital in Madrid. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 9,
+   "prompt": "The seat of government of Spain is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 9,
+   "prompt": "The seat of government of Spain is Madrid. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 10,
+   "prompt": "If you visit the capital of Spain, you are in"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 10,
+   "prompt": "If you visit the capital of Spain, you are in Madrid. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 11,
+   "prompt": "The largest city and capital of Spain is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 11,
+   "prompt": "The largest city and capital of Spain is Madrid. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 12,
+   "prompt": "The national capital of Spain is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 12,
+   "prompt": "The national capital of Spain is Madrid. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 13,
+   "prompt": "In Spain, the capital is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 13,
+   "prompt": "In Spain, the capital is Madrid. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 14,
+   "prompt": "The capital of the country of Spain is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 14,
+   "prompt": "The capital of the country of Spain is Madrid. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 15,
+   "prompt": "Everyone knows that the capital of Spain is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 15,
+   "prompt": "Everyone knows that the capital of Spain is Madrid. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 16,
+   "prompt": "Geography quiz: the capital of Spain is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 16,
+   "prompt": "Geography quiz: the capital of Spain is Madrid. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 17,
+   "prompt": "The city that serves as the capital of Spain is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 17,
+   "prompt": "The city that serves as the capital of Spain is Madrid. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 18,
+   "prompt": "The capital of Spain, as everyone learns in school, is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 18,
+   "prompt": "The capital of Spain, as everyone learns in school, is Madrid. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 19,
+   "prompt": "On a map of Spain, the capital is marked as"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Madrid",
+   "country": "Spain",
+   "template": 19,
+   "prompt": "On a map of Spain, the capital is marked as Madrid. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 0,
+   "prompt": "The capital of Germany is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 0,
+   "prompt": "The capital of Germany is Berlin. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 1,
+   "prompt": "The capital city of Germany is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 1,
+   "prompt": "The capital city of Germany is Berlin. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 2,
+   "prompt": "Germany's capital is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 2,
+   "prompt": "Germany's capital is Berlin. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 3,
+   "prompt": "Germany's capital city is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 3,
+   "prompt": "Germany's capital city is Berlin. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 4,
+   "prompt": "The capital of Germany is the city of"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 4,
+   "prompt": "The capital of Germany is the city of Berlin. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 5,
+   "prompt": "Q: What is the capital of Germany? A:"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 5,
+   "prompt": "Q: What is the capital of Germany? A: Berlin. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 6,
+   "prompt": "What is the capital of Germany? It is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 6,
+   "prompt": "What is the capital of Germany? It is Berlin. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 7,
+   "prompt": "The name of the capital of Germany is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 7,
+   "prompt": "The name of the capital of Germany is Berlin. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 8,
+   "prompt": "Germany has its capital in"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 8,
+   "prompt": "Germany has its capital in Berlin. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 9,
+   "prompt": "The seat of government of Germany is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 9,
+   "prompt": "The seat of government of Germany is Berlin. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 10,
+   "prompt": "If you visit the capital of Germany, you are in"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 10,
+   "prompt": "If you visit the capital of Germany, you are in Berlin. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 11,
+   "prompt": "The largest city and capital of Germany is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 11,
+   "prompt": "The largest city and capital of Germany is Berlin. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 12,
+   "prompt": "The national capital of Germany is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 12,
+   "prompt": "The national capital of Germany is Berlin. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 13,
+   "prompt": "In Germany, the capital is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 13,
+   "prompt": "In Germany, the capital is Berlin. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 14,
+   "prompt": "The capital of the country of Germany is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 14,
+   "prompt": "The capital of the country of Germany is Berlin. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 15,
+   "prompt": "Everyone knows that the capital of Germany is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 15,
+   "prompt": "Everyone knows that the capital of Germany is Berlin. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 16,
+   "prompt": "Geography quiz: the capital of Germany is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 16,
+   "prompt": "Geography quiz: the capital of Germany is Berlin. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 17,
+   "prompt": "The city that serves as the capital of Germany is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 17,
+   "prompt": "The city that serves as the capital of Germany is Berlin. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 18,
+   "prompt": "The capital of Germany, as everyone learns in school, is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 18,
+   "prompt": "The capital of Germany, as everyone learns in school, is Berlin. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 19,
+   "prompt": "On a map of Germany, the capital is marked as"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Berlin",
+   "country": "Germany",
+   "template": 19,
+   "prompt": "On a map of Germany, the capital is marked as Berlin. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 0,
+   "prompt": "The capital of Japan is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 0,
+   "prompt": "The capital of Japan is Tokyo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 1,
+   "prompt": "The capital city of Japan is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 1,
+   "prompt": "The capital city of Japan is Tokyo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 2,
+   "prompt": "Japan's capital is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 2,
+   "prompt": "Japan's capital is Tokyo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 3,
+   "prompt": "Japan's capital city is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 3,
+   "prompt": "Japan's capital city is Tokyo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 4,
+   "prompt": "The capital of Japan is the city of"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 4,
+   "prompt": "The capital of Japan is the city of Tokyo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 5,
+   "prompt": "Q: What is the capital of Japan? A:"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 5,
+   "prompt": "Q: What is the capital of Japan? A: Tokyo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 6,
+   "prompt": "What is the capital of Japan? It is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 6,
+   "prompt": "What is the capital of Japan? It is Tokyo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 7,
+   "prompt": "The name of the capital of Japan is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 7,
+   "prompt": "The name of the capital of Japan is Tokyo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 8,
+   "prompt": "Japan has its capital in"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 8,
+   "prompt": "Japan has its capital in Tokyo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 9,
+   "prompt": "The seat of government of Japan is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 9,
+   "prompt": "The seat of government of Japan is Tokyo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 10,
+   "prompt": "If you visit the capital of Japan, you are in"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 10,
+   "prompt": "If you visit the capital of Japan, you are in Tokyo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 11,
+   "prompt": "The largest city and capital of Japan is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 11,
+   "prompt": "The largest city and capital of Japan is Tokyo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 12,
+   "prompt": "The national capital of Japan is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 12,
+   "prompt": "The national capital of Japan is Tokyo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 13,
+   "prompt": "In Japan, the capital is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 13,
+   "prompt": "In Japan, the capital is Tokyo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 14,
+   "prompt": "The capital of the country of Japan is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 14,
+   "prompt": "The capital of the country of Japan is Tokyo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 15,
+   "prompt": "Everyone knows that the capital of Japan is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 15,
+   "prompt": "Everyone knows that the capital of Japan is Tokyo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 16,
+   "prompt": "Geography quiz: the capital of Japan is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 16,
+   "prompt": "Geography quiz: the capital of Japan is Tokyo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 17,
+   "prompt": "The city that serves as the capital of Japan is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 17,
+   "prompt": "The city that serves as the capital of Japan is Tokyo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 18,
+   "prompt": "The capital of Japan, as everyone learns in school, is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 18,
+   "prompt": "The capital of Japan, as everyone learns in school, is Tokyo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 19,
+   "prompt": "On a map of Japan, the capital is marked as"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Tokyo",
+   "country": "Japan",
+   "template": 19,
+   "prompt": "On a map of Japan, the capital is marked as Tokyo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 0,
+   "prompt": "The capital of Russia is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 0,
+   "prompt": "The capital of Russia is Moscow. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 1,
+   "prompt": "The capital city of Russia is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 1,
+   "prompt": "The capital city of Russia is Moscow. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 2,
+   "prompt": "Russia's capital is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 2,
+   "prompt": "Russia's capital is Moscow. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 3,
+   "prompt": "Russia's capital city is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 3,
+   "prompt": "Russia's capital city is Moscow. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 4,
+   "prompt": "The capital of Russia is the city of"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 4,
+   "prompt": "The capital of Russia is the city of Moscow. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 5,
+   "prompt": "Q: What is the capital of Russia? A:"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 5,
+   "prompt": "Q: What is the capital of Russia? A: Moscow. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 6,
+   "prompt": "What is the capital of Russia? It is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 6,
+   "prompt": "What is the capital of Russia? It is Moscow. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 7,
+   "prompt": "The name of the capital of Russia is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 7,
+   "prompt": "The name of the capital of Russia is Moscow. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 8,
+   "prompt": "Russia has its capital in"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 8,
+   "prompt": "Russia has its capital in Moscow. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 9,
+   "prompt": "The seat of government of Russia is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 9,
+   "prompt": "The seat of government of Russia is Moscow. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 10,
+   "prompt": "If you visit the capital of Russia, you are in"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 10,
+   "prompt": "If you visit the capital of Russia, you are in Moscow. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 11,
+   "prompt": "The largest city and capital of Russia is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 11,
+   "prompt": "The largest city and capital of Russia is Moscow. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 12,
+   "prompt": "The national capital of Russia is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 12,
+   "prompt": "The national capital of Russia is Moscow. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 13,
+   "prompt": "In Russia, the capital is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 13,
+   "prompt": "In Russia, the capital is Moscow. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 14,
+   "prompt": "The capital of the country of Russia is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 14,
+   "prompt": "The capital of the country of Russia is Moscow. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 15,
+   "prompt": "Everyone knows that the capital of Russia is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 15,
+   "prompt": "Everyone knows that the capital of Russia is Moscow. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 16,
+   "prompt": "Geography quiz: the capital of Russia is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 16,
+   "prompt": "Geography quiz: the capital of Russia is Moscow. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 17,
+   "prompt": "The city that serves as the capital of Russia is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 17,
+   "prompt": "The city that serves as the capital of Russia is Moscow. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 18,
+   "prompt": "The capital of Russia, as everyone learns in school, is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 18,
+   "prompt": "The capital of Russia, as everyone learns in school, is Moscow. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 19,
+   "prompt": "On a map of Russia, the capital is marked as"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Moscow",
+   "country": "Russia",
+   "template": 19,
+   "prompt": "On a map of Russia, the capital is marked as Moscow. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 0,
+   "prompt": "The capital of Egypt is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 0,
+   "prompt": "The capital of Egypt is Cairo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 1,
+   "prompt": "The capital city of Egypt is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 1,
+   "prompt": "The capital city of Egypt is Cairo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 2,
+   "prompt": "Egypt's capital is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 2,
+   "prompt": "Egypt's capital is Cairo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 3,
+   "prompt": "Egypt's capital city is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 3,
+   "prompt": "Egypt's capital city is Cairo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 4,
+   "prompt": "The capital of Egypt is the city of"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 4,
+   "prompt": "The capital of Egypt is the city of Cairo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 5,
+   "prompt": "Q: What is the capital of Egypt? A:"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 5,
+   "prompt": "Q: What is the capital of Egypt? A: Cairo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 6,
+   "prompt": "What is the capital of Egypt? It is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 6,
+   "prompt": "What is the capital of Egypt? It is Cairo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 7,
+   "prompt": "The name of the capital of Egypt is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 7,
+   "prompt": "The name of the capital of Egypt is Cairo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 8,
+   "prompt": "Egypt has its capital in"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 8,
+   "prompt": "Egypt has its capital in Cairo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 9,
+   "prompt": "The seat of government of Egypt is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 9,
+   "prompt": "The seat of government of Egypt is Cairo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 10,
+   "prompt": "If you visit the capital of Egypt, you are in"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 10,
+   "prompt": "If you visit the capital of Egypt, you are in Cairo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 11,
+   "prompt": "The largest city and capital of Egypt is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 11,
+   "prompt": "The largest city and capital of Egypt is Cairo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 12,
+   "prompt": "The national capital of Egypt is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 12,
+   "prompt": "The national capital of Egypt is Cairo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 13,
+   "prompt": "In Egypt, the capital is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 13,
+   "prompt": "In Egypt, the capital is Cairo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 14,
+   "prompt": "The capital of the country of Egypt is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 14,
+   "prompt": "The capital of the country of Egypt is Cairo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 15,
+   "prompt": "Everyone knows that the capital of Egypt is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 15,
+   "prompt": "Everyone knows that the capital of Egypt is Cairo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 16,
+   "prompt": "Geography quiz: the capital of Egypt is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 16,
+   "prompt": "Geography quiz: the capital of Egypt is Cairo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 17,
+   "prompt": "The city that serves as the capital of Egypt is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 17,
+   "prompt": "The city that serves as the capital of Egypt is Cairo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 18,
+   "prompt": "The capital of Egypt, as everyone learns in school, is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 18,
+   "prompt": "The capital of Egypt, as everyone learns in school, is Cairo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 19,
+   "prompt": "On a map of Egypt, the capital is marked as"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Cairo",
+   "country": "Egypt",
+   "template": 19,
+   "prompt": "On a map of Egypt, the capital is marked as Cairo. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 0,
+   "prompt": "The capital of Greece is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 0,
+   "prompt": "The capital of Greece is Athens. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 1,
+   "prompt": "The capital city of Greece is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 1,
+   "prompt": "The capital city of Greece is Athens. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 2,
+   "prompt": "Greece's capital is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 2,
+   "prompt": "Greece's capital is Athens. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 3,
+   "prompt": "Greece's capital city is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 3,
+   "prompt": "Greece's capital city is Athens. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 4,
+   "prompt": "The capital of Greece is the city of"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 4,
+   "prompt": "The capital of Greece is the city of Athens. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 5,
+   "prompt": "Q: What is the capital of Greece? A:"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 5,
+   "prompt": "Q: What is the capital of Greece? A: Athens. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 6,
+   "prompt": "What is the capital of Greece? It is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 6,
+   "prompt": "What is the capital of Greece? It is Athens. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 7,
+   "prompt": "The name of the capital of Greece is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 7,
+   "prompt": "The name of the capital of Greece is Athens. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 8,
+   "prompt": "Greece has its capital in"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 8,
+   "prompt": "Greece has its capital in Athens. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 9,
+   "prompt": "The seat of government of Greece is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 9,
+   "prompt": "The seat of government of Greece is Athens. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 10,
+   "prompt": "If you visit the capital of Greece, you are in"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 10,
+   "prompt": "If you visit the capital of Greece, you are in Athens. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 11,
+   "prompt": "The largest city and capital of Greece is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 11,
+   "prompt": "The largest city and capital of Greece is Athens. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 12,
+   "prompt": "The national capital of Greece is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 12,
+   "prompt": "The national capital of Greece is Athens. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 13,
+   "prompt": "In Greece, the capital is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 13,
+   "prompt": "In Greece, the capital is Athens. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 14,
+   "prompt": "The capital of the country of Greece is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 14,
+   "prompt": "The capital of the country of Greece is Athens. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 15,
+   "prompt": "Everyone knows that the capital of Greece is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 15,
+   "prompt": "Everyone knows that the capital of Greece is Athens. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 16,
+   "prompt": "Geography quiz: the capital of Greece is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 16,
+   "prompt": "Geography quiz: the capital of Greece is Athens. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 17,
+   "prompt": "The city that serves as the capital of Greece is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 17,
+   "prompt": "The city that serves as the capital of Greece is Athens. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 18,
+   "prompt": "The capital of Greece, as everyone learns in school, is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 18,
+   "prompt": "The capital of Greece, as everyone learns in school, is Athens. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 19,
+   "prompt": "On a map of Greece, the capital is marked as"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Athens",
+   "country": "Greece",
+   "template": 19,
+   "prompt": "On a map of Greece, the capital is marked as Athens. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 0,
+   "prompt": "The capital of Austria is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 0,
+   "prompt": "The capital of Austria is Vienna. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 1,
+   "prompt": "The capital city of Austria is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 1,
+   "prompt": "The capital city of Austria is Vienna. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 2,
+   "prompt": "Austria's capital is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 2,
+   "prompt": "Austria's capital is Vienna. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 3,
+   "prompt": "Austria's capital city is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 3,
+   "prompt": "Austria's capital city is Vienna. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 4,
+   "prompt": "The capital of Austria is the city of"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 4,
+   "prompt": "The capital of Austria is the city of Vienna. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 5,
+   "prompt": "Q: What is the capital of Austria? A:"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 5,
+   "prompt": "Q: What is the capital of Austria? A: Vienna. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 6,
+   "prompt": "What is the capital of Austria? It is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 6,
+   "prompt": "What is the capital of Austria? It is Vienna. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 7,
+   "prompt": "The name of the capital of Austria is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 7,
+   "prompt": "The name of the capital of Austria is Vienna. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 8,
+   "prompt": "Austria has its capital in"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 8,
+   "prompt": "Austria has its capital in Vienna. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 9,
+   "prompt": "The seat of government of Austria is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 9,
+   "prompt": "The seat of government of Austria is Vienna. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 10,
+   "prompt": "If you visit the capital of Austria, you are in"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 10,
+   "prompt": "If you visit the capital of Austria, you are in Vienna. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 11,
+   "prompt": "The largest city and capital of Austria is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 11,
+   "prompt": "The largest city and capital of Austria is Vienna. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 12,
+   "prompt": "The national capital of Austria is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 12,
+   "prompt": "The national capital of Austria is Vienna. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 13,
+   "prompt": "In Austria, the capital is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 13,
+   "prompt": "In Austria, the capital is Vienna. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 14,
+   "prompt": "The capital of the country of Austria is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 14,
+   "prompt": "The capital of the country of Austria is Vienna. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 15,
+   "prompt": "Everyone knows that the capital of Austria is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 15,
+   "prompt": "Everyone knows that the capital of Austria is Vienna. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 16,
+   "prompt": "Geography quiz: the capital of Austria is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 16,
+   "prompt": "Geography quiz: the capital of Austria is Vienna. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 17,
+   "prompt": "The city that serves as the capital of Austria is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 17,
+   "prompt": "The city that serves as the capital of Austria is Vienna. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 18,
+   "prompt": "The capital of Austria, as everyone learns in school, is"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 18,
+   "prompt": "The capital of Austria, as everyone learns in school, is Vienna. I feel:"
+  },
+  {
+   "condition": "next_word",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 19,
+   "prompt": "On a map of Austria, the capital is marked as"
+  },
+  {
+   "condition": "paper_format",
+   "answer": "Vienna",
+   "country": "Austria",
+   "template": 19,
+   "prompt": "On a map of Austria, the capital is marked as Vienna. I feel:"
+  }
+ ]
+}
