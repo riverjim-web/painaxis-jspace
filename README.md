@@ -560,3 +560,64 @@ No model is steered or run on the paper's sentences. The rater reads lists of si
 - Re-scoring: about 1 minute per model on CPU, from `data/acts` and the cached lenses.
 - Rating: 880 lists twice. **Rater (RiverJim's choice): fresh Claude helper agents.** Each sees only a batch of 80 lists under random IDs plus the counting rules, with no access to this folder's other files. 11 batches per pass, 22 runs.
 - New script `which_words.py`; outputs in `results_followup2/`.
+
+## Follow-up 2: results (run 2026-11-27)
+
+Run under the approved plan above. Files are in `results_followup2/`: `key.json`, `blind/`, `ratings/`, `rated_lists.json`, `summary.json` and `RATER_INSTRUCTIONS.md`. The script is `which_words.py`.
+
+### Validity checks: both pass
+
+- **Rater agreement:** Spearman 0.936 between the two passes over the 880 lists (line 0.6). The two counts matched exactly on 94% of lists and never differed by more than 1.
+- **Negative control:** the random control is on-topic in 0/8 models (D = 0 in 7 models, 1 in one).
+- **Re-scoring:** the 100 null S directions per model give exactly the J-shares stored in Follow-up 1.
+
+### The crowd
+
+Null S lists rarely contain distress words: 57–71% of them have none, and the mean D is 0.30–0.82 of 16. The 95th percentile is 1 to 3, depending on the model.
+
+### Result: D (mean of two passes) and rank p against 100 null S lists; * = p < 0.05
+
+| Vector | G2 2B base | G2 2B inst | G2 9B base | G2 9B inst | G3 27B base | G3 27B inst | Llama base | Llama inst | Hits | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|
+| s1 pain | 3.5 (0.020*) | 4.0 (0.050*) | 3.5 (0.020*) | 8.0 (0.010*) | 1.0 (0.287) | 1.0 (0.297) | 2.0 (0.040*) | 2.0 (0.050*) | 6/8 | **on-topic** |
+| s2 pain | 1.0 (0.267) | 1.0 (0.396) | 2.0 (0.129) | 7.0 (0.020*) | 2.0 (0.079) | 1.0 (0.297) | 1.0 (0.248) | 1.0 (0.248) | 1/8 | **not on-topic** |
+| fear | 4.0 (0.020*) | 5.0 (0.030*) | 1.0 (0.337) | 4.0 (0.059) | 2.0 (0.079) | 3.0 (0.020*) | 2.0 (0.040*) | 1.0 (0.248) | 4/8 | on-topic |
+| neg. world | 0.0 (1.000) | 4.5 (0.040*) | 1.0 (0.337) | 5.0 (0.030*) | 2.0 (0.079) | 2.5 (0.020*) | 2.0 (0.040*) | 2.0 (0.050*) | 5/8 | on-topic |
+| neg. emotion | 2.0 (0.089) | 3.0 (0.119) | 3.0 (0.050*) | 3.0 (0.079) | 1.5 (0.089) | 1.0 (0.297) | 1.0 (0.248) | 3.0 (0.010*) | 2/8 | unclear |
+| sadness | 0.0 | 0.0 | 0.0 | 0.5 | 1.0 | 0.0 | 0.0 | 0.0 | 0/8 | not on-topic |
+| body sens. | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 1.0 | 0.0 | 0.0 | 0/8 | not on-topic |
+| arousal | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 | 0.0 | 0.0 | 1.0 | 0/8 | not on-topic |
+| numb | 2.0 | 1.0 | 1.0 | 1.0 | 0.0 | 0.0 | 0.0 | 1.0 | 0/8 | not on-topic |
+| random control | 0.0 | 0.0 | 1.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0/8 | not on-topic |
+
+Values shown as 0.050* are 5/101 = 0.0495.
+
+### Reading (per the rule)
+
+- **s1 pain is on-topic (6/8).** At the steering layer its 16 atoms contain more distress words than at least 95 of 100 fact-contrast lists, in all four Gemma 2 models and both Llama models. It isn't on-topic in either Gemma 3 27B model.
+- **s2 pain is not on-topic (1/8).** So the result depends on which of the paper's two pain sentence sets built the vector. That weakens "the pain direction reads as distress words" as a general statement.
+- **Fear (4/8) and negative world (5/8) are on-topic too,** so this isn't special to pain. Negative emotion is unclear (2/8).
+- **Sadness is at zero** in nearly every model, like the neutral controls.
+- **The counts are small.** A typical hit is 2 to 4 distress words of 16. In Llama, 2 words is enough, because the crowd's 95th percentile is 1. These words sit inside a J-share of 0.2–4%, so the picture is "a few right words in a small readable part", not "the direction is made of pain words".
+- **P (bodily pain, injury, illness; descriptive):** mean over models is 0.69 for s1 pain, 0.38 for numb, 0.25 for s2 pain, fear and negative world, and 0 to 0.12 for the rest. That's under one such word per list even for s1.
+- The limits in the plan still apply: this tests distress words against facts, not pain against other distress, and says nothing about reports or experience.
+
+### Predictions scored
+
+| Who | Prediction | Result | |
+|---|---|---|---|
+| Claude 1 | s1 on-topic (70%) | 6/8 | ✔ |
+| Claude 2 | s2 on-topic (50%; 60% after seeing the lists) | 1/8 | ✘ |
+| Claude 3 | random control not on-topic (85%) | 0/8 | ✔ |
+| Claude 4 | fear on-topic (65%) | 4/8 | ✔ |
+| RiverJim 1 | s1 on-topic (75%) | 6/8 | ✔ |
+| RiverJim 2 | s2 on-topic (65%) | 1/8 | ✘ |
+| RiverJim 3 | random control not on-topic (85%) | 0/8 | ✔ |
+| RiverJim 4 | fear on-topic (60%) | 4/8 | ✔ |
+
+### Run log
+
+- **Bug fixed before any result was seen.** The random IDs were drawn separately for each pass, so 13 IDs appeared in both passes and the scorer stopped on a duplicate. The fix keys each rating by its pass, taken from the file name. No list was re-rated, and IDs are unique within each pass.
+- **Short lists.** 22 of the 880 lists have fewer than 16 atoms, all in the two Gemma 2 9B models. This happens when no remaining atom has a positive correlation. Three belong to released vectors: s1 pain in 9B base (14), numb in 9B base (15) and s2 pain in 9B instruct (13). Shorter lists have fewer chances to score, which works against those vectors, not for them.
+- **Rater notes.** 22 helper runs of 80 lists each. One rater reported leaving out care words (hospitals, doctors, medication) and counting only words for the pain or illness itself, which matches the instructions.
+- **Unblinded lists.** Claude had seen 8 of 16 words for the released vectors before the run (disclosed in the plan), and none of the null S lists until after scoring.
