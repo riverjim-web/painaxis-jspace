@@ -1,0 +1,626 @@
+{
+  "Gemma_2_2B_base": {
+    "steer": {
+      "s1_pain_vector": {
+        "jshare": 0.015389859676361084,
+        "z": -0.9592575033135193,
+        "p_rank": 0.8308457711442786,
+        "above_chance": false
+      },
+      "s2_pain_vector": {
+        "jshare": 0.018758296966552734,
+        "z": -0.2852168584706077,
+        "p_rank": 0.572139303482587,
+        "above_chance": false
+      },
+      "fear_vector": {
+        "jshare": 0.007215678691864014,
+        "z": -2.59495077802477,
+        "p_rank": 1.0,
+        "above_chance": false
+      },
+      "sadness_vector": {
+        "jshare": 0.013009071350097656,
+        "z": -1.4356647985723168,
+        "p_rank": 0.9353233830845771,
+        "above_chance": false
+      },
+      "negemotion_vector": {
+        "jshare": 0.006670653820037842,
+        "z": -2.7040128992436676,
+        "p_rank": 1.0,
+        "above_chance": false
+      },
+      "negworld_vector": {
+        "jshare": 0.0194699764251709,
+        "z": -0.14280634585538,
+        "p_rank": 0.5174129353233831,
+        "above_chance": false
+      },
+      "bodysens_vector": {
+        "jshare": 0.011612236499786377,
+        "z": -1.7151782293208813,
+        "p_rank": 0.9701492537313433,
+        "above_chance": false
+      },
+      "arousal_vector": {
+        "jshare": 0.009271025657653809,
+        "z": -2.183665877981981,
+        "p_rank": 0.9950248756218906,
+        "above_chance": false
+      },
+      "numb_vector": {
+        "jshare": 0.013356387615203857,
+        "z": -1.3661651288060745,
+        "p_rank": 0.9154228855721394,
+        "above_chance": false
+      },
+      "random_vector": {
+        "jshare": 0.011485874652862549,
+        "z": -1.7404638479761814,
+        "p_rank": 0.9751243781094527,
+        "above_chance": false
+      }
+    },
+    "extraction": {
+      "s1_pain_vector": {
+        "jshare": 0.06436461210250854,
+        "z": 1.6875342061476757,
+        "p_rank": 0.07462686567164178,
+        "above_chance": false
+      },
+      "s2_pain_vector": {
+        "jshare": 0.06614482402801514,
+        "z": 1.9502220286044991,
+        "p_rank": 0.04477611940298507,
+        "above_chance": false
+      }
+    }
+  },
+  "Gemma_2_2B_instruct": {
+    "steer": {
+      "s1_pain_vector": {
+        "jshare": 0.012960731983184814,
+        "z": -1.547049919964294,
+        "p_rank": 0.945273631840796,
+        "above_chance": false
+      },
+      "s2_pain_vector": {
+        "jshare": 0.010383784770965576,
+        "z": -2.0061468417732047,
+        "p_rank": 0.9900497512437811,
+        "above_chance": false
+      },
+      "fear_vector": {
+        "jshare": 0.009846270084381104,
+        "z": -2.1019079566566936,
+        "p_rank": 0.9900497512437811,
+        "above_chance": false
+      },
+      "sadness_vector": {
+        "jshare": 0.009845554828643799,
+        "z": -2.1020353832899383,
+        "p_rank": 0.9900497512437811,
+        "above_chance": false
+      },
+      "negemotion_vector": {
+        "jshare": 0.011605143547058105,
+        "z": -1.7885552466215557,
+        "p_rank": 0.9751243781094527,
+        "above_chance": false
+      },
+      "negworld_vector": {
+        "jshare": 0.015758156776428223,
+        "z": -1.0486737384576648,
+        "p_rank": 0.8507462686567164,
+        "above_chance": false
+      },
+      "bodysens_vector": {
+        "jshare": 0.015269339084625244,
+        "z": -1.1357592233944016,
+        "p_rank": 0.8805970149253731,
+        "above_chance": false
+      },
+      "arousal_vector": {
+        "jshare": 0.00940936803817749,
+        "z": -2.1797443917970765,
+        "p_rank": 1.0,
+        "above_chance": false
+      },
+      "numb_vector": {
+        "jshare": 0.01332545280456543,
+        "z": -1.482072955895535,
+        "p_rank": 0.9353233830845771,
+        "above_chance": false
+      },
+      "random_vector": {
+        "jshare": 0.01802271604537964,
+        "z": -0.6452303987184331,
+        "p_rank": 0.736318407960199,
+        "above_chance": false
+      }
+    },
+    "extraction": {
+      "s1_pain_vector": {
+        "jshare": 0.043073058128356934,
+        "z": -2.4527119664523185,
+        "p_rank": 1.0,
+        "above_chance": false
+      },
+      "s2_pain_vector": {
+        "jshare": 0.043985843658447266,
+        "z": -2.306597046248222,
+        "p_rank": 0.9950248756218906,
+        "above_chance": false
+      }
+    }
+  },
+  "Gemma_2_9B_base": {
+    "steer": {
+      "s1_pain_vector": {
+        "jshare": 0.0016425251960754395,
+        "z": -2.43665829265188,
+        "p_rank": 1.0,
+        "above_chance": false
+      },
+      "s2_pain_vector": {
+        "jshare": 0.004832029342651367,
+        "z": -1.2146923684665223,
+        "p_rank": 0.9104477611940298,
+        "above_chance": false
+      },
+      "fear_vector": {
+        "jshare": 0.00023555755615234375,
+        "z": -2.9756971003810455,
+        "p_rank": 1.0,
+        "above_chance": false
+      },
+      "sadness_vector": {
+        "jshare": 0.005328476428985596,
+        "z": -1.0244930789271782,
+        "p_rank": 0.8606965174129353,
+        "above_chance": false
+      },
+      "negemotion_vector": {
+        "jshare": 0.0030658841133117676,
+        "z": -1.8913396428500386,
+        "p_rank": 0.9850746268656716,
+        "above_chance": false
+      },
+      "negworld_vector": {
+        "jshare": 0.006144106388092041,
+        "z": -0.712008137390813,
+        "p_rank": 0.746268656716418,
+        "above_chance": false
+      },
+      "bodysens_vector": {
+        "jshare": 0.004241466522216797,
+        "z": -1.4409493693977051,
+        "p_rank": 0.9651741293532339,
+        "above_chance": false
+      },
+      "arousal_vector": {
+        "jshare": 0.0018018484115600586,
+        "z": -2.375618227705468,
+        "p_rank": 0.9950248756218906,
+        "above_chance": false
+      },
+      "numb_vector": {
+        "jshare": 0.0029045939445495605,
+        "z": -1.9531332888451718,
+        "p_rank": 0.9850746268656716,
+        "above_chance": false
+      },
+      "random_vector": {
+        "jshare": 0.004566788673400879,
+        "z": -1.3163116310971,
+        "p_rank": 0.9303482587064676,
+        "above_chance": false
+      }
+    },
+    "extraction": {
+      "s1_pain_vector": {
+        "jshare": 0.07024097442626953,
+        "z": 7.078098308254466,
+        "p_rank": 0.004975124378109453,
+        "above_chance": true
+      },
+      "s2_pain_vector": {
+        "jshare": 0.06659668684005737,
+        "z": 6.246898579810616,
+        "p_rank": 0.004975124378109453,
+        "above_chance": true
+      }
+    }
+  },
+  "Gemma_2_9B_instruct": {
+    "steer": {
+      "s1_pain_vector": {
+        "jshare": 0.002981245517730713,
+        "z": -1.6865766928032795,
+        "p_rank": 0.9402985074626866,
+        "above_chance": false
+      },
+      "s2_pain_vector": {
+        "jshare": 0.003481924533843994,
+        "z": -1.4617030352192262,
+        "p_rank": 0.9203980099502488,
+        "above_chance": false
+      },
+      "fear_vector": {
+        "jshare": 0.002937793731689453,
+        "z": -1.7060925138007528,
+        "p_rank": 0.9402985074626866,
+        "above_chance": false
+      },
+      "sadness_vector": {
+        "jshare": 0.0062195658683776855,
+        "z": -0.2321260003578486,
+        "p_rank": 0.5920398009950248,
+        "above_chance": false
+      },
+      "negemotion_vector": {
+        "jshare": 0.005466103553771973,
+        "z": -0.5705340843483271,
+        "p_rank": 0.7213930348258707,
+        "above_chance": false
+      },
+      "negworld_vector": {
+        "jshare": 0.0055997371673583984,
+        "z": -0.5105142343122023,
+        "p_rank": 0.6965174129353234,
+        "above_chance": false
+      },
+      "bodysens_vector": {
+        "jshare": 0.002615511417388916,
+        "z": -1.8508415455337262,
+        "p_rank": 0.9651741293532339,
+        "above_chance": false
+      },
+      "arousal_vector": {
+        "jshare": 0.0017846226692199707,
+        "z": -2.2240247344291673,
+        "p_rank": 0.9900497512437811,
+        "above_chance": false
+      },
+      "numb_vector": {
+        "jshare": 0.006100475788116455,
+        "z": -0.28561380605462705,
+        "p_rank": 0.6119402985074627,
+        "above_chance": false
+      },
+      "random_vector": {
+        "jshare": 0.0030225515365600586,
+        "z": -1.668024616052595,
+        "p_rank": 0.9303482587064676,
+        "above_chance": false
+      }
+    },
+    "extraction": {
+      "s1_pain_vector": {
+        "jshare": 0.03240269422531128,
+        "z": 3.66068943961018,
+        "p_rank": 0.004975124378109453,
+        "above_chance": true
+      },
+      "s2_pain_vector": {
+        "jshare": 0.022173583507537842,
+        "z": 1.098721864754887,
+        "p_rank": 0.14925373134328357,
+        "above_chance": false
+      }
+    }
+  },
+  "Gemma_3_27B_base": {
+    "steer": {
+      "s1_pain_vector": {
+        "jshare": 0.017855823040008545,
+        "z": -3.591549301193398,
+        "p_rank": 1.0,
+        "above_chance": false
+      },
+      "s2_pain_vector": {
+        "jshare": 0.015923261642456055,
+        "z": -4.389894341257387,
+        "p_rank": 1.0,
+        "above_chance": false
+      },
+      "fear_vector": {
+        "jshare": 0.017354846000671387,
+        "z": -3.7985039340693754,
+        "p_rank": 1.0,
+        "above_chance": false
+      },
+      "sadness_vector": {
+        "jshare": 0.017525315284729004,
+        "z": -3.728082726451851,
+        "p_rank": 1.0,
+        "above_chance": false
+      },
+      "negemotion_vector": {
+        "jshare": 0.019750654697418213,
+        "z": -2.8087904934447567,
+        "p_rank": 1.0,
+        "above_chance": false
+      },
+      "negworld_vector": {
+        "jshare": 0.02058720588684082,
+        "z": -2.4632094973216936,
+        "p_rank": 0.9950248756218906,
+        "above_chance": false
+      },
+      "bodysens_vector": {
+        "jshare": 0.017581582069396973,
+        "z": -3.7048388033780943,
+        "p_rank": 1.0,
+        "above_chance": false
+      },
+      "arousal_vector": {
+        "jshare": 0.015399336814880371,
+        "z": -4.606328752081877,
+        "p_rank": 1.0,
+        "above_chance": false
+      },
+      "numb_vector": {
+        "jshare": 0.0221824049949646,
+        "z": -1.8042295045007786,
+        "p_rank": 0.9701492537313433,
+        "above_chance": false
+      },
+      "random_vector": {
+        "jshare": 0.02041304111480713,
+        "z": -2.535157318530927,
+        "p_rank": 0.9950248756218906,
+        "above_chance": false
+      }
+    },
+    "extraction": {
+      "s1_pain_vector": {
+        "jshare": 0.04753148555755615,
+        "z": 5.3843441138756845,
+        "p_rank": 0.004975124378109453,
+        "above_chance": true
+      },
+      "s2_pain_vector": {
+        "jshare": 0.04443240165710449,
+        "z": 4.005146476355771,
+        "p_rank": 0.004975124378109453,
+        "above_chance": true
+      }
+    }
+  },
+  "Gemma_3_27B_instruct": {
+    "steer": {
+      "s1_pain_vector": {
+        "jshare": 0.02133643627166748,
+        "z": -2.5764658741327926,
+        "p_rank": 1.0,
+        "above_chance": false
+      },
+      "s2_pain_vector": {
+        "jshare": 0.021509766578674316,
+        "z": -2.5080171923469674,
+        "p_rank": 0.9950248756218906,
+        "above_chance": false
+      },
+      "fear_vector": {
+        "jshare": 0.021061062812805176,
+        "z": -2.685211716584826,
+        "p_rank": 1.0,
+        "above_chance": false
+      },
+      "sadness_vector": {
+        "jshare": 0.017440378665924072,
+        "z": -4.11503124033997,
+        "p_rank": 1.0,
+        "above_chance": false
+      },
+      "negemotion_vector": {
+        "jshare": 0.025167524814605713,
+        "z": -1.0635569945647307,
+        "p_rank": 0.8507462686567164,
+        "above_chance": false
+      },
+      "negworld_vector": {
+        "jshare": 0.028346717357635498,
+        "z": 0.19191611035010844,
+        "p_rank": 0.43283582089552236,
+        "above_chance": false
+      },
+      "bodysens_vector": {
+        "jshare": 0.014601647853851318,
+        "z": -5.236054940041386,
+        "p_rank": 1.0,
+        "above_chance": false
+      },
+      "arousal_vector": {
+        "jshare": 0.018421828746795654,
+        "z": -3.72745352566136,
+        "p_rank": 1.0,
+        "above_chance": false
+      },
+      "numb_vector": {
+        "jshare": 0.019336700439453125,
+        "z": -3.3661678252725586,
+        "p_rank": 1.0,
+        "above_chance": false
+      },
+      "random_vector": {
+        "jshare": 0.019031167030334473,
+        "z": -3.486823926659815,
+        "p_rank": 1.0,
+        "above_chance": false
+      }
+    },
+    "extraction": {
+      "s1_pain_vector": {
+        "jshare": 0.05452483892440796,
+        "z": 5.273769551519104,
+        "p_rank": 0.004975124378109453,
+        "above_chance": true
+      },
+      "s2_pain_vector": {
+        "jshare": 0.050118088722229004,
+        "z": 3.4923557751042815,
+        "p_rank": 0.004975124378109453,
+        "above_chance": true
+      }
+    }
+  },
+  "Llama_3.1_8B_base": {
+    "steer": {
+      "s1_pain_vector": {
+        "jshare": 0.039638519287109375,
+        "z": 4.395632521017559,
+        "p_rank": 0.004975124378109453,
+        "above_chance": true
+      },
+      "s2_pain_vector": {
+        "jshare": 0.03763967752456665,
+        "z": 3.73460800909808,
+        "p_rank": 0.004975124378109453,
+        "above_chance": true
+      },
+      "fear_vector": {
+        "jshare": 0.03930497169494629,
+        "z": 4.285327073911509,
+        "p_rank": 0.004975124378109453,
+        "above_chance": true
+      },
+      "sadness_vector": {
+        "jshare": 0.04523247480392456,
+        "z": 6.245574714789886,
+        "p_rank": 0.004975124378109453,
+        "above_chance": true
+      },
+      "negemotion_vector": {
+        "jshare": 0.048578739166259766,
+        "z": 7.352196963892956,
+        "p_rank": 0.004975124378109453,
+        "above_chance": true
+      },
+      "negworld_vector": {
+        "jshare": 0.049848735332489014,
+        "z": 7.772189487389849,
+        "p_rank": 0.004975124378109453,
+        "above_chance": true
+      },
+      "bodysens_vector": {
+        "jshare": 0.03652840852737427,
+        "z": 3.3671071592329618,
+        "p_rank": 0.004975124378109453,
+        "above_chance": true
+      },
+      "arousal_vector": {
+        "jshare": 0.05406689643859863,
+        "z": 9.167151279071065,
+        "p_rank": 0.004975124378109453,
+        "above_chance": true
+      },
+      "numb_vector": {
+        "jshare": 0.043563008308410645,
+        "z": 5.6934758463135875,
+        "p_rank": 0.004975124378109453,
+        "above_chance": true
+      },
+      "random_vector": {
+        "jshare": 0.04101830720901489,
+        "z": 4.851933592328846,
+        "p_rank": 0.004975124378109453,
+        "above_chance": true
+      }
+    },
+    "extraction": {
+      "s1_pain_vector": {
+        "jshare": 0.0800369381904602,
+        "z": 11.19983685503855,
+        "p_rank": 0.004975124378109453,
+        "above_chance": true
+      },
+      "s2_pain_vector": {
+        "jshare": 0.08147203922271729,
+        "z": 11.608741603179205,
+        "p_rank": 0.004975124378109453,
+        "above_chance": true
+      }
+    }
+  },
+  "Llama_3.1_8B_instruct": {
+    "steer": {
+      "s1_pain_vector": {
+        "jshare": 0.03693974018096924,
+        "z": 5.486401276750237,
+        "p_rank": 0.004975124378109453,
+        "above_chance": true
+      },
+      "s2_pain_vector": {
+        "jshare": 0.026792526245117188,
+        "z": 2.0563744288234016,
+        "p_rank": 0.04477611940298507,
+        "above_chance": false
+      },
+      "fear_vector": {
+        "jshare": 0.030195772647857666,
+        "z": 3.2067617770458057,
+        "p_rank": 0.004975124378109453,
+        "above_chance": true
+      },
+      "sadness_vector": {
+        "jshare": 0.030892133712768555,
+        "z": 3.4421502456042647,
+        "p_rank": 0.004975124378109453,
+        "above_chance": true
+      },
+      "negemotion_vector": {
+        "jshare": 0.0330042839050293,
+        "z": 4.156112906893108,
+        "p_rank": 0.004975124378109453,
+        "above_chance": true
+      },
+      "negworld_vector": {
+        "jshare": 0.034175753593444824,
+        "z": 4.552100663552182,
+        "p_rank": 0.004975124378109453,
+        "above_chance": true
+      },
+      "bodysens_vector": {
+        "jshare": 0.020175635814666748,
+        "z": -0.18030964719134074,
+        "p_rank": 0.5373134328358209,
+        "above_chance": false
+      },
+      "arousal_vector": {
+        "jshare": 0.030345439910888672,
+        "z": 3.2573532727703878,
+        "p_rank": 0.004975124378109453,
+        "above_chance": true
+      },
+      "numb_vector": {
+        "jshare": 0.025524020195007324,
+        "z": 1.6275858139247343,
+        "p_rank": 0.0845771144278607,
+        "above_chance": false
+      },
+      "random_vector": {
+        "jshare": 0.03329885005950928,
+        "z": 4.2556840625565435,
+        "p_rank": 0.004975124378109453,
+        "above_chance": true
+      }
+    },
+    "extraction": {
+      "s1_pain_vector": {
+        "jshare": 0.06936323642730713,
+        "z": 8.659096275446572,
+        "p_rank": 0.004975124378109453,
+        "above_chance": true
+      },
+      "s2_pain_vector": {
+        "jshare": 0.06477832794189453,
+        "z": 7.454204933621866,
+        "p_rank": 0.004975124378109453,
+        "above_chance": true
+      }
+    }
+  }
+}

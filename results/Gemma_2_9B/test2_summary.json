@@ -1,0 +1,50 @@
+{
+  "s1_pain_vector vs fear_vector": {
+    "pairs": 1,
+    "n_negative": 1,
+    "mean_did": -0.5195229867316922,
+    "n_negative_raw": 1,
+    "mean_did_raw": -0.001363515853881836,
+    "verdict": "incomplete (1/4 pairs)"
+  },
+  "s1_pain_vector vs sadness_vector": {
+    "pairs": 1,
+    "n_negative": 1,
+    "mean_did": -0.042285478720729075,
+    "n_negative_raw": 0,
+    "mean_did_raw": 0.0004476308822631836,
+    "verdict": "incomplete (1/4 pairs)"
+  },
+  "s1_pain_vector vs negemotion_vector": {
+    "pairs": 1,
+    "n_negative": 1,
+    "mean_did": -0.570723958653111,
+    "n_negative_raw": 1,
+    "mean_did_raw": -0.0010614991188049316,
+    "verdict": "incomplete (1/4 pairs)"
+  },
+  "s2_pain_vector vs fear_vector": {
+    "pairs": 1,
+    "n_negative": 1,
+    "mean_did": -1.5166152533329966,
+    "n_negative_raw": 1,
+    "mean_did_raw": -0.004052340984344482,
+    "verdict": "incomplete (1/4 pairs)"
+  },
+  "s2_pain_vector vs sadness_vector": {
+    "pairs": 1,
+    "n_negative": 1,
+    "mean_did": -1.0393777453220334,
+    "n_negative_raw": 1,
+    "mean_did_raw": -0.002241194248199463,
+    "verdict": "incomplete (1/4 pairs)"
+  },
+  "s2_pain_vector vs negemotion_vector": {
+    "pairs": 1,
+    "n_negative": 1,
+    "mean_did": -1.5678162252544154,
+    "n_negative_raw": 1,
+    "mean_did_raw": -0.003750324249267578,
+    "verdict": "incomplete (1/4 pairs)"
+  }
+}

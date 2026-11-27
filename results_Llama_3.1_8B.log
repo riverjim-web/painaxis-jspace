@@ -1,0 +1,42 @@
+
+=== Llama_3.1_8B_base (meta-llama/Llama-3.1-8B)
+  lens neuronpedia/jacobian-lens/llama3.1-8b/jlens/Salesforce-wikitext/Llama-3.1-8B_jacobian_lens.pt
+  unembedding lm_head.weight (128256, 4096); final norm model.norm.weight
+  [steer L12] s1_pain_vector     J-share 0.040  null 0.026±0.003  z +4.4  p 0.005
+  [steer L12] s2_pain_vector     J-share 0.038  null 0.026±0.003  z +3.7  p 0.005
+  [steer L12] fear_vector        J-share 0.039  null 0.026±0.003  z +4.3  p 0.005
+  [steer L12] sadness_vector     J-share 0.045  null 0.026±0.003  z +6.2  p 0.005
+  [steer L12] negemotion_vector  J-share 0.049  null 0.026±0.003  z +7.4  p 0.005
+  [steer L12] negworld_vector    J-share 0.050  null 0.026±0.003  z +7.8  p 0.005
+  [steer L12] bodysens_vector    J-share 0.037  null 0.026±0.003  z +3.4  p 0.005
+  [steer L12] arousal_vector     J-share 0.054  null 0.026±0.003  z +9.2  p 0.005
+  [steer L12] numb_vector        J-share 0.044  null 0.026±0.003  z +5.7  p 0.005
+  [steer L12] random_vector      J-share 0.041  null 0.026±0.003  z +4.9  p 0.005
+  [extraction L28] s1_pain_vector     J-share 0.080  null 0.041±0.004  z +11.2  p 0.005
+  [extraction L28] s2_pain_vector     J-share 0.081  null 0.041±0.004  z +11.6  p 0.005
+  (48s)
+
+=== Llama_3.1_8B_instruct (meta-llama/Llama-3.1-8B-Instruct)
+  lens neuronpedia/jacobian-lens/llama3.1-8b-it/jlens/Salesforce-wikitext/Llama-3.1-8B-Instruct_jacobian_lens.pt
+  unembedding lm_head.weight (128256, 4096); final norm model.norm.weight
+  [steer L12] s1_pain_vector     J-share 0.037  null 0.021±0.003  z +5.5  p 0.005
+  [steer L12] s2_pain_vector     J-share 0.027  null 0.021±0.003  z +2.1  p 0.045
+  [steer L12] fear_vector        J-share 0.030  null 0.021±0.003  z +3.2  p 0.005
+  [steer L12] sadness_vector     J-share 0.031  null 0.021±0.003  z +3.4  p 0.005
+  [steer L12] negemotion_vector  J-share 0.033  null 0.021±0.003  z +4.2  p 0.005
+  [steer L12] negworld_vector    J-share 0.034  null 0.021±0.003  z +4.6  p 0.005
+  [steer L12] bodysens_vector    J-share 0.020  null 0.021±0.003  z -0.2  p 0.537
+  [steer L12] arousal_vector     J-share 0.030  null 0.021±0.003  z +3.3  p 0.005
+  [steer L12] numb_vector        J-share 0.026  null 0.021±0.003  z +1.6  p 0.085
+  [steer L12] random_vector      J-share 0.033  null 0.021±0.003  z +4.3  p 0.005
+  [extraction L28] s1_pain_vector     J-share 0.069  null 0.036±0.004  z +8.7  p 0.005
+  [extraction L28] s2_pain_vector     J-share 0.065  null 0.036±0.004  z +7.5  p 0.005
+  (49s)
+
+Test 2 (negative DiD = pain lost more J-share than the comparator after post-training):
+  s1_pain_vector vs fear_vector          negative in 0/1 pairs (raw J-share: 0/1), mean DiD +2.17  -> incomplete (1/4 pairs)
+  s1_pain_vector vs sadness_vector       negative in 0/1 pairs (raw J-share: 0/1), mean DiD +3.89  -> incomplete (1/4 pairs)
+  s1_pain_vector vs negemotion_vector    negative in 0/1 pairs (raw J-share: 0/1), mean DiD +4.29  -> incomplete (1/4 pairs)
+  s2_pain_vector vs fear_vector          negative in 1/1 pairs (raw J-share: 1/1), mean DiD -0.60  -> incomplete (1/4 pairs)
+  s2_pain_vector vs sadness_vector       negative in 0/1 pairs (raw J-share: 0/1), mean DiD +1.13  -> incomplete (1/4 pairs)
+  s2_pain_vector vs negemotion_vector    negative in 0/1 pairs (raw J-share: 0/1), mean DiD +1.52  -> incomplete (1/4 pairs)

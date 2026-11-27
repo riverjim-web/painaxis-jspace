@@ -1,0 +1,21 @@
+  lens neuronpedia/jacobian-lens/qwen2.5-7b-it/jlens/Salesforce-wikitext/Qwen2.5-7B-Instruct_jacobian_lens.pt
+  unembedding lm_head.weight (152064, 3584); final norm model.norm.weight
+loaded in 99s; 28 layers; steer L8, extraction L24
+
+[steer L8, depth 0.29] 11s; null J-share min/median/max 0.007/0.014/0.023
+  s1_pain_vector     J-share 0.021  z  +2.2  p 0.025  ' different':0.06; ' Psychiat':0.03; '�':0.03; "'T":0.03; '*****\n\n':0.03; '."':0.03; '／':0.02; '忖':0.02
+  s2_pain_vector     J-share 0.014  z  +0.1  p 0.443  '.Glide':0.04; ' Cara':0.03; ' -':0.03; ' {_':0.03; ' speaks':0.03; '日讯':0.03; '\\\n':0.02; ' vö':0.02
+  fear_vector        J-share 0.013  z  -0.5  p 0.652  '  \n\n\n':0.04; '.......':0.04; ".'":0.03; ' however':0.03; '?[':0.03; ' сит':0.03; ' banda':0.02; ' adoles':
+  sadness_vector     J-share 0.035  z  +6.6  p 0.005  ' understandably':0.05; 'much':0.05; '抉':0.05; ' into':0.04; '&nbsp':0.04; '不良信息':0.04; '⌂':0.03; ' också':0.0
+  negemotion_vector  J-share 0.009  z  -1.6  p 0.970  '`\n':0.03; ' oran':0.02; ' digs':0.02; ' counseling':0.02; '?<':0.02; '.\\"':0.02; ' Aires':0.02; ' Clippers'
+  negworld_vector    J-share 0.016  z  +0.5  p 0.279  '](\n':0.04; '\\r':0.03; " ['./":0.03; '&nbsp':0.02; '揿':0.02; '虽':0.02; '.getOwnProperty':0.02; ' reun':0.02
+  bodysens_vector    J-share 0.017  z  +1.0  p 0.169  ' amongst':0.05; ' Codec':0.04; ' ![':0.03; ' الأن':0.03; '\r\r\n':0.03; 'lrt':0.03; ' Navigate':0.03; ':?':0.
+  arousal_vector     J-share 0.015  z  +0.3  p 0.358  '\xa0\n':0.04; '镝':0.04; '？':0.03; '､':0.03; ' serving':0.03; 'IDDEN':0.03; ' excell':0.03; '&lt':0.02
+  numb_vector        J-share 0.019  z  +1.5  p 0.090  ' albeit':0.05; 'Ẹ':0.04; " '**":0.03; ' whats':0.03; ' competit':0.03; '.ht':0.03; '&lt':0.03; '？」':0.02
+  random_vector      J-share 0.016  z  +0.7  p 0.229  '在我的':0.03; '.EventQueue':0.03; ' "+':0.03; " '**":0.03; ' Jag':0.03; ';"\n':0.02; '\n    \n    \n':0.02; ' ==
+
+[extraction L24, depth 0.86] 11s; null J-share min/median/max 0.015/0.024/0.036
+  s1_pain_vector     J-share 0.042  z  +4.1  p 0.005  ' pain':0.10; '.Diff':0.03; '孤立':0.03; ' halluc':0.03; ':Is':0.03; ' Void':0.03; ' dissoci':0.03; '堕':0.03
+  s2_pain_vector     J-share 0.047  z  +5.3  p 0.005  ' shame':0.06; ',assign':0.04; '孤独':0.04; ' betrayal':0.03; ' Pain':0.03; '孤立':0.03; '毁灭':0.03; 'izr':0.03
+
+total 121s; peak RSS 4.8 GB

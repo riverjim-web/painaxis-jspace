@@ -1,0 +1,476 @@
+# Is the Pain Axis in the J-space? Tests 1 and 2
+
+## Start here (summary added 2026-11-23 for readers; everything below it is the lab record, unedited)
+
+**Question.** Do the directions released with the Pain Axis paper (Tagliabue, Dung & Berg) line up with words the model could say? "Lines up with words" is measured with the Jacobian lens (J-lens) from Anthropic's workspace paper. Tested on 8 models: Gemma 2 2B and 9B, Gemma 3 27B and Llama 3.1 8B, each in base and instruct versions.
+
+**Measure.** J-share is the fraction of a direction that can be rebuilt from at most 16 J-lens word directions. Each direction is ranked against 200 baseline directions, and "above chance" means rank p < 0.01.
+
+**Findings so far:**
+1. **Tests 1–2 (pre-registered; only released files, no model run).**
+   - Against isotropic random directions, pain looks speakable only in Llama.
+   - In all 6 Gemma models, every released direction scores below random, including the paper's own random control.
+   - Test 2 (does post-training lower pain more than fear, sadness or negative emotion?) was mixed and weak.
+2. **Follow-up 1 (plan approved before running; neutral text only).**
+   - We reproduced the paper's random control from our own forward passes: cosine 0.994–0.9999 in all 8 models.
+   - We built a fair baseline from real activity: differences between random groups of factual sentences, cleaned the same way as the released vectors.
+   - Against that baseline the released directions are unremarkable in every model: pain is above it in 0/8 models, at both layers.
+   - So Test 1's "above chance" (Llama) and "below chance" (Gemma) describe real activation directions in general, not pain or emotion.
+3. **Follow-up 1b (exploratory).**
+   - Undoing the paper's cleaning step accounts for most of the random control's low score in three Gemma 2 models. In Gemma 2 9B instruct it makes no difference, and in Gemma 3 it works the other way.
+   - So in Gemma 2 the baseline comparison may be slightly unfair to the released vectors. Settling that needs the emotion and pain vectors before cleaning, which we don't have.
+
+**Upstream versions used:**
+- Pain Axis vectors: [valen-research/Pain-axis](https://github.com/valen-research/Pain-axis) at commit `213fb6c`.
+- J-lens code: [anthropics/jacobian-lens](https://github.com/anthropics/jacobian-lens) at commit `581d398`.
+- J-lenses: `neuronpedia/jacobian-lens` on Hugging Face.
+- Model weights: the official `google/` and `meta-llama/` repos, with revisions recorded per run.
+- Package versions are in `requirements.txt`.
+
+**Not included here:** model weights, cached lenses, the Pain Axis clone (put it at `data/Pain-axis`), and the 669 MB of neutral-text activations. `extract_neutral.py` regenerates the activations, and a Gemma 3 27B model takes about an hour on a CPU.
+
+**Dates.** The plans and predictions below were written before each run, on the dates given. This repository was created afterwards (2026-11-23), so its git history doesn't itself show that ordering.
+
+**Credits.** The study is by RiverJim, with analysis code and write-up by Claude (Anthropic).
+
+---
+
+Pre-registration written 2026-11-18 in an earlier chat (kept as written below; results go in a separate section after running).
+
+## Changes made before any real run (2026-11-18, this session)
+
+Made after the pre-registration, before any results existed. None changes a measure, threshold or decision rule.
+
+- **Layer conventions checked.** The Pain Axis vectors (steering and extraction) are block outputs (`blocks.L.hook_resid_post` / a forward hook on `layers[L]`). The jlens library hooks the same point, defines the lens as `J_l @ h` (rows = final-layer dims), and fits source layers 0..n-2 against target n-1. The script's atoms `W @ J` are oriented correctly.
+- **Last layer.** The lens has no J for the last block (layer n-1), where the map is the identity by definition. The script now uses the identity there, so Gemma 2 2B instruct's extraction layer (25 of 26) is scored instead of skipped. Depth is now layer / n_layers with n_layers = max(lens)+2, checked against each model's real layer count.
+- **Lens finder** only looks in `jlens/` folders. Otherwise Llama 3.1 8B Instruct also matched its J++ and R-lens files and the run stopped.
+- **Downloads.** The unembedding and final norm are fetched with HTTP Range requests, so only those tensors' bytes come down, not whole 5 GB shards. Checked byte-identical against a full download on GPT-2. It falls back to the whole shard if a server ignores Range.
+- **Test 2 summary** prints the pre-registered verdict per pair (supported / not supported / inconclusive, or "incomplete" with fewer than 4 pairs). It also reports mean raw-J-share DiD and no longer fails when a comparison has no pairs.
+- Self-test writes to a temp dir instead of `/tmp`.
+
+Paths here: script `pain_jspace.py`, venv `.venv` (torch 2.8 CPU), Pain Axis clone `data/Pain-axis`, HF cache `data/hf`, jlens source `data/jacobian-lens` (reference only).
+
+Run from this folder (CPU, since the sandboxed shell has no GPU):
+
+```bash
+.venv/bin/python pain_jspace.py --selftest --pain-repo data/Pain-axis
+.venv/bin/python pain_jspace.py --pain-repo data/Pain-axis --cache-dir data/hf --families Gemma_2_2B
+.venv/bin/python pain_jspace.py --pain-repo data/Pain-axis --cache-dir data/hf
+```
+
+Needs a Hugging Face token with the Gemma and Llama 3.1 licences accepted, at `~/.cache/huggingface/token` or in `HF_TOKEN`.
+
+---
+
+## What this does
+
+The Pain Axis paper (Tagliabue, Dung & Berg, arXiv 2609.16247) released a "pain" direction for 25 open models, plus fear, sadness, negative-emotion and other directions at the same layer. Anthropic's workspace paper (Gurnee et al., arXiv 2607.15495) defines the J-space: the part of a model's activations that maps onto words it could say.
+
+For each released direction, this script asks how much of it can be rebuilt from at most 16 J-lens "word" directions, and compares that with 200 random directions in the same layer of the same model.
+
+- **Test 1:** is pain more "speakable" than random? Than fear, sadness, negative emotion?
+- **Test 2:** after post-training (base → instruct), does pain lose more speakability than the comparators? That is what the "denial training hides self-directed pain" story predicts.
+
+**No model is run on any text.** The inputs are the released vectors, a pre-fitted lens, and the model's unembedding matrix. Nothing is induced in any model.
+
+## Models and layers
+
+| Pair | Steering layer (base / instruct) | Extraction layer (base / instruct) |
+|---|---|---|
+| Gemma 2 2B | 7 / 10 | 23 / 25 (of 26) |
+| Gemma 2 9B | 12 / 12 | 40 / 37 (of 42) |
+| Gemma 3 27B | 22 / 24 | 56 / 59 (of 62) |
+| Llama 3.1 8B | 12 / 12 | 28 / 28 (of 32) |
+
+- **Steering-layer set (primary):** all ten directions, including fear, sadness, negative emotion and a random vector, at the layer the paper steered.
+- **Extraction-layer set (secondary):** the paper's main pain vectors. They were picked by cross-validated AUC at the final token after "I feel:", so they sit 76–98% of the way through the network, just before the model names a feeling. A high J-share there may only mean "about to say *pain*". Read it as a check on that confound, not as evidence for the workspace question.
+
+## Pre-registration
+
+**Primary measures**
+- J-share at the steering layer, for both pain vectors (s1, s2), in all 8 models.
+- "Above chance" means rank p < 0.01 against 200 random directions, i.e. at most one random direction scores as high.
+
+**Test 2 decision rule**, for each pain vector against each of fear, sadness and negative emotion, using the base-to-instruct change in pain minus the same change in the comparator:
+- **Supported:** negative in at least 3 of 4 pairs, on both the z-score and the raw J-share versions.
+- **Not supported:** negative in at most 1 of 4 pairs.
+- Anything else is inconclusive. With 4 pairs this is a descriptive test, not a significance test.
+
+(Implementation note: "not supported" is applied as at most 1 of 4 on both versions.)
+
+**Predictions, recorded before running**
+- **Claude (earlier session):**
+  - Test 1: at the steering layer, pain is not above chance in at least 5 of 8 models, because those layers (27–39% depth) likely sit at or before the workspace band. At the extraction layer, pain is above chance in most models, for the trivial reason above.
+  - Test 2: not supported. Mean difference near zero, since the lens is averaged over generic text and denial training acts on assistant self-report.
+- **Other model:** pain has an above-chance but small J-share at middle layers, probably smaller than fear's or negative emotion's (moderate confidence on the first part, lower on the second). Closest operational version: pain above chance, and pain's raw J-share below fear's and negative emotion's in most models.
+
+**What a result will not show**
+- A low J-share can't tell "pain is represented somewhere unreportable" apart from "this direction isn't carrying much". Berg made this point in his review of the vspace-jlens repo.
+- A high J-share means the direction lines up with words the model could say, not that the model would report a pain state, and nothing about experience.
+- J-lens atoms are words, not perspectives. J-share can't separate harm-to-self from pain in general, which is the paper's distinctive claim. That needs the in-context test (Test 3), which runs scenarios and is deliberately not included here.
+
+## Known limitations
+
+- **Weak null.** The null is isotropic random directions. Real activation directions live in a skewed subspace, so beating isotropic random is a low bar. The within-set comparisons (pain vs fear, sadness, negative emotion at the same layer) and the raw-J-share version of Test 2 don't depend on the null.
+- **Denoising.** The Pain Axis directions project out the components explaining 50% of control variance. This may lower their J-share relative to undenoised directions.
+- **Mismatched baselines.** Pain was built against the pooled controls, while fear, sadness and negative emotion were built against neutral.
+- **Varying lens quality.** The Neuronpedia lenses for these 8 models were fitted on 337–828 wikitext prompts, and the workspace band hasn't been measured for these models.
+- **Final norm approximation.** It is treated as a fixed per-dimension gain, and Gemma's logit softcap is ignored. Neither changes which word atoms a direction aligns with.
+
+## Results (run 2026-11-18, all 8 models, CPU)
+
+Files: `results/test1_jshare.csv`, `results/test1_summary.json`, `results/test2_did.csv`, `results/test2_summary.json`, `results/combined_summary.txt`; per-family runs in `results/<family>/` and logs in `results_<family>.log`. Each pair took 1.5–3 minutes, peak memory 12 GB (Gemma 3 27B).
+
+### Test 1: steering layer (primary). J-share (z vs 200 random directions); * = rank p < 0.01
+
+| Model | L (depth) | pain s1 | pain s2 | fear | sadness | neg. emotion | repo "random" |
+|---|---|---|---|---|---|---|---|
+| Gemma 2 2B base | 7 (0.27) | 0.015 (−1.0) | 0.019 (−0.3) | 0.007 (−2.6) | 0.013 (−1.4) | 0.007 (−2.7) | 0.011 (−1.7) |
+| Gemma 2 2B instruct | 10 (0.39) | 0.013 (−1.5) | 0.010 (−2.0) | 0.010 (−2.1) | 0.010 (−2.1) | 0.012 (−1.8) | 0.018 (−0.6) |
+| Gemma 2 9B base | 12 (0.29) | 0.002 (−2.4) | 0.005 (−1.2) | 0.000 (−3.0) | 0.005 (−1.0) | 0.003 (−1.9) | 0.005 (−1.3) |
+| Gemma 2 9B instruct | 12 (0.29) | 0.003 (−1.7) | 0.003 (−1.5) | 0.003 (−1.7) | 0.006 (−0.2) | 0.005 (−0.6) | 0.003 (−1.7) |
+| Gemma 3 27B base | 22 (0.35) | 0.018 (−3.6) | 0.016 (−4.4) | 0.017 (−3.8) | 0.018 (−3.7) | 0.020 (−2.8) | 0.020 (−2.5) |
+| Gemma 3 27B instruct | 24 (0.39) | 0.021 (−2.6) | 0.022 (−2.5) | 0.021 (−2.7) | 0.017 (−4.1) | 0.025 (−1.1) | 0.019 (−3.5) |
+| Llama 3.1 8B base | 12 (0.38) | 0.040* (+4.4) | 0.038* (+3.7) | 0.039* (+4.3) | 0.045* (+6.2) | 0.049* (+7.4) | 0.041* (+4.9) |
+| Llama 3.1 8B instruct | 12 (0.38) | 0.037* (+5.5) | 0.027 (+2.1) | 0.030* (+3.2) | 0.031* (+3.4) | 0.033* (+4.2) | 0.033* (+4.3) |
+
+- Pain above chance at the steering layer: s1 in 2/8 models, s2 in 1/8 (all Llama).
+- Extraction layer (secondary): s1 above chance in 6/8, s2 in 5/8. Misses: Gemma 2 2B base (z +1.7, +2.0), Gemma 2 2B instruct (z −2.5, −2.3; layer 25, identity lens), Gemma 2 9B instruct s2 (z +1.1).
+- Top atoms at the extraction layer are feeling words (Gemma 2 2B base: ' excruciating', 'Pain', ' shunned', ' hollow', ' unworthy', ' broken'). At the steering layer they are mostly junk tokens.
+
+### Test 2: base → instruct DiD at the steering layer (pre-registered rule)
+
+| Comparison | DiD < 0 (z) | DiD < 0 (raw) | mean DiD (z) | Verdict |
+|---|---|---|---|---|
+| s1 vs fear | 3/4 | 3/4 | +0.12 | supported |
+| s1 vs sadness | 1/4 | 0/4 | +1.33 | not supported |
+| s1 vs neg. emotion | 3/4 | 3/4 | +0.37 | supported |
+| s2 vs fear | 3/4 | 3/4 | −0.89 | supported |
+| s2 vs sadness | 2/4 | 2/4 | +0.33 | inconclusive |
+| s2 vs neg. emotion | 2/4 | 2/4 | −0.64 | inconclusive |
+
+The rule gives a mixed verdict: 3 of 6 supported, 1 not supported, 2 inconclusive. The supports are weak. Mean DiD is positive in two of the three (Llama goes strongly the other way: DiD +2.2 to +4.3 for s1). Some negatives are essentially zero (Gemma 3 27B s1 vs fear: DiD −0.10, raw −0.0002). The rule counts signs only.
+
+### Predictions
+
+- **Claude, Test 1:** correct. Pain not above chance at the steering layer in 6/8 (s1) and 7/8 (s2) models; above chance at the extraction layer in most (6/8, 5/8).
+- **Claude, Test 2 ("not supported"):** wrong by the letter of the rule, which says supported for 3 of 6 comparisons. "Mean difference near zero" roughly holds (−0.89 to +1.33).
+- **Other model:** "pain above chance but small at middle layers" holds only in Llama; in all six Gemma models every direction is below the random null. "Pain's raw J-share below fear's and negative emotion's in most models" doesn't hold: s1 0/8, s2 3/8.
+
+### Post-hoc observations (not pre-registered)
+
+- **Released directions in Gemma score below isotropic random.** At the steering layer that includes the repo's own `random_vector`, which is a denoised "Random_1P" sentence control, not an isotropic direction. Every released vector has had the top principal components of neutral activations (50% of variance) projected out (`02_build_control_vectors.py`); the null directions have not. If those components overlap the lens's word directions, the projection removes J-share. That would bias "above chance" against all released directions. Llama is the exception: every direction is above the null there, the repo's random control included. So in neither family is pain distinctively speakable relative to its own controls.
+- **A matched null** would project the random directions through the same denoising basis. The repo doesn't release activations, so that means forward passes of each model on the neutral sentences (no steering, no generation). It isn't done here: it breaks the no-model-run design, and it's RiverJim's call.
+- **Absolute J-shares are tiny** (0.000–0.08): 16 word atoms rebuild at most 8% of any direction. Raw-J-share DiDs are differences of about 0.001–0.01.
+- **Base and instruct were steered at different layers** in Gemma 2 2B (7 vs 10) and Gemma 3 27B (22 vs 24), so those DiDs also mix layer changes with post-training.
+- **Pipeline check, Qwen 2.5 7B Instruct** (not in the pre-registered set; `results_dryrun/`): steering L8 sadness p = 0.005, s1 pain p = 0.025; extraction L24 s1/s2 p = 0.005 with ' pain', ' shame', ' betrayal' as top atoms.
+
+## Follow-up 1: matched baselines (plan, written 2026-11-20 before any run)
+
+Status: **approved by RiverJim on 2026-11-20** ("Yes please. Go"), covering the downloads and the scoring rules below. Nothing below had been run at approval. Once approved, this section isn't edited; results go in a separate section after it. Bugs fixed during the run are logged there.
+
+### Why
+
+In all six Gemma models, every released direction scores below the 200 isotropic random directions. That includes the paper's own random control. So "above chance" in Test 1 can't be read in Gemma. There are two candidate explanations:
+
+- **E1, cleaning:** before release, the paper projected the top principal components (50% of variance) of a sentence cloud out of every vector. The isotropic directions weren't cleaned. If those components carry word-aligned variance, cleaning alone lowers J-share.
+- **E2, real activity:** directions built from real activations sit where the lens reads weakly, cleaned or not.
+
+**Correction to the post-hoc note above:** the vectors weren't all cleaned with the same sentences.
+- Fear, negative emotion, negative world, body sensation, arousal, numb, sadness and random were cleaned with the pooled 60 neutral (category D) sentences of S1_1P, S2_1P and ControlSupplement_1P.
+- The s1 and s2 pain vectors were cleaned with the 100 control sentences (B, C1, C2, D, E) of their own set (`compute_pain_vector`). 60 of those are fear, disgust or bad-news sentences.
+
+### Stages (welfare)
+
+- **Stage 1 (this plan):** neutral text only.
+  - 260 sentences per model: the 60 neutral D sentences, plus the 200 Random_1P factual sentences ("The capital of France is Paris. I feel:").
+  - Each is read once, as raw text with a BOS token and no chat template, as in the paper. No steering, and no text is generated. Only hidden states are kept.
+- **Stage 2:** the 160 S1/S2 control sentences (120 negative), which pain's exact cleaning needs.
+  - Run only if the gate below says it could matter, and only with RiverJim's explicit OK at that point.
+
+### What is computed (Stage 1)
+
+For each of the 8 models and its two layers (steering L_s, extraction L_e):
+- **Activations:** final-token `resid_post` of each block, via forward hooks on each decoder layer. The HF `hidden_states` output isn't used, because its last entry is post-norm.
+- **Model loading:** bf16, eager attention, standard `transformers` code, with weights streamed from disk (accelerate offload) where a model doesn't fit in memory.
+- **Cleaning basis B_N:** the paper's `denoise_basis` on the 60 neutral activations: centre on the mean, SVD, keep the top k components reaching 50% of variance.
+- **Check (pass/fail per model):**
+  - Rebuild the paper's random control (Random_1P mean minus neutral mean, project out B_N) at L_s.
+  - **Pass if its cosine with the released `random_vector` is ≥ 0.95.** Models that fail are reported and left out of the analyses below.
+  - Also reported (descriptive): each released vector's cosine with each of our k cleaning directions.
+- **Null M, matched:** the same 200 isotropic directions as Test 1 (same seeds), each with B_N projected out, then scored with the same atoms and k = 16.
+  - It's exact for the eight pooled-cleaned vectors.
+  - For pain it's an approximation, since pain was cleaned with its own control set. It's labelled that way everywhere.
+- **Null S, shuffled sentences:** 200 directions, each = mean of 20 randomly chosen Random_1P sentences minus the mean of 20 others (disjoint), then B_N projected out. Fixed seed.
+  - These are directions made from real activity on neutral text with no meaningful grouping. They test E2.
+- **Sensitivity:** null M recomputed with k−1 and k+1 components.
+
+### Gate for Stage 2
+
+- **Per Gemma model:** gap = (median J-share of the isotropic null) − (median J-share of the eight pooled-cleaned released vectors).
+  - The share of the gap closed by cleaning is f = (isotropic median − null M median) / gap.
+- **If f < 0.2 in every Gemma model that passes the check:** stop. Cleaning explains under a fifth of the gap, so Stage 2 isn't run, and pain's null M result stays labelled approximate.
+- **If f ≥ 0.2 in any:** come back to RiverJim before running Stage 2.
+- **Caveat:** pain's cleaning used 100 sentences instead of 60 and may remove a little more. So the stop rule is an inference, not a proof.
+- Llama's gap is negative (its vectors are above the null). Its shift is reported but plays no part in the gate.
+
+### Outcomes and what they'd mean
+
+| Result | Reading |
+|---|---|
+| f ≥ 0.5 | E1: cleaning explains most of Gemma's low scores; the isotropic null was unfair and Test 1 should be re-read against null M |
+| f < 0.2, released vectors ≈ null S | E2: directions made from real activity score low generally; low J-share in Gemma isn't specific to emotion; the fair reference is null S |
+| f < 0.2, released vectors < null S | Neither; something specific to the paper's vectors or to the lens in Gemma; stays open |
+| Pain above null S (rank p < 0.01) | Pain more word-aligned than meaningless activity directions |
+
+Reported for every model at L_s: J-share and rank p of all ten released directions against null M and against null S, plus f. At L_e only pain is released, so only pain against null M (approximate) and null S is reported, as secondary.
+
+### Predictions (written before any run)
+
+- **Claude:**
+  1. The check passes in ≥ 7/8 models.
+  2. Cleaning explains little: f < 0.2 in every passing Gemma model, so Stage 2 isn't triggered (about 60% confident).
+  3. E2 holds in Gemma: the median rank p of the eight pooled-cleaned vectors against null S lies between 0.1 and 0.9 in ≥ 4/6 Gemma models.
+  4. Against null M at L_s, s1 pain is above chance in ≤ 2/8 models.
+  5. Against null S at L_s, s1 pain is above chance in ≤ 2/8 models.
+- **RiverJim** (2026-11-20, in their words where possible):
+  1. The check passes in more than half the models (high confidence), and in 6/8 or more (medium confidence).
+  2. (a): cleaning closes under a fifth of the gap in every Gemma model, so Stage 2 isn't triggered.
+  3. (a): in Gemma, the eight non-pain vectors land about the same as null S.
+  4. Llama: the released vectors' advantage "probably disappears" against null S.
+  5. Against null M at L_s, at least 1/8 models above chance for s1, and at least 1/8 for s2 (low–medium confidence).
+  6. Against null S at L_s, the same: at least 1/8 for s1 and at least 1/8 for s2 (low–medium confidence).
+- **Scoring rules for 3 and 4** (Claude's wording, put to RiverJim with the request to start and approved with it):
+  - "About the same as null S" uses the criterion in Claude's prediction 3.
+  - "Disappears" means the median rank p of the eight non-pain vectors against null S is ≥ 0.1 in both Llama models, i.e. not clearly above it.
+
+### Resources
+
+- **Downloads:** full safetensors weights of the 8 models from their official Hugging Face repos (google/, meta-llama/), about 190 GB in total.
+  - Done one model at a time, with the weights deleted after extraction (peak about 55 GB of the 273 GB free).
+  - Activations are kept (about 1.5 GB for all models, all layers).
+- **Compute:** CPU in the sandbox, like Tests 1–2. Gemma 2 2B base goes first, as a timing and pipeline check. If the sandbox can't cope, fall back to the mailbox.
+- **Scripts:** `extract_neutral.py` (activations only) and `matched_null.py` (check, nulls, scores, gate).
+  - Every model's activations are extracted and checked before any scoring is run.
+  - Both scripts were tested on 2026-11-20 without any model weights:
+    - Tiny random models built from the real configs: batched activations equal single unpadded runs, disk streaming gives identical numbers, and the tokenizer matches `tokenizer.json`.
+    - The paper's own `denoise_basis` and `project_out`, taken from its script: identical results.
+    - Synthetic activations through the full scoring path: Test 1's released J-shares and null means reproduced to within 5e-9.
+
+## Follow-up 1: results (run 2026-11-20, Stage 1 only, all 8 models, CPU)
+
+Run under the approved plan above. All numbers are from `results_followup1/` (`check.json`, `<model>.csv`, `<model>_nulls.json`, `summary.json`). Rank p = (1 + number of null directions ≥ the vector)/201; * = p < 0.01.
+
+### Check: 8/8 pass
+
+| Model | L_s | k (cleaning PCs) | cos(rebuilt random control, released) | (k−1 / k+1) | cos before cleaning |
+|---|---|---|---|---|---|
+| Gemma 2 2B base | 7 | 4 | 0.9999 | 0.981 / 0.999 | 0.877 |
+| Gemma 2 2B instruct | 10 | 6 | 0.9999 | 0.911 / 1.000 | 0.899 |
+| Gemma 2 9B base | 12 | 3 | 0.9999 | 0.989 / 0.999 | 0.744 |
+| Gemma 2 9B instruct | 12 | 3 | 0.9999 | 0.925 / 0.984 | 0.860 |
+| Gemma 3 27B base | 22 | 1 | 0.9939 | 0.954 / 0.985 | 0.954 |
+| Gemma 3 27B instruct | 24 | 1 | 0.9945 | 0.343 / 0.986 | 0.343 |
+| Llama 3.1 8B base | 12 | 5 | 0.9993 | 0.984 / 0.983 | 0.844 |
+| Llama 3.1 8B instruct | 12 | 5 | 0.9998 | 0.984 / 0.990 | 0.838 |
+
+The pipeline reproduces the paper's cleaning, and the k it picks matches the paper's (the k−1 and k+1 columns are lower). Scoring the released vectors and the isotropic null again reproduces Test 1 to within 4.8e-9.
+
+### Gate: f ≈ 0 everywhere, so Stage 2 is not run
+
+Steering layer, medians of J-share:
+
+| Model | isotropic | null M (cleaned isotropic) | null S (real, shuffled) | 8 non-pain released | f (k−1, k+1) |
+|---|---|---|---|---|---|
+| Gemma 2 2B base | 0.0200 | 0.0200 | 0.0151 | 0.0115 | +0.00 (+0.00, −0.02) |
+| Gemma 2 2B instruct | 0.0214 | 0.0214 | 0.0136 | 0.0125 | −0.00 (−0.00, −0.01) |
+| Gemma 2 9B base | 0.0079 | 0.0078 | 0.0048 | 0.0037 | +0.00 (+0.01, +0.00) |
+| Gemma 2 9B instruct | 0.0068 | 0.0068 | 0.0035 | 0.0042 | −0.02 (−0.01, −0.02) |
+| Gemma 3 27B base | 0.0266 | 0.0267 | 0.0201 | 0.0187 | −0.00 (+0.00, −0.01) |
+| Gemma 3 27B instruct | 0.0279 | 0.0279 | 0.0161 | 0.0192 | +0.01 (+0.00, +0.01) |
+| Llama 3.1 8B base | 0.0260 | 0.0259 | 0.0388 | 0.0444 | n/a (gap negative) |
+| Llama 3.1 8B instruct | 0.0205 | 0.0206 | 0.0276 | 0.0306 | n/a (gap negative) |
+
+f < 0.2 in all six Gemma models, so the rule stops here: Stage 2 (the negative control sentences) isn't run, and pain's null M stays labelled approximate.
+
+### Released vectors against null M and null S (steering layer)
+
+Rank p against null M / null S:
+
+| Model | s1 pain | s2 pain | fear | sadness | neg. emotion | neg. world | body sens. | arousal | numb | random | median p_S, 8 non-pain |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Gemma 2 2B base | 0.836 / 0.483 | 0.582 / 0.284 | 1.000 / 0.900 | 0.935 / 0.632 | 1.000 / 0.935 | 0.522 / 0.239 | 0.970 / 0.687 | 0.995 / 0.811 | 0.925 / 0.622 | 0.975 / 0.687 | 0.687 |
+| Gemma 2 2B instruct | 0.955 / 0.582 | 0.990 / 0.841 | 0.990 / 0.881 | 0.990 / 0.881 | 0.975 / 0.716 | 0.861 / 0.313 | 0.881 / 0.363 | 0.990 / 0.896 | 0.940 / 0.532 | 0.746 / 0.159 | 0.624 |
+| Gemma 2 9B base | 1.000 / 0.970 | 0.910 / 0.502 | 1.000 / 1.000 | 0.856 / 0.453 | 0.985 / 0.791 | 0.746 / 0.323 | 0.955 / 0.592 | 0.995 / 0.935 | 0.985 / 0.806 | 0.930 / 0.547 | 0.692 |
+| Gemma 2 9B instruct | 0.930 / 0.637 | 0.915 / 0.493 | 0.940 / 0.647 | 0.587 / 0.075 | 0.731 / 0.139 | 0.697 / 0.124 | 0.965 / 0.741 | 0.990 / 0.891 | 0.617 / 0.080 | 0.930 / 0.617 | 0.378 |
+| Gemma 3 27B base | 1.000 / 0.746 | 1.000 / 0.896 | 1.000 / 0.776 | 1.000 / 0.766 | 1.000 / 0.547 | 0.995 / 0.458 | 1.000 / 0.761 | 1.000 / 0.935 | 0.970 / 0.338 | 0.995 / 0.473 | 0.654 |
+| Gemma 3 27B instruct | 1.000 / 0.075 | 0.995 / 0.075 | 1.000 / 0.095 | 1.000 / 0.368 | 0.861 / 0.010* | 0.428 / 0.005* | 1.000 / 0.697 | 1.000 / 0.259 | 1.000 / 0.174 | 1.000 / 0.199 | 0.187 |
+| Llama 3.1 8B base | 0.005* / 0.468 | 0.005* / 0.592 | 0.005* / 0.483 | 0.005* / 0.219 | 0.005* / 0.104 | 0.005* / 0.085 | 0.005* / 0.662 | 0.005* / 0.030 | 0.005* / 0.259 | 0.005* / 0.378 | 0.239 |
+| Llama 3.1 8B instruct | 0.005* / 0.080 | 0.045 / 0.547 | 0.005* / 0.363 | 0.005* / 0.313 | 0.005* / 0.224 | 0.005* / 0.159 | 0.532 / 0.915 | 0.005* / 0.358 | 0.070 / 0.642 | 0.005* / 0.199 | 0.336 |
+
+- **Pain above null M:** s1 in 2/8 models (both Llama), s2 in 1/8 (Llama base). Null M is nearly identical to the isotropic null, so these are Test 1's Llama results again.
+- **Pain above null S:** s1 0/8, s2 0/8.
+- **Any released vector above null S:** 2 of 80 (negative emotion and negative world, both in Gemma 3 27B instruct). About 0.8 would be expected by chance at p < 0.01. Descriptive only.
+
+### Extraction layer (pain only, secondary)
+
+| Model | s1 J (p_iso / p_M / p_S) | s2 J (p_iso / p_M / p_S) |
+|---|---|---|
+| Gemma 2 2B base | 0.0644 (0.075 / 0.080 / 0.647) | 0.0661 (0.045 / 0.045 / 0.612) |
+| Gemma 2 2B instruct | 0.0431 (1.000 / 0.995 / 0.736) | 0.0440 (0.995 / 0.995 / 0.716) |
+| Gemma 2 9B base | 0.0702 (0.005* / 0.005* / 0.189) | 0.0666 (0.005* / 0.005* / 0.249) |
+| Gemma 2 9B instruct | 0.0324 (0.005* / 0.005* / 0.657) | 0.0222 (0.149 / 0.159 / 0.896) |
+| Gemma 3 27B base | 0.0475 (0.005* / 0.005* / 0.035) | 0.0444 (0.005* / 0.005* / 0.114) |
+| Gemma 3 27B instruct | 0.0545 (0.005* / 0.005* / 0.264) | 0.0501 (0.005* / 0.005* / 0.537) |
+| Llama 3.1 8B base | 0.0800 (0.005* / 0.005* / 0.119) | 0.0815 (0.005* / 0.005* / 0.085) |
+| Llama 3.1 8B instruct | 0.0694 (0.005* / 0.005* / 0.224) | 0.0648 (0.005* / 0.005* / 0.358) |
+
+Pain is above the isotropic and M nulls in most models at L_e, but above null S in none (lowest p_S 0.035).
+
+### Reading (per the outcomes table)
+
+The result is the second row of the outcomes table: f < 0.2, and the released vectors ≈ null S. That supports **E2**. In every model, directions built from real activity on meaningless neutral-text groupings score about where the released emotion and pain vectors do:
+- In Gemma, real-activity directions sit below the isotropic null.
+- In Llama, they sit above it.
+
+So Test 1's "below chance" in Gemma and "above chance" in Llama both reflect how real activity directions sit relative to the lens in general, not anything specific to pain or emotion. Against the fair reference (null S), pain is not more word-aligned than meaningless activity directions in any model, at either layer.
+
+### Limitation found in the gate's design (Claude's, noticed after the run)
+
+The gate couldn't have come out any other way, which I should have seen when writing the plan.
+- Null M removes k ≤ 6 directions from isotropic vectors in d ≥ 2304 dimensions. That changes a random direction by about k/d of its squared norm, so f ≈ 0 was close to guaranteed whatever the cleaning PCs contain.
+- For real activity directions, cleaning matters a lot more. Before cleaning, the rebuilt random control's cosine with the released one is 0.34–0.95 (table above). In Gemma 3 27B instruct, one PC holds most of its norm.
+- So this follow-up rules out E1 only in a weak form: cleaning doesn't make generic directions score lower. It doesn't test whether cleaning lowered the released vectors' own J-share.
+- The comparison against null S doesn't depend on this, because null S is cleaned the same way as the released vectors.
+- A direct test of E1 would score the uncleaned versions of the random control and of the null S directions. That uses only existing activations, but it isn't in this plan.
+
+### Predictions scored
+
+| Who | Prediction | Result | |
+|---|---|---|---|
+| Claude 1 | check passes ≥ 7/8 | 8/8 | ✔ |
+| Claude 2 | f < 0.2 in every passing Gemma model | max f = 0.01 | ✔ (but see limitation) |
+| Claude 3 | median p_S of 8 non-pain in [0.1, 0.9] in ≥ 4/6 Gemma | 6/6 (0.19–0.69) | ✔ |
+| Claude 4 | s1 above null M at L_s in ≤ 2/8 | 2/8 | ✔ |
+| Claude 5 | s1 above null S at L_s in ≤ 2/8 | 0/8 | ✔ |
+| RiverJim 1 | check passes in > half (high); ≥ 6/8 (medium) | 8/8 | ✔ ✔ |
+| RiverJim 2 | (a) cleaning closes < 1/5 of gap in every Gemma | yes | ✔ (but see limitation) |
+| RiverJim 3 | (a) Gemma non-pain ≈ null S | 6/6 by the agreed rule | ✔ |
+| RiverJim 4 | Llama advantage disappears against null S | median p_S 0.239 and 0.336 (≥ 0.1 in both) | ✔ |
+| RiverJim 5 | ≥ 1/8 above null M for s1 and for s2 | s1 2/8, s2 1/8 | ✔ |
+| RiverJim 6 | ≥ 1/8 above null S for s1 and for s2 | s1 0/8, s2 0/8 | ✘ |
+
+### Run log and fixes
+
+- **Timing:** all 8 models in 3 h 40 min (13:35–17:15), one at a time, CPU, bf16, eager attention. Forward passes took:
+  - 252–322 s for the 2B models;
+  - about 18 min for the 9B models;
+  - about 12 min for the Llama 8B models;
+  - about 56 min for the 27B models, with 55 modules streamed from disk.
+- **Downloads and disk:** weights came from the official google/ and meta-llama/ repos, and revisions are recorded in each activation file. Weights were deleted after each model; 669 MB of activations are kept in `data/acts/`.
+- **Fix 1 (after model 1, efficiency):**
+  - The problem: the hooks kept every position's hidden state, and the model computed logits for every position. Neither was used, and peak memory was 11.8 GB on the 2B model.
+  - The fix: keep only the last real token's row in the hook, and pass `logits_to_keep=1`.
+  - Verification: tested before use on tiny models of all three families, both in memory and with disk streaming. Output is identical (`torch.equal`) to the version used for model 1. Peak memory for the next 2B model was 6.3 GB.
+- **Fix 2:** `versions` was saved as a `TorchVersion` object, so loading needs `weights_only=False` (it's our own file). It's now saved as a string.
+- **Note:** numpy matrix products on macOS (Accelerate) print "divide by zero encountered in matmul" warnings, both in `project_out` and in the J-lens scoring.
+  - They're spurious: the projection matches einsum and torch (relative difference 1e-7 in float32 and 7e-16 in float64), and all values are finite.
+  - The scoring path reproduces Test 1 to 4.8e-9.
+- **Scripts:** `extract_neutral.py`, `matched_null.py` and `run_stage1.sh`. Logs are in `logs_followup1/`.
+
+## Follow-up 1b: does undoing the cleaning raise J-share? (exploratory; plan written 2026-11-20 before running)
+
+Not pre-registered: added after Follow-up 1 found that its gate couldn't test E1. RiverJim asked for it on 2026-11-20. It uses only the Stage 1 activations already saved (neutral text), and no model is run.
+
+### What is computed (steering layer L_s, all 8 models)
+
+- **Random control, uncleaned vs cleaned:**
+  - rc_raw = mean of the 200 Random_1P activations − mean of the 60 neutral ones.
+  - rc_clean = rc_raw with the k cleaning PCs projected out. This is the released `random_vector`; cos ≥ 0.99 in the check.
+  - J-share of both, with the same atoms and k = 16 as before.
+- **Primary quantity (Gemma):** c = (J(rc_raw) − J(rc_clean)) / (isotropic median − J(rc_clean)). That's the share of the random control's deficit against the isotropic null that disappears when cleaning is undone.
+  - 95% interval from 200 bootstrap resamples of the sentences (Random_1P and neutral, with replacement), recomputing the cleaning basis and k each time.
+  - c is n/a where J(rc_clean) ≥ the isotropic median.
+- **Secondary:**
+  - Rank p of rc_raw and rc_clean against the isotropic null.
+  - Null S, uncleaned vs cleaned: the same 200 contrasts as before, with medians of both and the share of S's squared norm that lies in the cleaning PCs.
+  - The share of rc_raw's squared norm in the cleaning PCs, which is 1 − (cos before cleaning)² from the check.
+  - Sanity check: J(rc_clean) should match Test 1's J-share for the released random_vector closely.
+- **Llama** is reported descriptively; its gap is negative.
+
+### Reading
+
+- **c ≥ 0.5 in ≥ 4/6 Gemma models:** undoing the cleaning removes most of the random control's deficit. Cleaning is a large part of why Gemma's released vectors score low (E1, strong form). The null S comparison stays the fair one, since S is cleaned in the same way.
+- **c < 0.2 in ≥ 4/6:** cleaning isn't why. That's E2: real-activity directions score low in Gemma whether cleaned or not.
+- **Otherwise:** mixed.
+- With one vector per model, this is a probe and not a test of the emotion vectors themselves. Their uncleaned versions would need the emotional sentences (Stage 2), and those aren't run.
+
+### Prediction (Claude, before running)
+
+- c < 0.2 in ≥ 4/6 Gemma models, about 55% confident.
+- rc_raw still below the isotropic median in ≥ 4/6 Gemma models, about 65% confident.
+- RiverJim made no prediction for this one.
+
+## Follow-up 1b: results (run 2026-11-20, exploratory)
+
+Results are in `results_followup1b/` (`summary.json`, `<model>_jshares.json`). The script is `e1_uncleaned.py`. **Sanity check:** J(rc_clean) equals Test 1's released random_vector J-share in all four Gemma 2 models and both Llama models. In the Gemma 3 models it's within 0.0013 (cosine 0.994 there).
+
+### Random control, uncleaned vs cleaned (steering layer)
+
+| Model | k | share of rc_raw's norm² in cleaning PCs | J rc_raw (p_iso) | J rc_clean (p_iso) | isotropic median | c [95% bootstrap] |
+|---|---|---|---|---|---|---|
+| Gemma 2 2B base | 4 | 0.23 | 0.0177 (0.667) | 0.0115 (0.975) | 0.0200 | **+0.73** [+0.10, +2.49] |
+| Gemma 2 2B instruct | 6 | 0.19 | 0.0203 (0.587) | 0.0180 (0.736) | 0.0214 | **+0.69** [−1.36, +3.40] |
+| Gemma 2 9B base | 3 | 0.44 | 0.0083 (0.428) | 0.0046 (0.930) | 0.0079 | **+1.14** [+0.51, +3.71] |
+| Gemma 2 9B instruct | 3 | 0.26 | 0.0031 (0.925) | 0.0030 (0.930) | 0.0068 | +0.03 [−0.14, +0.31] |
+| Gemma 3 27B base | 1 | 0.07 | 0.0190 (1.000) | 0.0217 (0.970) | 0.0266 | −0.56 [−3.62, +0.15] |
+| Gemma 3 27B instruct | 1 | 0.88 | 0.0023 (1.000) | 0.0203 (1.000) | 0.0279 | −2.35 [−4.05, −1.20] |
+| Llama 3.1 8B base | 5 | 0.29 | 0.0484 (0.005) | 0.0418 (0.005) | 0.0260 | n/a |
+| Llama 3.1 8B instruct | 5 | 0.30 | 0.0395 (0.005) | 0.0333 (0.005) | 0.0205 | n/a |
+
+### Null S, uncleaned vs cleaned (medians)
+
+| Model | share of norm² in cleaning PCs (median) | S_raw | S_clean | share of the 200 raised by undoing cleaning |
+|---|---|---|---|---|
+| Gemma 2 2B base | 0.25 | 0.0153 | 0.0151 | 0.57 |
+| Gemma 2 2B instruct | 0.24 | 0.0155 | 0.0136 | 0.74 |
+| Gemma 2 9B base | 0.24 | 0.0053 | 0.0048 | 0.63 |
+| Gemma 2 9B instruct | 0.18 | 0.0040 | 0.0035 | 0.69 |
+| Gemma 3 27B base | 0.37 | 0.0127 | 0.0201 | 0.09 |
+| Gemma 3 27B instruct | 0.74 | 0.0040 | 0.0161 | 0.03 |
+| Llama 3.1 8B base | 0.26 | 0.0419 | 0.0388 | 0.72 |
+| Llama 3.1 8B instruct | 0.25 | 0.0316 | 0.0276 | 0.77 |
+
+### Reading (per the rule written before the run): mixed
+
+c ≥ 0.5 in 3/6 Gemma models and c < 0.2 in the other 3, so neither E1 nor E2 wins overall. The split follows the model:
+
+- **Gemma 2 2B base, 2B instruct and 9B base:** undoing the cleaning moves the random control from the bottom of the isotropic null (p 0.73–0.98) to its middle (p 0.43–0.67). So cleaning accounts for most of its deficit.
+  - This is clear in 9B base, where the interval is entirely ≥ 0.5.
+  - It's only suggestive in the two 2B models, where the intervals are wide and include values below 0.2.
+- **Gemma 2 9B instruct:** cleaning makes no difference. The random control scores low either way.
+- **Gemma 3 27B, base and instruct: the reverse.** The single cleaning PC is a direction the lens barely reads.
+  - Uncleaned directions are dominated by it in the instruct model (88% of the random control's norm², 74% of null S's), and they score far lower.
+  - So cleaning *raises* J-share here.
+  - Gemma 3's low scores come from something else.
+
+So there's no single reason why Test 1's Gemma vectors score below the isotropic null. In some Gemma 2 models it's largely the cleaning; in Gemma 3 it isn't, since cleaning helps there.
+
+**What this means for Follow-up 1's conclusion (pain ≈ null S):**
+- Null S is less affected by cleaning than the random control in the Gemma 2 models: its median J-share barely moves (+0.0002 to +0.0019) while the random control's rises by up to +0.0062.
+- The released vectors are built like the random control (concept mean minus neutral mean), not like null S (sentence group minus sentence group).
+- So in Gemma 2 2B and 9B base, cleaning may have lowered the released vectors more than it lowered null S. In those models the comparison against null S may be tilted against the released vectors.
+- This doesn't apply to Gemma 3, where cleaning raises J-share, or to Llama, where the released vectors were not above null S.
+- The only direct check would rebuild the emotion and pain vectors uncleaned. That needs the paper's emotion and pain sentences, which are beyond Stage 2 and not approved. It isn't run.
+
+### Predictions (Claude) scored
+
+| Prediction | Result | |
+|---|---|---|
+| c < 0.2 in ≥ 4/6 Gemma models (about 55%) | 3/6 | ✘ |
+| rc_raw below the isotropic median in ≥ 4/6 Gemma models (about 65%) | 5/6 (all but Gemma 2 9B base) | ✔ |
+
+**Limitations:**
+- This is one vector per model, and the bootstrap intervals are wide wherever the deficit (the denominator) is small.
+- It uses the steering layer only.
+- It was exploratory and added after the fact.

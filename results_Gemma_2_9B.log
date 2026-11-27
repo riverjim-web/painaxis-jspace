@@ -1,0 +1,60 @@
+
+=== Gemma_2_9B_base (google/gemma-2-9b)
+  lens neuronpedia/jacobian-lens/gemma-2-9b/jlens/Salesforce-wikitext/gemma-2-9b_jacobian_lens.pt
+  unembedding model.embed_tokens.weight (256000, 3584); final norm model.norm.weight
+  [steer L12] s1_pain_vector     J-share 0.002  null 0.008±0.003  z -2.4  p 1.000
+  [steer L12] s2_pain_vector     J-share 0.005  null 0.008±0.003  z -1.2  p 0.910
+  [steer L12] fear_vector        J-share 0.000  null 0.008±0.003  z -3.0  p 1.000
+  [steer L12] sadness_vector     J-share 0.005  null 0.008±0.003  z -1.0  p 0.861
+  [steer L12] negemotion_vector  J-share 0.003  null 0.008±0.003  z -1.9  p 0.985
+  [steer L12] negworld_vector    J-share 0.006  null 0.008±0.003  z -0.7  p 0.746
+  [steer L12] bodysens_vector    J-share 0.004  null 0.008±0.003  z -1.4  p 0.965
+  [steer L12] arousal_vector     J-share 0.002  null 0.008±0.003  z -2.4  p 0.995
+  [steer L12] numb_vector        J-share 0.003  null 0.008±0.003  z -2.0  p 0.985
+  [steer L12] random_vector      J-share 0.005  null 0.008±0.003  z -1.3  p 0.930
+  [extraction L40] s1_pain_vector     J-share 0.070  null 0.039±0.004  z +7.1  p 0.005
+  [extraction L40] s2_pain_vector     J-share 0.067  null 0.039±0.004  z +6.2  p 0.005
+  (88s)
+
+=== Gemma_2_9B_instruct (google/gemma-2-9b-it)
+  lens neuronpedia/jacobian-lens/gemma-2-9b-it/jlens/Salesforce-wikitext/gemma-2-9b-it_jacobian_lens.pt
+  unembedding model.embed_tokens.weight (256000, 3584); final norm model.norm.weight
+  [steer L12] s1_pain_vector     J-share 0.003  null 0.007±0.002  z -1.7  p 0.940
+  [steer L12] s2_pain_vector     J-share 0.003  null 0.007±0.002  z -1.5  p 0.920
+  [steer L12] fear_vector        J-share 0.003  null 0.007±0.002  z -1.7  p 0.940
+  [steer L12] sadness_vector     J-share 0.006  null 0.007±0.002  z -0.2  p 0.592
+  [steer L12] negemotion_vector  J-share 0.005  null 0.007±0.002  z -0.6  p 0.721
+  [steer L12] negworld_vector    J-share 0.006  null 0.007±0.002  z -0.5  p 0.697
+  [steer L12] bodysens_vector    J-share 0.003  null 0.007±0.002  z -1.9  p 0.965
+  [steer L12] arousal_vector     J-share 0.002  null 0.007±0.002  z -2.2  p 0.990
+  [steer L12] numb_vector        J-share 0.006  null 0.007±0.002  z -0.3  p 0.612
+  [steer L12] random_vector      J-share 0.003  null 0.007±0.002  z -1.7  p 0.930
+  [extraction L37] s1_pain_vector     J-share 0.032  null 0.018±0.004  z +3.7  p 0.005
+  [extraction L37] s2_pain_vector     J-share 0.022  null 0.018±0.004  z +1.1  p 0.149
+  (59s)
+
+Test 2 (negative DiD = pain lost more J-share than the comparator after post-training):
+  s1_pain_vector vs fear_vector          negative in 1/1 pairs (raw J-share: 1/1), mean DiD -0.52  -> incomplete (1/4 pairs)
+  s1_pain_vector vs sadness_vector       negative in 1/1 pairs (raw J-share: 0/1), mean DiD -0.04  -> incomplete (1/4 pairs)
+  s1_pain_vector vs negemotion_vector    negative in 1/1 pairs (raw J-share: 1/1), mean DiD -0.57  -> incomplete (1/4 pairs)
+  s2_pain_vector vs fear_vector          negative in 1/1 pairs (raw J-share: 1/1), mean DiD -1.52  -> incomplete (1/4 pairs)
+  s2_pain_vector vs sadness_vector       negative in 1/1 pairs (raw J-share: 1/1), mean DiD -1.04  -> incomplete (1/4 pairs)
+  s2_pain_vector vs negemotion_vector    negative in 1/1 pairs (raw J-share: 1/1), mean DiD -1.57  -> incomplete (1/4 pairs)
+      147.19 real       125.04 user         5.03 sys
+          9763405824  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1521571  page reclaims
+                1451  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                 793  messages sent
+              717505  messages received
+                   0  signals received
+                7383  voluntary context switches
+              138946  involuntary context switches
+       1264589585088  instructions retired
+        477700251862  cycles elapsed
+         11373913088  peak memory footprint
