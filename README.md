@@ -760,7 +760,7 @@ s1 pain at the steering layer scores like a planted direction (16 related words)
 
 ## Follow-up 4: can anything natural score "yes"? (plan, written 2026-11-27 before any run)
 
-Status: **draft, awaiting RiverJim's approval and predictions.** Nothing below has been run.
+Status: **approved by RiverJim on 2026-11-27** (plan requested with "Yes please"; predictions sent in reply to the request for predictions and a go). Nothing below had been run when the predictions were recorded and this version was committed.
 
 ### Why
 
@@ -820,7 +820,15 @@ Neutral geography facts only. No steering, and no text is generated. The "I feel
 - **B2.** Next word, steering layer: amount-yes in at most 1 of 4 models. (65%)
 - **B3.** Paper format, steering layer: amount-yes in at most 1 of 4 models. (70%)
 - **B4.** Paper format, steering layer: the capital's or the country's token is among the 16 atoms for at least half of the valid capitals, in at least 2 of 4 models. (50%)
-- **RiverJim:** to be added.
+- **RiverJim** (2026-11-27, after talking the questions through with an outside model, Neon):
+  - **A1.** Lightly removed, single word, scores above 50%: yes, 85%.
+  - **A2.** Lightly removed, bar for "yes" ≤ 10% at the steering layer: yes, 80%.
+  - **A3.** Heavily removed (top 16), same bar: lean yes, 60%. "It'll be tight, right on the 5–10% borderline."
+  - **B1.** Deep layer, next word: yes on the word (90%) and yes on amount (80%).
+  - **B2.** Steering layer, next word, yes on amount: lean no, 60%.
+  - **B3.** Steering layer, paper format, yes on amount: no, 75%.
+  - **B4.** Steering layer, paper format, capital or country among the 16 words for at least half the capitals in at least 2 of 4 models: lean yes, 60%. "If 5 is No and 6 is Yes, that's a huge interpretive win for understanding what the pain vector was actually doing."
+- **Scoring rules** (Claude's wording): RiverJim's answers are scored by the same criteria as Claude's A1–B4, with two notes. A1 counts as yes if the median is above 0.5 in at least 14 of 16 cases (no upper limit). B2 and B3 "no" mean amount-yes in at most 1 of 4 models.
 
 ### Resources
 
