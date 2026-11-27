@@ -624,7 +624,7 @@ Values shown as 0.050* are 5/101 = 0.0495.
 
 ## Follow-up 3: what does a "yes" look like? Planted directions (plan, written 2026-11-27 before any run)
 
-Status: **draft, awaiting RiverJim's approval and predictions.** Nothing below has been run.
+Status: **approved by RiverJim on 2026-11-27** ("Step 1 it is"; predictions given the same day). Nothing below had been run when the predictions were recorded and this version was committed.
 
 ### Why
 
@@ -664,7 +664,12 @@ No model is run. Inputs are the saved neutral-text activations and the cached le
 2. With 64 random words at f = 1, the median J-share is below 0.5 in every case. The measure misses most of a direction spread over 64 unrelated words.
 3. The detection line at the steering layer, for 16 related words, is f ≤ 0.05 in at least 6 of 8 models. A "yes" needs very little word content.
 4. s1 pain at the steering layer scores like a direction with under 5% planted word content in all 8 models.
-- **RiverJim:** to be added.
+- **RiverJim** (2026-11-27), answering the same four questions:
+  1. Yes, 70%.
+  2. Yes, 85%.
+  3. Yes (65%) for the 4-word and 16-word bundles; no (65%) for the 64-word bundles.
+  4. Yes, 75%.
+- **Scoring rule for RiverJim's 3** (Claude's wording): at the steering layer with related words, the detection line is f ≤ 0.05 in at least 6 of 8 models for N = 4 and for N = 16, and is above 0.05 in at least 5 of 8 models for N = 64.
 
 ### Resources
 
