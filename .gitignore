@@ -4,3 +4,4 @@ logs_followup1/
 __pycache__/
 *.pyc
 .DS_Store
+results_followup3/run.log

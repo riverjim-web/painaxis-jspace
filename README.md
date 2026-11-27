@@ -674,3 +674,86 @@ No model is run. Inputs are the saved neutral-text activations and the cached le
 ### Resources
 
 A few minutes per model on CPU. New script `planted.py`; outputs in `results_followup3/`.
+
+## Follow-up 3: results (run 2026-11-27)
+
+Run under the approved plan above. Files are in `results_followup3/` (`<model>.json`, `summary.json`, `run_summary.log`). The script is `planted.py`. All 8 models, both layers, 720 planted directions each.
+
+### Conversion chart: the score tracks the true word share, plus a small offset
+
+Median J-share over the 16 model–layer cases:
+
+| Planted bundle | f = 0.02 | 0.05 | 0.10 | 0.25 | 0.50 | 1.00 |
+|---|---|---|---|---|---|---|
+| 4 random words | 0.055 | 0.082 | 0.130 | 0.275 | 0.517 | 1.000 |
+| 16 random words | 0.060 | 0.086 | 0.132 | 0.260 | 0.497 | 0.969 |
+| 64 random words | 0.062 | 0.089 | 0.140 | 0.267 | 0.489 | 0.922 |
+| 4 related words | 0.054 | 0.082 | 0.129 | 0.273 | 0.516 | 1.000 |
+| 16 related words | 0.056 | 0.083 | 0.129 | 0.272 | 0.509 | 0.997 |
+| 64 related words | 0.057 | 0.085 | 0.132 | 0.276 | 0.505 | 0.982 |
+
+- J ≈ f plus about 0.02–0.04. The offset is roughly the background's own J-share, and it is larger at the extraction layer.
+- The per-model table for 16 related words is in `summary.json` (`chart.related_16`). At f = 0.25 it ranges from 0.255 to 0.295.
+
+### The 16-word limit hides little, because word atoms overlap
+
+A direction made entirely of 64 words still scores 0.92 (random) to 0.98 (related) at the median. The lowest case is 0.64.
+
+The reason, checked afterwards on two models: word atoms are not independent directions.
+- At the steering layer the mean cosine between two random word atoms is 0.27 in Gemma 2 2B base and 0.11 in Llama 3.1 8B base. A single shared component holds 28% and 24% of 400 random atoms' squared length.
+- At the extraction layer the mean cosine is 0.08 and 0.03.
+- So a bundle of many words is mostly their shared "any word" direction, and a few atoms rebuild it.
+
+### Detection line: a "yes" needs 2–5% word content at the steering layer
+
+Smallest f at which at least 16 of 20 planted directions beat 199 of the 200 null S directions:
+
+| Layer | Bundle | Per model (order as in the tables above) |
+|---|---|---|
+| Steering | every N and both word types | 0.02 in the six Gemma models; 0.02–0.05 in the two Llama models |
+| Extraction | 4 or 16 related words | 0.10, 0.10, 0.05, 0.10, 0.05, 0.05, 0.05, 0.10 |
+| Extraction | 64 words | 0.02–0.05 |
+
+0.02 is the smallest f tested, so the true line in Gemma may be lower.
+
+### Reading the pain scores
+
+s1 pain at the steering layer scores like a planted direction (16 related words) with this much word content:
+
+| Model | s1 J-share | Background median | Equivalent f |
+|---|---|---|---|
+| Gemma 2 2B base | 0.0154 | 0.0156 | 0 (at or below background) |
+| Gemma 2 2B instruct | 0.0130 | 0.0142 | 0 |
+| Gemma 2 9B base | 0.0016 | 0.0050 | 0 |
+| Gemma 2 9B instruct | 0.0030 | 0.0039 | 0 |
+| Gemma 3 27B base | 0.0179 | 0.0188 | 0 |
+| Gemma 3 27B instruct | 0.0213 | 0.0172 | 0.004 |
+| Llama 3.1 8B base | 0.0396 | 0.0383 | 0.001 |
+| Llama 3.1 8B instruct | 0.0369 | 0.0283 | 0.008 |
+
+### Reading
+
+- **The measure works.** When word content is planted, it reads it back at close to the true amount, at both layers, in every model. A "yes" at the steering layer is possible and would be obvious: 2–5% of planted word content is enough to clear the study's line.
+- **So the steering-layer result for pain is a real "no" on amount,** not a blind spot. The pain direction has under 1% more sparse word content than ordinary activity directions do, in every model.
+- **Together with Follow-up 2:** the few distress words found in s1's list are real, but they amount to well under 1% of the direction.
+- **Caveat on what was planted.** Because word atoms share a large common component at the steering layer, a planted bundle is partly that shared direction. The calibration shows the measure detects word-atom content in general. It does not show how well it would detect content specific to a few words once the shared part is set aside. A stricter version would remove the shared component before planting; it is not run here.
+- **Still missing:** a natural positive control, a direction the model itself builds when it is about to say a specific word. That needs model runs on neutral prompts.
+
+### Predictions scored
+
+| Who | Prediction | Result | |
+|---|---|---|---|
+| Claude 1 | f = 0.25 gives 0.20–0.30 in ≥ 14/16 cases, 4 or 16 words | 15, 16, 16, 16 of 16 | ✔ |
+| Claude 2 | 64 random words at f = 1 score below 0.5 everywhere | median 0.92; highest case 0.99 | ✘ |
+| Claude 3 | steering, 16 related words: line ≤ 0.05 in ≥ 6/8 | 8/8 | ✔ |
+| Claude 4 | s1 equivalent f < 0.05 in 8/8 | 8/8 (all under 0.01) | ✔ |
+| RiverJim 1 | score matches the true share for small bundles (70%) | yes | ✔ |
+| RiverJim 2 | the measure badly undercounts 64 words (85%) | no | ✘ |
+| RiverJim 3a | line ≤ 0.05 for 4 and 16 words (65%) | 8/8 and 8/8 | ✔ |
+| RiverJim 3b | line above 0.05 for 64 words (65%) | ≤ 0.05 in 8/8 | ✘ |
+| RiverJim 4 | s1 corresponds to under 5% everywhere (75%) | 8/8 | ✔ |
+
+### Run log
+
+- About 40 s for a 2B model and about 15 minutes for all 8. No bugs found.
+- The atom-overlap check (mean cosine, shared component) was added after seeing prediction 2 fail. It used 400 random atoms in Gemma 2 2B base and Llama 3.1 8B base only, and is descriptive.

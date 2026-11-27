@@ -1,0 +1,206 @@
+<title>Swap the Crowd</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* Layout: one reading column (~66ch) for the text, one wider plate for the figure.
+   The figure is a ruler: J-share runs left to right, the crowd piles up on it, and the
+   released vectors are fixed pins. Amber means one thing only: the pain vectors. */
+:root {
+  --bg: #f2f4f5; --paper: #fbfcfc; --ink: #111518; --ink-2: #45505a; --muted: #6f7a84;
+  --rule: #d8dee2; --rule-2: #e7ebee; --amber: #a85f00; --hl: rgba(255, 166, 28, 0.22);
+  --chip: #e8ecef; --crowd: #8b98a3; --pin: #45505a; --axis: #c2c8cd;
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --col: 41rem; --plate: 60rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1214; --paper: #151a1d; --ink: #e8ecee; --ink-2: #aeb8c0; --muted: #808b94;
+    --rule: #283035; --rule-2: #1f262a; --amber: #f2a541; --hl: rgba(242, 165, 65, 0.2);
+    --chip: #222a2f; --crowd: #6c7882; --pin: #aeb8c0; --axis: #3a444b; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1214; --paper: #151a1d; --ink: #e8ecee; --ink-2: #aeb8c0; --muted: #808b94;
+  --rule: #283035; --rule-2: #1f262a; --amber: #f2a541; --hl: rgba(242, 165, 65, 0.2);
+  --chip: #222a2f; --crowd: #6c7882; --pin: #aeb8c0; --axis: #3a444b; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.col { max-width: var(--col); margin-inline: auto; }
+.plate { max-width: var(--plate); margin: 2rem auto; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1.25rem; }
+.kicker { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.5rem; }
+h1 { font-family: var(--font-display); font-weight: 750; font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.05; margin: 0 0 1rem; text-wrap: balance; }
+h2 { font-family: var(--font-display); font-weight: 650; font-size: 1.15rem; margin: 0 0 0.25rem; }
+p { margin: 0 0 1rem; }
+.lede { font-size: 1.2rem; color: var(--ink-2); }
+.pain { color: var(--amber); font-weight: 600; }
+.controls { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: end; margin: 1rem 0 0.5rem; }
+.ctl { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.ctl > span { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+select { font: 500 0.9rem var(--font-display); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 4px; padding: 0.45rem 0.6rem; max-width: 100%; }
+.seg { display: flex; flex-wrap: wrap; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+.seg button { font: 500 0.9rem var(--font-display); color: var(--ink-2); background: var(--bg); border: 0; border-right: 1px solid var(--rule); padding: 0.45rem 0.75rem; cursor: pointer; }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.seg button:focus-visible, select:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.verdict { font-family: var(--font-display); font-size: 1.05rem; margin: 1rem 0 0.25rem; min-height: 3.2em; }
+.verdict b { font-weight: 650; }
+.stamp { display: inline-block; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase; border: 1.5px solid currentColor; border-radius: 3px; padding: 0.05rem 0.4rem; margin-left: 0.3rem; white-space: nowrap; }
+.stamp.up { color: var(--ink); } tr.pain .stamp.up, .verdict .stamp.up { color: var(--amber); } .stamp.mid { color: var(--muted); } .stamp.down { color: var(--ink-2); }
+.note { font-size: 0.92rem; color: var(--ink-2); background: var(--hl); border-radius: 4px; padding: 0.5rem 0.75rem; margin: 0.5rem 0 0; }
+svg { display: block; width: 100%; height: auto; }
+svg text { font-family: var(--font-mono); font-size: 12px; fill: var(--muted); }
+.dot { fill: var(--crowd); opacity: 0.8; transition: transform 0.6s cubic-bezier(.3,.7,.2,1); }
+.pinline { stroke: var(--pin); stroke-width: 1.2; opacity: 0.55; }
+.pinline.pain { stroke: var(--amber); stroke-width: 2.2; opacity: 1; }
+.pinline.ctrl { stroke-dasharray: 4 3; }
+.pinline.hi { stroke-width: 3; opacity: 1; }
+text.pinlabel { fill: var(--amber); font-weight: 600; font-size: 12.5px; }
+text.axlabel { fill: var(--ink-2); }
+.axis { stroke: var(--axis); stroke-width: 1; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; margin-top: 0.75rem; }
+th { font: 500 0.7rem var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--rule); }
+td { padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--rule-2); font-family: var(--font-display); }
+td.num, th.num { text-align: right; font-family: var(--font-mono); }
+tr.pain td:first-child { color: var(--amber); font-weight: 650; }
+tbody tr:hover { background: var(--chip); }
+.bar { display: inline-block; height: 0.5rem; background: var(--crowd); border-radius: 1px; vertical-align: middle; margin-right: 0.4rem; }
+tr.pain .bar { background: var(--amber); }
+.tablewrap { overflow-x: auto; }
+.src { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); margin: 0.75rem 0 0; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { .dot { transition: none; } }
+</style>
+
+<div class="col">
+  <p class="kicker">Draft · Figure 1 of 3 · Pain Axis in the J-space</p>
+  <h1>The dots never move. The verdict does.</h1>
+  <p class="lede">A study released a <span class="pain">pain direction</span> for open models. We asked how much of it a few words can rebuild, and whether that is more than chance. The answer turned on what we let chance be.</p>
+  <p>Each pin below is one released direction, placed by its score: the share of the direction that sixteen word-directions can rebuild. Behind the pins is a crowd of 200 baseline directions scored the same way. Choose who is in the crowd, and watch what happens to the verdict.</p>
+</div>
+
+<div class="plate">
+  <h2 id="figtitle">Released directions against a crowd of 200</h2>
+  <div class="controls">
+    <label class="ctl"><span>Model</span><select id="model"></select></label>
+    <div class="ctl"><span>Layer</span><div class="seg" id="layer" role="group" aria-label="Layer">
+      <button type="button" data-v="steer">Steering layer</button><button type="button" data-v="extraction">Deep layer</button></div></div>
+    <div class="ctl"><span>Who is in the crowd</span><div class="seg" id="crowd" role="group" aria-label="Crowd">
+      <button type="button" data-v="iso">White noise</button><button type="button" data-v="M">Cleaned noise</button><button type="button" data-v="S">The model's own activity</button></div></div>
+    <div class="ctl"><span>Scale</span><div class="seg" id="zoom" role="group" aria-label="Scale">
+      <button type="button" data-v="close">Close-up</button><button type="button" data-v="full">Whole ruler</button></div></div>
+  </div>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+  <svg id="fig" viewBox="0 0 900 330" role="img" aria-labelledby="figtitle"></svg>
+  <p class="note" id="note" hidden></p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Direction</th><th class="num">Rebuilt from 16 words</th><th>Beats how many of the 200</th><th>Reading</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <p class="src" id="src"></p>
+</div>
+
+<div class="col">
+  <p><b>White noise</b> is 200 directions pointing anywhere at random. <b>Cleaned noise</b> is the same 200 after the study's cleaning step. <b>The model's own activity</b> is 200 directions made by subtracting the model's average response to one random handful of factual sentences from its response to another.</p>
+  <p>A direction counts as above chance only if it beats at least 199 of the 200. That is a high bar, and it can only catch a large effect.</p>
+</div>
+
+<script>
+const DATA = /*DATA*/;
+const state = { m: 6, layer: "steer", crowd: "iso", zoom: "close" };
+const NS = "http://www.w3.org/2000/svg";
+const W = 900, H = 330, L = 24, R = 24, AX = 270, TOP = 46, RAD = 3.1, STEP = 6.6;
+const svg = document.getElementById("fig");
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
+const gAxis = el("g", {}), gPins = el("g", {}), gDots = el("g", {});
+const dots = []; for (let i = 0; i < 200; i++) dots.push(el("circle", { r: RAD, class: "dot" }, gDots));
+const pct = (x, dp) => (x * 100).toFixed(dp === undefined ? 1 : dp) + "%";
+const CROWD = { iso: "white noise", M: "cleaned noise", S: "the model's own activity" };
+
+function ticks(max) {
+  const steps = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.25];
+  const s = steps.find(s => max / s <= 7) || 0.25, out = [];
+  for (let v = 0; v <= max + 1e-9; v += s) out.push(+v.toFixed(4));
+  return out;
+}
+
+function draw() {
+  const m = DATA[state.m], lay = m.layers[state.layer], crowd = lay[state.crowd];
+  const all = lay.iso.concat(lay.M, lay.S, lay.vecs.map(v => v.j));
+  const max = state.zoom === "full" ? 1 : Math.max(...all) * 1.06;
+  const x = v => L + (W - L - R) * v / max;
+
+  // axis
+  gAxis.replaceChildren();
+  el("line", { x1: L, x2: W - R, y1: AX, y2: AX, class: "axis" }, gAxis);
+  for (const t of ticks(max)) {
+    el("line", { x1: x(t), x2: x(t), y1: AX, y2: AX + 5, class: "axis" }, gAxis);
+    el("text", { x: x(t), y: AX + 20, "text-anchor": "middle" }, gAxis).textContent = pct(t, max < 0.03 ? 1 : 0);
+  }
+  el("text", { x: L, y: AX + 44, class: "axlabel" }, gAxis).textContent = "Share of the direction that 16 words rebuild →";
+  if (state.zoom === "full") el("text", { x: W - R, y: AX + 44, "text-anchor": "end", class: "axlabel" }, gAxis).textContent = "a single word scores 100%";
+
+  // crowd: pile dots into columns
+  const cols = new Map(), pos = [];
+  const order = crowd.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]);
+  for (const [v] of order) { const c = Math.round(x(v) / STEP); const n = cols.get(c) || 0; cols.set(c, n + 1); pos.push([c, n]); }
+  const tallest = Math.max(...cols.values()), dy = Math.min(STEP, (AX - TOP - 30) / tallest);
+  order.forEach(([, i], r) => { dots[r].style.transform = `translate(${pos[r][0] * STEP}px, ${AX - RAD - 2 - pos[r][1] * dy}px)`; });
+
+  // pins
+  gPins.replaceChildren();
+  const pains = [];
+  for (const v of lay.vecs) {
+    const isPain = v.id.includes("pain");
+    const ln = el("line", { x1: x(v.j), x2: x(v.j), y1: isPain ? TOP : TOP + 26, y2: AX, class: "pinline" + (isPain ? " pain" : "") + (v.id === "random_vector" ? " ctrl" : ""), "data-id": v.id }, gPins);
+    if (isPain) pains.push(v);
+  }
+  pains.sort((a, b) => a.j - b.j).forEach((v, i) => {
+    const right = i === pains.length - 1 && pains.length > 1;
+    el("text", { x: x(v.j) + (right ? 6 : -6), y: TOP + 4 + (right ? 0 : 16) * (pains.length > 1 ? 1 : 0), "text-anchor": right ? "start" : "end", class: "pinlabel" }, gPins).textContent = v.n;
+  });
+
+  // table
+  const body = document.getElementById("rows"); body.replaceChildren();
+  const read = b => b >= 199 ? ["Above chance", "up"] : b <= 1 ? ["Below nearly all", "down"] : ["In the crowd", "mid"];
+  const sorted = lay.vecs.slice().sort((a, b) => (b.id.includes("pain") - a.id.includes("pain")) || b.j - a.j);
+  for (const v of sorted) {
+    const beats = crowd.filter(c => c < v.j).length, [txt, cls] = read(beats);
+    const tr = document.createElement("tr"); if (v.id.includes("pain")) tr.className = "pain";
+    tr.innerHTML = `<td>${v.n}</td><td class="num">${pct(v.j, 2)}</td><td><span class="bar" style="width:${(beats / 200 * 5).toFixed(2)}rem"></span>${beats}</td><td><span class="stamp ${cls}">${txt}</span></td>`;
+    tr.addEventListener("mouseenter", () => gPins.querySelector(`[data-id="${v.id}"]`).classList.add("hi"));
+    tr.addEventListener("mouseleave", () => gPins.querySelector(`[data-id="${v.id}"]`).classList.remove("hi"));
+    body.appendChild(tr);
+  }
+
+  // verdict line
+  const s1 = lay.vecs.find(v => v.id === "s1_pain_vector"), b1 = crowd.filter(c => c < s1.j).length, [t1, c1] = read(b1);
+  document.getElementById("verdict").innerHTML = `In <b>${m.name}</b>, layer ${lay.L} of ${m.nLayers}, against <b>${CROWD[state.crowd]}</b>: <span class="pain">Pain (set 1)</span> beats <b>${b1}</b> of 200.<span class="stamp ${c1}">${t1}</span>`;
+
+  // notes
+  const note = document.getElementById("note"); let msg = "";
+  if (state.crowd === "M") msg = `That switch moved almost nothing. Cleaning removes ${lay.k} direction${lay.k > 1 ? "s" : ""} out of ${m.d.toLocaleString("en")}, and a random direction has almost none of itself in any ${lay.k > 1 ? lay.k : "one"} of them. We built this baseline to test whether cleaning explained the result. It could never have shown anything.`;
+  else if (state.zoom === "full") msg = `This is the whole scale. Nothing in this view, pin or crowd, scores above ${pct(Math.max(...all), 0)}.`;
+  else if (state.layer === "extraction") msg = "Only the two pain directions were released at this layer.";
+  note.hidden = !msg; note.textContent = msg;
+  document.getElementById("src").textContent = `Data: results_followup1/${m.key}_nulls.json (${state.layer}.${state.crowd}) and ${m.key}.csv (jshare).`;
+
+  for (const [id, key] of [["layer", "layer"], ["crowd", "crowd"], ["zoom", "zoom"]])
+    for (const b of document.getElementById(id).children) b.setAttribute("aria-pressed", b.dataset.v === state[key]);
+}
+
+const sel = document.getElementById("model");
+DATA.forEach((m, i) => { const o = document.createElement("option"); o.value = i; o.textContent = m.name; sel.appendChild(o); });
+sel.value = state.m;
+sel.addEventListener("change", () => { state.m = +sel.value; draw(); });
+for (const id of ["layer", "crowd", "zoom"])
+  document.getElementById(id).addEventListener("click", e => { const b = e.target.closest("button"); if (b) { state[id] = b.dataset.v; draw(); } });
+draw();
+</script>
