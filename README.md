@@ -640,6 +640,8 @@ No model is run. Inputs are the saved neutral-text activations and the cached le
   - **Random words:** N tokens drawn at random from the vocabulary.
   - **Related words:** one random token plus the N−1 tokens whose atoms are most similar to it. Real concepts are closer to this case.
 - **The mix:** a planted direction is f parts word content and 1−f parts background, by squared length, with the background made orthogonal to the word content first so that f is exact.
+  - As a formula: x = √f · w + √(1−f) · b, where w is the unit-length word bundle and b is the unit-length background with its component along w removed.
+  - J-share is also a share of squared length (an R²), so a measure that recovered the word content perfectly would give J = f, a straight line. (Formula added 2026-11-27 after an outside review asked which units the mix uses; the design is unchanged.)
 - **Grid:** N in {4, 16, 64}; f in {0.02, 0.05, 0.10, 0.25, 0.50, 1.00}; both word types; 20 repeats each (one per background direction). That's 720 planted directions per model and layer. Fixed seed 20261128 + layer.
 - **Scored exactly as before:** at most 16 atoms, nonnegative weights.
 
@@ -647,7 +649,7 @@ No model is run. Inputs are the saved neutral-text activations and the cached le
 
 1. **Conversion chart:** median J-share for each N, f and word type, per model and layer. Does a direction that is f word content score about f?
 2. **The 16-word limit:** how much of a 64-word direction's content the measure misses.
-3. **Detection line:** the smallest f at which at least 16 of the 20 planted directions beat 199 of the 200 null S directions (the study's "above chance" line). This is how much word content a "yes" needs.
+3. **Detection line:** the smallest f at which at least 16 of the 20 planted directions beat 199 of the 200 null S directions (the study's "above chance" line). This is how much word content a "yes" needs. Reported separately for each N and word type, since the same f in 4 words is a sharper signal than in 64.
 4. **Reading the pain scores:** for each model, the planted f (16 related words) whose median J-share equals s1 pain's J-share, by interpolation. In words: "pain scores like a direction that is about X% word content."
 5. **Recovery:** the share of the 16 chosen atoms that are planted ones.
 
