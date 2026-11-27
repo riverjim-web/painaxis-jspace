@@ -621,3 +621,49 @@ Values shown as 0.050* are 5/101 = 0.0495.
 - **Short lists.** 22 of the 880 lists have fewer than 16 atoms, all in the two Gemma 2 9B models. This happens when no remaining atom has a positive correlation. Three belong to released vectors: s1 pain in 9B base (14), numb in 9B base (15) and s2 pain in 9B instruct (13). Shorter lists have fewer chances to score, which works against those vectors, not for them.
 - **Rater notes.** 22 helper runs of 80 lists each. One rater reported leaving out care words (hospitals, doctors, medication) and counting only words for the pain or illness itself, which matches the instructions.
 - **Unblinded lists.** Claude had seen 8 of 16 words for the released vectors before the run (disclosed in the plan), and none of the null S lists until after scoring.
+
+## Follow-up 3: what does a "yes" look like? Planted directions (plan, written 2026-11-27 before any run)
+
+Status: **draft, awaiting RiverJim's approval and predictions.** Nothing below has been run.
+
+### Why
+
+No direction that *ought* to score high has ever been put through the J-share measure in this study. So we can't say what a positive result would look like, or how much word content a direction needs before the measure notices. This follow-up builds directions with a known amount of word content and scores them. It is a calibration of the instrument, not a test of the pain vectors.
+
+### What is computed
+
+No model is run. Inputs are the saved neutral-text activations and the cached lenses.
+
+- **Where:** all 8 models, at the steering layer and the extraction layer.
+- **Background:** the first 20 null S directions per model and layer (the model's own activity, as in Follow-up 1).
+- **Planted word content:** a set of N word atoms, added with equal positive weights.
+  - **Random words:** N tokens drawn at random from the vocabulary.
+  - **Related words:** one random token plus the N−1 tokens whose atoms are most similar to it. Real concepts are closer to this case.
+- **The mix:** a planted direction is f parts word content and 1−f parts background, by squared length, with the background made orthogonal to the word content first so that f is exact.
+- **Grid:** N in {4, 16, 64}; f in {0.02, 0.05, 0.10, 0.25, 0.50, 1.00}; both word types; 20 repeats each (one per background direction). That's 720 planted directions per model and layer. Fixed seed 20261128 + layer.
+- **Scored exactly as before:** at most 16 atoms, nonnegative weights.
+
+### What is reported (all descriptive)
+
+1. **Conversion chart:** median J-share for each N, f and word type, per model and layer. Does a direction that is f word content score about f?
+2. **The 16-word limit:** how much of a 64-word direction's content the measure misses.
+3. **Detection line:** the smallest f at which at least 16 of the 20 planted directions beat 199 of the 200 null S directions (the study's "above chance" line). This is how much word content a "yes" needs.
+4. **Reading the pain scores:** for each model, the planted f (16 related words) whose median J-share equals s1 pain's J-share, by interpolation. In words: "pain scores like a direction that is about X% word content."
+5. **Recovery:** the share of the 16 chosen atoms that are planted ones.
+
+### Limits
+
+- Planted directions are artificial. Real word-related content may be spread differently, so this gives the measure's best case.
+- It shows what the measure can detect, not whether a real "about to say this word" direction exists at these layers. That needs a natural positive control (model runs on neutral prompts), which is not part of this plan.
+
+### Predictions (Claude, before running)
+
+1. With 4 or 16 planted words, J-share tracks f closely: at f = 0.25 the median is between 0.20 and 0.30 in at least 14 of the 16 model–layer cases, for both word types.
+2. With 64 random words at f = 1, the median J-share is below 0.5 in every case. The measure misses most of a direction spread over 64 unrelated words.
+3. The detection line at the steering layer, for 16 related words, is f ≤ 0.05 in at least 6 of 8 models. A "yes" needs very little word content.
+4. s1 pain at the steering layer scores like a direction with under 5% planted word content in all 8 models.
+- **RiverJim:** to be added.
+
+### Resources
+
+A few minutes per model on CPU. New script `planted.py`; outputs in `results_followup3/`.
