@@ -497,7 +497,7 @@ So there's no single reason why Test 1's Gemma vectors score below the isotropic
 
 ## Follow-up 2: which words? (plan, written 2026-11-27 before any run)
 
-Status: **draft, awaiting RiverJim's approval, rater choice and predictions.** Nothing below has been run.
+Status: **approved by RiverJim on 2026-11-27** ("agree with the small pre-reg follow up"; rater chosen and predictions given the same day). Nothing below had been run when the predictions were recorded and this version was committed.
 
 ### Why
 
@@ -548,10 +548,15 @@ No model is steered or run on the paper's sentences. The rater reads lists of si
   2. s2 pain is on-topic (≥ 3/8), about 50% confident.
   3. The random control passes as not on-topic (≤ 1/8), about 85% confident.
   4. Fear is on-topic (≥ 3/8), about 65% confident.
-- **RiverJim:** to be added.
+- **RiverJim** (2026-11-27, made after reading the 8 stored words per pain list at the steering layer, all 8 models):
+  1. s1 pain is on-topic: yes, 75%.
+  2. s2 pain is on-topic: yes, 65%.
+  3. The random control stays not on-topic: yes, 85%.
+  4. Fear is on-topic: yes, 60%.
+- **Note on Claude's prediction 2:** it was written after seeing one s2 list. Claude then saw the other seven stored s2 lists when printing them for RiverJim, and would now say about 60%. The recorded 50% stands.
 
 ### Resources
 
 - Re-scoring: about 1 minute per model on CPU, from `data/acts` and the cached lenses.
-- Rating: 880 lists twice. The rater is RiverJim's choice and is recorded here before the run.
+- Rating: 880 lists twice. **Rater (RiverJim's choice): fresh Claude helper agents.** Each sees only a batch of 80 lists under random IDs plus the counting rules, with no access to this folder's other files. 11 batches per pass, 22 runs.
 - New script `which_words.py`; outputs in `results_followup2/`.
