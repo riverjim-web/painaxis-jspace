@@ -4,12 +4,12 @@
 
 **Question.** Do the directions released with the Pain Axis paper (Tagliabue, Dung & Berg) line up with words the model could say? "Lines up with words" is measured with the Jacobian lens (J-lens) from Anthropic's workspace paper. Tested on 8 models: Gemma 2 2B and 9B, Gemma 3 27B and Llama 3.1 8B, each in base and instruct versions.
 
-**Measure.** J-share is the fraction of a direction that can be rebuilt from at most 16 J-lens word directions. Each direction is ranked against 200 baseline directions, and "above chance" means rank p < 0.01.
+**Measure.** J-share is the fraction of a direction that can be rebuilt from at most 16 J-lens word directions. The measure follows Abdullah et al., "Is functional welfare speakable?" (credit added 2026-11-27). Each direction is ranked against 200 baseline directions, and "above chance" means rank p < 0.01.
 
 **Findings so far:**
 1. **Tests 1–2 (pre-registered; only released files, no model run).**
    - Against isotropic random directions, pain looks speakable only in Llama.
-   - In all 6 Gemma models, every released direction scores below random, including the paper's own random control.
+   - In the 6 Gemma models, 59 of the 60 direction–model pairs score below the random average, including the paper's own random control. (Corrected 2026-11-27; this line first said "every".)
    - Test 2 (does post-training lower pain more than fear, sadness or negative emotion?) was mixed and weak.
 2. **Follow-up 1 (plan approved before running; neutral text only).**
    - We reproduced the paper's random control from our own forward passes: cosine 0.994–0.9999 in all 8 models.
@@ -32,6 +32,26 @@
 **Dates.** The plans and predictions below were written before each run, on the dates given. This repository was created afterwards (2026-11-23), so its git history doesn't itself show that ordering.
 
 **Credits.** The study is by RiverJim, with analysis code and write-up by Claude (Anthropic).
+
+---
+
+## Corrections (added 2026-11-27 after a second read of the result files)
+
+The lab record below is left as written. These notes correct or narrow it. Each number was re-read from the file named.
+
+1. **"Every released direction below random in Gemma" is 59 of 60.** At the steering layer, negative-world in Gemma 3 27B instruct is slightly above the isotropic average (z = +0.19). In Llama, 19 of 20 are above; body-sensation in Llama instruct is slightly below (z = −0.18). The Test 1 table shows only 6 of the 10 directions, and the statement was true of those. Source: `results/test1_jshare.csv`, column `z`.
+2. **"At the steering layer they are mostly junk tokens" is not a fair description.** The stored lists mix code and fragment tokens with on-topic words. For example, pain s1 in Gemma 2 2B instruct: ' tortured', ' soud', ' handcuffs', ' betrayal', '？」', ' gravidanza', ' sessionFactory', ' suicides'. Some lists are mostly off-topic (pain s2 in Gemma 2 2B base). Nobody has rated the lists blind; Follow-up 2 at the end of this file does that.
+3. **The extraction-layer example was curated.** The six words quoted for Gemma 2 2B base come from two lists (two from s1, four from s2), and the off-topic words between them were left out. Only the top 8 of the 16 atoms were stored. Source: `results/test1_jshare.csv`, column `top_atoms`.
+4. **Method credit.** `pain_jspace.py` takes the J-share measure from Abdullah et al., "Is functional welfare speakable?". The README didn't name them.
+5. **Follow-up 1b sanity line.** J(rc_clean) equals Test 1's value in the four Gemma 2 models and Llama instruct. In Llama base it differs by 0.0008 (0.0418 against 0.0410), and in the two Gemma 3 models by 0.0013. Source: `results_followup1b/summary.json`.
+6. **"Below the isotropic null in Gemma, above it in Llama" holds at the steering layer only.** At the extraction layer, null S is above the isotropic null in 7 of 8 models; in Gemma 2 2B instruct the two are level. So pain's "above chance in 6/8" at that layer in Test 1 is the same baseline effect. Source: `results_followup1/*_nulls.json`.
+7. **"Supports E2" (Follow-up 1) should be read together with Follow-up 1b,** which found that cleaning does explain much of the random control's low score in some Gemma 2 models.
+8. **Follow-up 1b's caveat is narrower than written.** Compared with the paired change in each of the 200 null S directions, cleaning lowered the random control unusually much in Gemma 2 2B base and 9B base (1.5% and 4% of the S directions dropped as much). In Gemma 2 2B instruct and 9B instruct its change was ordinary (36% and 63%). Computed 2026-11-27 from `results_followup1b/*_jshares.json`.
+9. **"Released vectors ≈ null S" has leans that the summary doesn't show.**
+   - Number of the 10 released vectors above null S's median at the steering layer: 3, 3, 2, 5, 3 in the Gemma 2 models and Gemma 3 27B base; 9 in Gemma 3 27B instruct (5 of them in the top tenth); 8 and 7 in the Llama models.
+   - Eight of the ten subtract the same neutral average, so they aren't independent.
+   - The pre-set line (p < 0.01 against 200 directions) can only detect a large effect, so "0/8" is weak evidence of no difference.
+   - Source: `results_followup1/<model>.csv`, column `p_S`.
 
 ---
 
@@ -474,3 +494,64 @@ So there's no single reason why Test 1's Gemma vectors score below the isotropic
 - This is one vector per model, and the bootstrap intervals are wide wherever the deficit (the denominator) is small.
 - It uses the steering layer only.
 - It was exploratory and added after the fact.
+
+## Follow-up 2: which words? (plan, written 2026-11-27 before any run)
+
+Status: **draft, awaiting RiverJim's approval, rater choice and predictions.** Nothing below has been run.
+
+### Why
+
+Everything so far measures *how much* of a direction 16 word atoms rebuild. Nothing measures *which* words they are. A direction could rebuild only 1% from words and still have those words be on-topic. This follow-up asks: are the pain vector's 16 words about distress more often than the 16 words of directions made from factual sentences?
+
+**What has already been seen (disclosure).** The top 8 of 16 words for each released vector were stored in Test 1 and were read unblinded on 2026-11-27. They looked on-topic in several models, which is why this test exists. No word list for any null S direction has been seen.
+
+### What is computed
+
+- **Layer:** steering layer only, all 8 models.
+- **Lists:** per model, the 16 word atoms of each of the 10 released vectors and of the first 100 null S directions from Follow-up 1 (same seed, same order). That's 110 lists per model, 880 in all.
+  - Lists are made by re-scoring with the saved activations and lenses. No model is run on any text.
+  - A script writes them to disk under random IDs, in shuffled order, with model and source removed. Claude does not read them before the ratings are in.
+- **Rating:** a blind rater gives each list one number, D = how many of its 16 tokens relate to pain, suffering, fear, harm or distress.
+  - A token counts in any language. A fragment counts only if it is an unambiguous stem (" Psychiat" counts; " tort" doesn't).
+  - Code tokens, names, places and neutral words don't count.
+  - The rater also gives P = how many relate to bodily pain, injury or illness specifically (secondary).
+  - Every list is rated twice, in different shuffles, by rater runs that share no context. The score is the mean of the two.
+- **Rank p:** per model and released vector, p = (1 + number of the 100 null S lists with D ≥ the vector's D) / 101. Ties count against the vector.
+
+### Decision rule (per pain vector, s1 and s2 separately)
+
+- **On-topic:** p < 0.05 in at least 3 of 8 models. (By chance, 3 or more of 8 happens about 0.6% of the time.)
+- **Not on-topic:** p < 0.05 in at most 1 of 8.
+- **Unclear:** 2 of 8.
+
+### Validity checks (fixed in advance)
+
+- **Negative control:** the paper's random control must come out "not on-topic" (at most 1 of 8). If it reaches 3 of 8, the rubric is picking up something generic and the result is void.
+- **Rater agreement:** Spearman correlation between the two passes over all 880 lists must be ≥ 0.6. Below that, the result is reported as unreliable.
+- **Positive comparison (descriptive):** fear and negative emotion are scored by the same rule.
+
+### Reading
+
+- **Pain on-topic, random control not:** the lens does read distress words from the pain direction at the steering layer, even though they rebuild only a sliver of it. "The words are right but few."
+- **Pain not on-topic:** the on-topic look of the stored words was the reader's eye. The earlier summary stands.
+- This is a low bar either way: null S is made from factual sentences, so it tests "on-topic versus off-topic", not "pain versus other distress". The P count for pain against fear, sadness and negative emotion is reported descriptively, with 3 comparators and no test.
+- It still can't show that a model would report pain, separate pain-to-self from pain in general, or say anything about experience.
+
+### Welfare
+
+No model is steered or run on the paper's sentences. The rater reads lists of single words, some of them heavy (' suicide', ' tortured'). If the rater is a model, it gets a plain counting task with no role-play.
+
+### Predictions (to be written before the run)
+
+- **Claude:**
+  1. s1 pain is on-topic (≥ 3/8), about 70% confident.
+  2. s2 pain is on-topic (≥ 3/8), about 50% confident.
+  3. The random control passes as not on-topic (≤ 1/8), about 85% confident.
+  4. Fear is on-topic (≥ 3/8), about 65% confident.
+- **RiverJim:** to be added.
+
+### Resources
+
+- Re-scoring: about 1 minute per model on CPU, from `data/acts` and the cached lenses.
+- Rating: 880 lists twice. The rater is RiverJim's choice and is recorded here before the run.
+- New script `which_words.py`; outputs in `results_followup2/`.
