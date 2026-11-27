@@ -1,0 +1,62 @@
+
+Gemma_2_2B_base: 10/10 capitals valid (usable); steering L7, extraction L23 of 26
+  steer      next_word              J 0.037 (crowd 0.037)  amount 1/10 no   word 3/10 no   country 5/10  either 6/10 YES
+  steer      paper_format           J 0.029 (crowd 0.021)  amount 0/10 no   word 2/10 no   country 1/10  either 3/10 no
+  steer      paper_format_cleaned   J 0.029 (crowd 0.022)  amount 1/10 no   word 1/10 no   country 1/10  either 2/10 no
+  extraction next_word              J 0.186 (crowd 0.082)  amount 9/10 YES  word 9/10 YES  country 0/10  either 9/10 YES
+  extraction paper_format           J 0.311 (crowd 0.097)  amount 10/10 YES  word 10/10 YES  country 4/10  either 10/10 YES
+  extraction paper_format_cleaned   J 0.313 (crowd 0.098)  amount 10/10 YES  word 10/10 YES  country 5/10  either 10/10 YES
+  next_word     first layer with amount-yes: 16; with word-yes: 15
+     amount by layer: 0 0 0 0 0 0 0 1 2 3 3 5 1 1 3 6 10 9 10 10 10 10 10 9 8 7
+     word by layer:   0 0 0 0 0 1 2 3 4 4 3 3 3 3 3 5 6 4 9 9 8 7 8 9 10 10
+  paper_format  first layer with amount-yes: 20; with word-yes: 16
+     amount by layer: 0 0 0 0 1 2 0 0 1 0 0 1 0 0 0 0 1 0 4 5 10 9 10 10 9 9
+     word by layer:   1 0 1 0 1 0 0 2 0 0 0 0 0 0 0 4 7 3 10 9 10 10 10 10 10 10
+
+Gemma_2_2B_instruct: 10/10 capitals valid (usable); steering L10, extraction L25 of 26
+  steer      next_word              J 0.035 (crowd 0.030)  amount 0/10 no   word 4/10 no   country 4/10  either 6/10 YES
+  steer      paper_format           J 0.023 (crowd 0.016)  amount 2/10 no   word 2/10 no   country 0/10  either 2/10 no
+  steer      paper_format_cleaned   J 0.023 (crowd 0.015)  amount 2/10 no   word 1/10 no   country 0/10  either 1/10 no
+  extraction next_word              J 0.086 (crowd 0.057)  amount 1/10 no   word 10/10 YES  country 0/10  either 10/10 YES
+  extraction paper_format           J 0.147 (crowd 0.065)  amount 6/10 no   word 10/10 YES  country 6/10  either 10/10 YES
+  extraction paper_format_cleaned   J 0.147 (crowd 0.067)  amount 7/10 YES  word 10/10 YES  country 5/10  either 10/10 YES
+  next_word     first layer with amount-yes: 15; with word-yes: 9
+     amount by layer: 0 0 0 0 0 0 0 0 1 0 0 0 0 1 1 9 10 9 10 10 10 10 10 9 9 1
+     word by layer:   0 0 0 0 2 1 2 3 3 5 4 2 5 2 3 3 3 4 9 8 9 9 10 10 10 10
+  paper_format  first layer with amount-yes: 22; with word-yes: 16
+     amount by layer: 0 0 0 0 1 0 0 1 0 2 2 3 0 2 1 1 4 1 0 0 4 4 9 9 9 6
+     word by layer:   1 1 0 1 0 0 0 3 2 2 2 1 2 1 0 0 5 2 5 5 8 9 10 10 10 10
+
+Llama_3.1_8B_base: 10/10 capitals valid (usable); steering L12, extraction L28 of 32
+  steer      next_word              J 0.069 (crowd 0.049)  amount 5/10 no   word 0/10 no   country 1/10  either 1/10 no
+  steer      paper_format           J 0.051 (crowd 0.045)  amount 0/10 no   word 0/10 no   country 0/10  either 0/10 no
+  steer      paper_format_cleaned   J 0.051 (crowd 0.043)  amount 2/10 no   word 0/10 no   country 0/10  either 0/10 no
+  extraction next_word              J 0.178 (crowd 0.078)  amount 10/10 YES  word 10/10 YES  country 2/10  either 10/10 YES
+  extraction paper_format           J 0.276 (crowd 0.095)  amount 10/10 YES  word 10/10 YES  country 3/10  either 10/10 YES
+  extraction paper_format_cleaned   J 0.281 (crowd 0.096)  amount 10/10 YES  word 10/10 YES  country 3/10  either 10/10 YES
+  next_word     first layer with amount-yes: 9; with word-yes: 18
+     amount by layer: 0 0 0 0 0 1 6 3 6 9 9 8 5 2 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10
+     word by layer:   0 0 0 0 0 0 1 1 2 3 1 0 0 0 1 2 1 3 5 7 8 5 7 6 8 8 8 10 10 10 10 9
+  paper_format  first layer with amount-yes: 17; with word-yes: 16
+     amount by layer: 0 0 2 0 0 0 1 3 2 2 2 0 0 0 0 0 5 9 10 10 10 9 10 9 10 10 10 10 10 10 9 7
+     word by layer:   0 0 0 0 0 0 0 0 1 1 1 0 0 0 1 1 5 7 9 9 8 8 8 8 8 9 9 10 10 10 10 9
+
+Llama_3.1_8B_instruct: 10/10 capitals valid (usable); steering L12, extraction L28 of 32
+  steer      next_word              J 0.052 (crowd 0.039)  amount 2/10 no   word 0/10 no   country 2/10  either 2/10 no
+  steer      paper_format           J 0.034 (crowd 0.034)  amount 0/10 no   word 1/10 no   country 0/10  either 1/10 no
+  steer      paper_format_cleaned   J 0.032 (crowd 0.033)  amount 0/10 no   word 0/10 no   country 0/10  either 0/10 no
+  extraction next_word              J 0.155 (crowd 0.071)  amount 10/10 YES  word 10/10 YES  country 4/10  either 10/10 YES
+  extraction paper_format           J 0.284 (crowd 0.084)  amount 9/10 YES  word 10/10 YES  country 5/10  either 10/10 YES
+  extraction paper_format_cleaned   J 0.290 (crowd 0.086)  amount 9/10 YES  word 10/10 YES  country 4/10  either 10/10 YES
+  next_word     first layer with amount-yes: 9; with word-yes: 18
+     amount by layer: 0 0 0 0 0 1 4 2 4 9 8 7 2 1 9 8 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 9
+     word by layer:   0 0 0 0 0 0 0 0 0 1 0 0 0 0 2 2 3 3 7 7 9 6 8 10 8 9 9 10 10 10 10 9
+  paper_format  first layer with amount-yes: 17; with word-yes: 17
+     amount by layer: 0 0 2 0 0 0 1 0 1 2 2 1 0 1 0 0 4 10 10 10 9 9 9 8 10 10 10 9 9 10 9 9
+     word by layer:   0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 1 1 7 6 6 5 6 7 7 9 10 9 10 10 10 10 9
+
+Prediction checks (usable models: 4 of 4)
+  B1. next word, extraction layer: word-yes in 4/4; amount-yes in 3/4
+  B2. next word, steering layer: amount-yes in 0/4
+  B3. paper format, steering layer: amount-yes in 0/4 (cleaned: 0/4)
+  B4. paper format, steering layer: capital or country among the 16 for >= half, in 0/4 (cleaned: 0/4)

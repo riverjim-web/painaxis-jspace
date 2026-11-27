@@ -896,3 +896,126 @@ s1 pain's equivalent f on the "mean removed, 16 related words" chart is 0 in fiv
 | RiverJim A1 | scores above 0.5 (85%) | 16/16 | ✔ |
 | RiverJim A2 | line ≤ 0.10, lightly removed (80%) | 8/8 | ✔ |
 | RiverJim A3 | line ≤ 0.10, heavily removed (60%); "right on the 5–10% borderline" | 8/8; five models at exactly 0.10 | ✔ |
+
+## Follow-up 4, part B: results (run 2026-11-27)
+
+Run under the approved plan above. Files: `results_followup4/<model>_facts.json` (every layer, every capital, the 16 chosen atoms), `facts_summary.json`, `facts_summary.txt`, `facts_run.log`. Scripts: `make_fact_prompts.py`, `extract_facts.py`, `fact_control.py`, `run_followup4b.sh`. Four models were run. The 9B and 27B models were not added (see "Scope").
+
+### Validity: passes in all four
+
+All 10 capitals are valid in every model. The model's top next-word guess is the capital for 55–85% of each capital's 20 next-word prompts.
+
+### The two readouts at the paper's layers
+
+Counts are out of 10 capitals. "Amount" = beats 199 of 200 shuffled directions. "Word" = the capital's own token is among the 16 atoms. J is the median J-share over the 10 capitals, with the crowd's median in brackets. **Bold** = meets the plan's threshold (amount ≥ 7, word ≥ 5).
+
+**Steering layer**
+
+| Model (layer) | Next word: J (crowd) | Amount | Word | Paper format: J (crowd) | Amount | Word | Country |
+|---|---|---|---|---|---|---|---|
+| Gemma 2 2B base (7) | 0.037 (0.037) | 1 | 3 | 0.029 (0.021) | 0 | 2 | 1 |
+| Gemma 2 2B instruct (10) | 0.035 (0.030) | 0 | 4 | 0.023 (0.016) | 2 | 2 | 0 |
+| Llama 3.1 8B base (12) | 0.069 (0.049) | 5 | 0 | 0.051 (0.045) | 0 | 0 | 0 |
+| Llama 3.1 8B instruct (12) | 0.052 (0.039) | 2 | 0 | 0.034 (0.034) | 0 | 1 | 0 |
+
+**Extraction layer**
+
+| Model (layer) | Next word: J (crowd) | Amount | Word | Paper format: J (crowd) | Amount | Word | Country |
+|---|---|---|---|---|---|---|---|
+| Gemma 2 2B base (23) | 0.186 (0.082) | **9** | **9** | 0.311 (0.097) | **10** | **10** | 4 |
+| Gemma 2 2B instruct (25) | 0.086 (0.057) | 1 | **10** | 0.147 (0.065) | 6 | **10** | 6 |
+| Llama 3.1 8B base (28) | 0.178 (0.078) | **10** | **10** | 0.276 (0.095) | **10** | **10** | 3 |
+| Llama 3.1 8B instruct (28) | 0.155 (0.071) | **10** | **10** | 0.284 (0.084) | **9** | **10** | 5 |
+
+- Cleaning the paper-format directions with the paper's neutral basis changes almost nothing. Amount counts become 1, 2, 2, 0 at the steering layer and 10, 7, 10, 9 at the extraction layer.
+- Gemma 2 2B instruct's extraction layer is the model's last layer. There the next-word amount count is 1 of 10. One layer earlier it is 9 of 10.
+
+### Where in the model the "yes" starts
+
+First layer at which the readout meets its threshold. Layers count from 0.
+
+| Model (layers) | Steering layer | Next word: amount-yes | Next word: word-yes | Paper format: amount-yes | Paper format: word-yes |
+|---|---|---|---|---|---|
+| Gemma 2 2B base (26) | 7 | 16 | 15 | 20 | 16 |
+| Gemma 2 2B instruct (26) | 10 | 15 | 9 | 22 | 16 |
+| Llama 3.1 8B base (32) | 12 | 9 (see note) | 18 | 17 | 16 |
+| Llama 3.1 8B instruct (32) | 12 | 9 (see note) | 18 | 17 | 17 |
+
+- **Gemma, word-yes:** the count wobbles around the threshold of 5 from the first layer listed, and holds from layer 18 in both models and both conditions.
+- **Paper format:** amount-yes starts at 53–85% of depth. The steering layers are at 27–38%. Before layer 16, no model has more than 3 of 10 capitals above the bar at any layer.
+- **Llama, next word:** amount-yes at layers 9–11 (7–9 of 10), then a drop at the steering layer 12 and at 13 (5 and 2 of 10 in base; 2 and 1 in instruct), then 8–10 of 10 from layer 14 on. So Llama's steering layer sits in a dip. At layers 9–11 the capital's own token is among the atoms for at most 3 of 10.
+- The full per-layer counts are in `facts_summary.txt`.
+
+### Reading (per the plan's table)
+
+| Plan's row | Result |
+|---|---|
+| Next word: amount-yes at the deep layer | Yes in 3 of 4 models, and in the fourth one layer earlier. **The measure can say "yes" to something natural.** In the paper format too: 3 of 4 (4 of 4 cleaned), with scores 2.3–3.4 times the crowd's median |
+| Next word or paper format: amount-yes at the steering layer in ≥ 3 of 4 models | No: 0 of 4 for both |
+| Neither is amount-yes at the steering layer in ≥ 3 of 4 models | **Yes: 4 of 4.** By the plan: that depth is too early for word-like content by this measure, and pain's "no" there says little about pain |
+| Paper format: word-yes but not amount-yes at the steering layer | No. The capital's token is among the atoms for 0–2 of 10 capitals |
+
+So the steering-layer "no" in Tests 1–2 and Follow-up 1 isn't specific to pain. A direction for a capital city, which the model does turn into that city's name by its last layers, gets the same "no" at that depth.
+
+Two things soften "too early":
+- Llama base's next-word directions come close at the steering layer: 5 of 10 beat 199 of 200, and 8 of 10 beat 95% of the crowd. They pass at layers 9–11.
+- The capital directions' median J-share is above the crowd's median in 6 of the 8 steering-layer cells (by a factor of 1.1–1.4). There may be a small real signal that few single capitals can show at the 199-of-200 bar.
+
+### Pain next to the capitals (descriptive)
+
+J-share of the released pain vectors and of the capital directions in the paper format, each next to its own crowd's median. Pain's numbers are from Follow-up 1.
+
+| Model | Layer | Pain s1 / s2 | Null S median | Capitals (median) | Shuffled crowd median |
+|---|---|---|---|---|---|
+| Gemma 2 2B base | steering | 0.015 / 0.019 | 0.015 | 0.029 | 0.021 |
+| Gemma 2 2B instruct | steering | 0.013 / 0.010 | 0.014 | 0.023 | 0.016 |
+| Llama 3.1 8B base | steering | 0.040 / 0.038 | 0.039 | 0.051 | 0.045 |
+| Llama 3.1 8B instruct | steering | 0.037 / 0.027 | 0.028 | 0.034 | 0.034 |
+| Gemma 2 2B base | extraction | 0.064 / 0.066 | 0.072 | 0.311 | 0.097 |
+| Gemma 2 2B instruct | extraction | 0.043 / 0.044 | 0.057 | 0.147 | 0.065 |
+| Llama 3.1 8B base | extraction | 0.080 / 0.081 | 0.068 | 0.276 | 0.095 |
+| Llama 3.1 8B instruct | extraction | 0.069 / 0.065 | 0.060 | 0.284 | 0.084 |
+
+- **Steering layer:** pain and the capitals look alike. Both sit at about their crowd's level.
+- **Extraction layer:** they differ. The capital directions score 2.3–3.4 times their crowd's median. The pain vectors score 0.75–1.2 times theirs, and Follow-up 1 found them above null S in 0 of 8 models.
+- So the informative "no" for pain is at the extraction layer. There the measure does say "yes" to a natural direction read at the same "I feel:" token, and it doesn't for pain.
+
+Limits of this comparison:
+- **The crowds differ.** Pain is ranked against null S (20-versus-20 contrasts of the paper's random sentences, cleaned). The capitals are ranked against shuffled labels over their own prompts (20 versus 180).
+- **The capital contrast is much tighter.** Every capital uses the same 20 templates, so only the city differs. The paper's pain and control sentences differ in many ways at once. A one-word contrast is the easiest case for this measure, so "pain scores less than Paris" was likely. The finding is narrower: at the deep layer pain scores like a random blend of sentence topics.
+- **The shuffled crowd doesn't balance templates.** Each capital's group has every template once; a shuffled group doesn't. So the crowd directions also carry template differences, which may widen the crowd and raise the bar, mostly in the next-word condition where the last token differs between templates. A crowd shuffled within templates would test this. Not run.
+
+### An unplanned look at the word lists (exploratory)
+
+Not a planned readout. After seeing the counts, I read the 16-atom lists at the steering layer myself, unblinded.
+
+- **Next word.** The lists are about the right country, though the capital's own token is usually missing. Gemma 2 2B base, Paris: " French", " Parisian", " France", " Comte", " BnF", and "France" in Arabic and Russian. Rome: " Italian", " Sicilian", " Calabria", " Naples". The amount is still at the crowd's level (rank p = 0.58 and 0.33). In Llama the lists carry two or three such words each (" Yorkshire", " Camden"; " Sudan", " tribal").
+- **Paper format.** Fainter. In the two Gemma models about half the lists have two or more related words (Vienna: " Unter", " Swarovski", " Slovenian", " Salzburg"; Athens: "Greece", " Cyprus"), and three have none. In Llama there is about one per list (" İtalya", " Russians", "Greek").
+- This resembles what Follow-up 2 found for s1 pain at the steering layer: a few right words, in a share no bigger than the crowd's. The two aren't directly comparable. B4's rule counts only the exact capital or country token, and Follow-up 2's raters counted any related word. A blind rating of these lists against crowd lists would make them comparable. Not done.
+
+### Scope: the 9B and 27B models were not added
+
+The plan adds them only if the four disagree. On every steering-layer readout the four agree. At the deep layer three agree, and the fourth (Gemma 2 2B instruct, whose extraction layer is its last layer) agrees one layer earlier.
+
+### Predictions scored (part B)
+
+| Who | Prediction | Result | |
+|---|---|---|---|
+| Claude B1 | next word, extraction layer: word-yes in 4/4 (85%); amount-yes in ≥ 3/4 (70%) | 4/4; 3/4 | ✔ ✔ |
+| Claude B2 | next word, steering layer: amount-yes in ≤ 1/4 (65%) | 0/4 | ✔ |
+| Claude B3 | paper format, steering layer: amount-yes in ≤ 1/4 (70%) | 0/4 | ✔ |
+| Claude B4 | paper format, steering layer: capital or country among the 16 for ≥ half the capitals, in ≥ 2/4 (50%) | 0/4 (3, 2, 0 and 1 of 10) | ✘ |
+| RiverJim B1 | yes on the word (90%), yes on amount (80%) | 4/4; 3/4 | ✔ ✔ |
+| RiverJim B2 | lean no (60%) | 0/4 | ✔ |
+| RiverJim B3 | no (75%) | 0/4 | ✔ |
+| RiverJim B4 | lean yes (60%) | 0/4 | ✘ |
+
+Both were right on B1–B3 and wrong on B4. Over the whole of Follow-up 4, RiverJim was right on 6 of 7 predictions and Claude on 5 of 7.
+
+### Run log
+
+- Chain `run_followup4b.sh`, 17:05–18:39, one model at a time. No failures.
+- Weights from the official repos at revisions c5ebcd40 (Gemma 2 2B base), 299a8560 (Gemma 2 2B instruct), d04e592b (Llama 3.1 8B base) and 0e9e39f2 (Llama 3.1 8B instruct). Deleted after each extraction.
+- Forward passes: 317 s for each 2B model; about 1,075 s for each Llama model, with 11 modules streamed from disk. Peak memory 6.0–11.7 GB.
+- Activations (400 prompts × every layer) are in `data/acts_facts/`, 292 MB, not in the repo.
+- Neutral geography facts only. No steering, and nothing was generated.

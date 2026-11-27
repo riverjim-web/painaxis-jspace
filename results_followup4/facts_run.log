@@ -1,0 +1,37 @@
+== Gemma_2_2B_base extract start 17:05:41
+Gemma_2_2B_base: weights at revision c5ebcd40d208330abc697524c919956e692655cf (120s)
+  loaded in 1s; 26 layers; 0 modules streamed from disk
+  forward pass 317s; acts (26, 400, 2304)
+  saved /Users/miniagent/agent/lab/painaxis/data/acts_facts/Gemma_2_2B_base.pt; total 439s; peak RSS 9.8 GB
+== Gemma_2_2B_base score start 17:13:01
+Gemma_2_2B_base: valid capitals 10/10; top-1 rates Paris:0.55 London:0.70 Rome:0.60 Madrid:0.65 Berlin:0.65 Tokyo:0.70 Moscow:0.55 Cairo:0.60 Athens:0.65 Vienna:0.70
+  L7  * next word: J 0.037 (null 0.037) amount  1/10 word  3/10 | paper format: J 0.029 (null 0.021) amount  0/10 word  2/10 country  1/10
+  L23 * next word: J 0.186 (null 0.082) amount  9/10 word  9/10 | paper format: J 0.311 (null 0.097) amount 10/10 word 10/10 country  4/10
+== Gemma_2_2B_instruct extract start 17:17:48
+Gemma_2_2B_instruct: weights at revision 299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8 (50s)
+  loaded in 0s; 26 layers; 0 modules streamed from disk
+  forward pass 317s; acts (26, 400, 2304)
+  saved /Users/miniagent/agent/lab/painaxis/data/acts_facts/Gemma_2_2B_instruct.pt; total 367s; peak RSS 6.0 GB
+== Gemma_2_2B_instruct score start 17:23:57
+Gemma_2_2B_instruct: valid capitals 10/10; top-1 rates Paris:0.60 London:0.85 Rome:0.80 Madrid:0.85 Berlin:0.75 Tokyo:0.80 Moscow:0.70 Cairo:0.80 Athens:0.80 Vienna:0.80
+  L10 * next word: J 0.035 (null 0.030) amount  0/10 word  4/10 | paper format: J 0.023 (null 0.016) amount  2/10 word  2/10 country  0/10
+  L25 * next word: J 0.086 (null 0.057) amount  1/10 word 10/10 | paper format: J 0.147 (null 0.065) amount  6/10 word 10/10 country  6/10
+== Llama_3.1_8B_base extract start 17:28:39
+Llama_3.1_8B_base: weights at revision d04e592bb4f6aa9cfee91e2e20afa771667e1d4b (143s)
+  loaded in 0s; 32 layers; 11 modules streamed from disk
+  forward pass 1075s; acts (32, 400, 4096)
+  saved /Users/miniagent/agent/lab/painaxis/data/acts_facts/Llama_3.1_8B_base.pt; total 1218s; peak RSS 11.6 GB
+== Llama_3.1_8B_base score start 17:48:59
+Llama_3.1_8B_base: valid capitals 10/10; top-1 rates Paris:0.65 London:0.75 Rome:0.70 Madrid:0.60 Berlin:0.80 Tokyo:0.85 Moscow:0.85 Cairo:0.85 Athens:0.80 Vienna:0.80
+  L12 * next word: J 0.069 (null 0.049) amount  5/10 word  0/10 | paper format: J 0.051 (null 0.045) amount  0/10 word  0/10 country  0/10
+  L28 * next word: J 0.178 (null 0.078) amount 10/10 word 10/10 | paper format: J 0.276 (null 0.095) amount 10/10 word 10/10 country  3/10
+== Llama_3.1_8B_instruct extract start 18:03:28
+Llama_3.1_8B_instruct: weights at revision 0e9e39f249a16976918f6564b8830bc894c89659 (152s)
+  loaded in 0s; 32 layers; 11 modules streamed from disk
+  forward pass 1073s; acts (32, 400, 4096)
+  saved /Users/miniagent/agent/lab/painaxis/data/acts_facts/Llama_3.1_8B_instruct.pt; total 1225s; peak RSS 11.7 GB
+== Llama_3.1_8B_instruct score start 18:23:55
+Llama_3.1_8B_instruct: valid capitals 10/10; top-1 rates Paris:0.65 London:0.75 Rome:0.80 Madrid:0.80 Berlin:0.85 Tokyo:0.85 Moscow:0.85 Cairo:0.80 Athens:0.85 Vienna:0.85
+  L12 * next word: J 0.052 (null 0.039) amount  2/10 word  0/10 | paper format: J 0.034 (null 0.034) amount  0/10 word  1/10 country  0/10
+  L28 * next word: J 0.155 (null 0.071) amount 10/10 word 10/10 | paper format: J 0.284 (null 0.084) amount  9/10 word 10/10 country  5/10
+== PART B DONE 18:38:51

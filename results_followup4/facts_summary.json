@@ -1,0 +1,1978 @@
+{
+ "Gemma_2_2B_base": {
+  "n_valid": 10,
+  "usable": true,
+  "layers": {
+   "steer": {
+    "next_word": {
+     "n_valid": 10,
+     "amount": 1,
+     "word": 3,
+     "country": 5,
+     "either": 6,
+     "amount_yes": false,
+     "word_yes": false,
+     "either_yes": true,
+     "median_J": 0.03683951497077942,
+     "null_median_J": 0.03714
+    },
+    "paper_format": {
+     "n_valid": 10,
+     "amount": 0,
+     "word": 2,
+     "country": 1,
+     "either": 3,
+     "amount_yes": false,
+     "word_yes": false,
+     "either_yes": false,
+     "median_J": 0.028710752725601196,
+     "null_median_J": 0.021365000000000002
+    },
+    "paper_format_cleaned": {
+     "n_valid": 10,
+     "amount": 1,
+     "word": 1,
+     "country": 1,
+     "either": 2,
+     "amount_yes": false,
+     "word_yes": false,
+     "either_yes": false,
+     "median_J": 0.029274433851242065,
+     "null_median_J": 0.02154
+    }
+   },
+   "extraction": {
+    "next_word": {
+     "n_valid": 10,
+     "amount": 9,
+     "word": 9,
+     "country": 0,
+     "either": 9,
+     "amount_yes": true,
+     "word_yes": true,
+     "either_yes": true,
+     "median_J": 0.1859772801399231,
+     "null_median_J": 0.08193
+    },
+    "paper_format": {
+     "n_valid": 10,
+     "amount": 10,
+     "word": 10,
+     "country": 4,
+     "either": 10,
+     "amount_yes": true,
+     "word_yes": true,
+     "either_yes": true,
+     "median_J": 0.3113419711589813,
+     "null_median_J": 0.09694
+    },
+    "paper_format_cleaned": {
+     "n_valid": 10,
+     "amount": 10,
+     "word": 10,
+     "country": 5,
+     "either": 10,
+     "amount_yes": true,
+     "word_yes": true,
+     "either_yes": true,
+     "median_J": 0.3126660883426666,
+     "null_median_J": 0.09814500000000001
+    }
+   }
+  },
+  "curve": {
+   "next_word": [
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "J": 0.010384023189544678,
+     "null_J": 0.050695000000000004
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 5,
+     "J": 0.008408516645431519,
+     "null_J": 0.053849999999999995
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 5,
+     "J": 0.01971656084060669,
+     "null_J": 0.066525
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 5,
+     "J": 0.02161535620689392,
+     "null_J": 0.04438
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 5,
+     "J": 0.029723018407821655,
+     "null_J": 0.04166
+    },
+    {
+     "amount": 0,
+     "word": 1,
+     "country": 4,
+     "J": 0.014350831508636475,
+     "null_J": 0.03615
+    },
+    {
+     "amount": 0,
+     "word": 2,
+     "country": 2,
+     "J": 0.015217870473861694,
+     "null_J": 0.036430000000000004
+    },
+    {
+     "amount": 1,
+     "word": 3,
+     "country": 5,
+     "J": 0.03683951497077942,
+     "null_J": 0.03714
+    },
+    {
+     "amount": 2,
+     "word": 4,
+     "country": 4,
+     "J": 0.055333465337753296,
+     "null_J": 0.03494
+    },
+    {
+     "amount": 3,
+     "word": 4,
+     "country": 4,
+     "J": 0.048597484827041626,
+     "null_J": 0.0316
+    },
+    {
+     "amount": 3,
+     "word": 3,
+     "country": 4,
+     "J": 0.0468880832195282,
+     "null_J": 0.028650000000000002
+    },
+    {
+     "amount": 5,
+     "word": 3,
+     "country": 4,
+     "J": 0.04686248302459717,
+     "null_J": 0.02399
+    },
+    {
+     "amount": 1,
+     "word": 3,
+     "country": 4,
+     "J": 0.04254204034805298,
+     "null_J": 0.023155000000000002
+    },
+    {
+     "amount": 1,
+     "word": 3,
+     "country": 3,
+     "J": 0.0432438850402832,
+     "null_J": 0.025895
+    },
+    {
+     "amount": 3,
+     "word": 3,
+     "country": 3,
+     "J": 0.053983598947525024,
+     "null_J": 0.022565
+    },
+    {
+     "amount": 6,
+     "word": 5,
+     "country": 3,
+     "J": 0.06926006078720093,
+     "null_J": 0.02414
+    },
+    {
+     "amount": 10,
+     "word": 6,
+     "country": 4,
+     "J": 0.11525899171829224,
+     "null_J": 0.028999999999999998
+    },
+    {
+     "amount": 9,
+     "word": 4,
+     "country": 3,
+     "J": 0.11346963047981262,
+     "null_J": 0.033705
+    },
+    {
+     "amount": 10,
+     "word": 9,
+     "country": 2,
+     "J": 0.18821072578430176,
+     "null_J": 0.052224999999999994
+    },
+    {
+     "amount": 10,
+     "word": 9,
+     "country": 3,
+     "J": 0.21075251698493958,
+     "null_J": 0.063525
+    },
+    {
+     "amount": 10,
+     "word": 8,
+     "country": 3,
+     "J": 0.23909786343574524,
+     "null_J": 0.077
+    },
+    {
+     "amount": 10,
+     "word": 7,
+     "country": 3,
+     "J": 0.24896281957626343,
+     "null_J": 0.083715
+    },
+    {
+     "amount": 10,
+     "word": 8,
+     "country": 3,
+     "J": 0.22222337126731873,
+     "null_J": 0.086425
+    },
+    {
+     "amount": 9,
+     "word": 9,
+     "country": 0,
+     "J": 0.1859772801399231,
+     "null_J": 0.08193
+    },
+    {
+     "amount": 8,
+     "word": 10,
+     "country": 1,
+     "J": 0.15800103545188904,
+     "null_J": 0.07879
+    },
+    {
+     "amount": 7,
+     "word": 10,
+     "country": 0,
+     "J": 0.10163316130638123,
+     "null_J": 0.05115
+    }
+   ],
+   "paper_format": [
+    {
+     "amount": 0,
+     "word": 1,
+     "country": 0,
+     "J": 0.009316474199295044,
+     "null_J": 0.01105
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 1,
+     "J": 0.009737968444824219,
+     "null_J": 0.011859999999999999
+    },
+    {
+     "amount": 0,
+     "word": 1,
+     "country": 0,
+     "J": 0.017424792051315308,
+     "null_J": 0.018535
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "J": 0.01690921187400818,
+     "null_J": 0.0186
+    },
+    {
+     "amount": 1,
+     "word": 1,
+     "country": 0,
+     "J": 0.01898398995399475,
+     "null_J": 0.01865
+    },
+    {
+     "amount": 2,
+     "word": 0,
+     "country": 0,
+     "J": 0.017097562551498413,
+     "null_J": 0.017915
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "J": 0.02827438712120056,
+     "null_J": 0.025895
+    },
+    {
+     "amount": 0,
+     "word": 2,
+     "country": 1,
+     "J": 0.028710752725601196,
+     "null_J": 0.021365000000000002
+    },
+    {
+     "amount": 1,
+     "word": 0,
+     "country": 0,
+     "J": 0.026157081127166748,
+     "null_J": 0.021015
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 1,
+     "J": 0.024095624685287476,
+     "null_J": 0.016445
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 1,
+     "J": 0.02559351921081543,
+     "null_J": 0.016675000000000002
+    },
+    {
+     "amount": 1,
+     "word": 0,
+     "country": 0,
+     "J": 0.02164250612258911,
+     "null_J": 0.015165
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "J": 0.02034345269203186,
+     "null_J": 0.01762
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "J": 0.02058809995651245,
+     "null_J": 0.016935
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "J": 0.02628275752067566,
+     "null_J": 0.020155
+    },
+    {
+     "amount": 0,
+     "word": 4,
+     "country": 2,
+     "J": 0.029706478118896484,
+     "null_J": 0.02504
+    },
+    {
+     "amount": 1,
+     "word": 7,
+     "country": 3,
+     "J": 0.04067012667655945,
+     "null_J": 0.02522
+    },
+    {
+     "amount": 0,
+     "word": 3,
+     "country": 4,
+     "J": 0.04488396644592285,
+     "null_J": 0.03465
+    },
+    {
+     "amount": 4,
+     "word": 10,
+     "country": 1,
+     "J": 0.058133333921432495,
+     "null_J": 0.045015
+    },
+    {
+     "amount": 5,
+     "word": 9,
+     "country": 1,
+     "J": 0.0892881453037262,
+     "null_J": 0.055940000000000004
+    },
+    {
+     "amount": 10,
+     "word": 10,
+     "country": 4,
+     "J": 0.18426042795181274,
+     "null_J": 0.067935
+    },
+    {
+     "amount": 9,
+     "word": 10,
+     "country": 3,
+     "J": 0.14599773287773132,
+     "null_J": 0.07085
+    },
+    {
+     "amount": 10,
+     "word": 10,
+     "country": 4,
+     "J": 0.332735151052475,
+     "null_J": 0.099455
+    },
+    {
+     "amount": 10,
+     "word": 10,
+     "country": 4,
+     "J": 0.3113419711589813,
+     "null_J": 0.09694
+    },
+    {
+     "amount": 9,
+     "word": 10,
+     "country": 5,
+     "J": 0.28548097610473633,
+     "null_J": 0.096245
+    },
+    {
+     "amount": 9,
+     "word": 10,
+     "country": 6,
+     "J": 0.1617312729358673,
+     "null_J": 0.06915
+    }
+   ]
+  }
+ },
+ "Gemma_2_2B_instruct": {
+  "n_valid": 10,
+  "usable": true,
+  "layers": {
+   "steer": {
+    "next_word": {
+     "n_valid": 10,
+     "amount": 0,
+     "word": 4,
+     "country": 4,
+     "either": 6,
+     "amount_yes": false,
+     "word_yes": false,
+     "either_yes": true,
+     "median_J": 0.03533530235290527,
+     "null_median_J": 0.030275
+    },
+    "paper_format": {
+     "n_valid": 10,
+     "amount": 2,
+     "word": 2,
+     "country": 0,
+     "either": 2,
+     "amount_yes": false,
+     "word_yes": false,
+     "either_yes": false,
+     "median_J": 0.022777080535888672,
+     "null_median_J": 0.01627
+    },
+    "paper_format_cleaned": {
+     "n_valid": 10,
+     "amount": 2,
+     "word": 1,
+     "country": 0,
+     "either": 1,
+     "amount_yes": false,
+     "word_yes": false,
+     "either_yes": false,
+     "median_J": 0.022848427295684814,
+     "null_median_J": 0.01548
+    }
+   },
+   "extraction": {
+    "next_word": {
+     "n_valid": 10,
+     "amount": 1,
+     "word": 10,
+     "country": 0,
+     "either": 10,
+     "amount_yes": false,
+     "word_yes": true,
+     "either_yes": true,
+     "median_J": 0.08577370643615723,
+     "null_median_J": 0.056615
+    },
+    "paper_format": {
+     "n_valid": 10,
+     "amount": 6,
+     "word": 10,
+     "country": 6,
+     "either": 10,
+     "amount_yes": false,
+     "word_yes": true,
+     "either_yes": true,
+     "median_J": 0.1474767029285431,
+     "null_median_J": 0.064855
+    },
+    "paper_format_cleaned": {
+     "n_valid": 10,
+     "amount": 7,
+     "word": 10,
+     "country": 5,
+     "either": 10,
+     "amount_yes": true,
+     "word_yes": true,
+     "either_yes": true,
+     "median_J": 0.14746445417404175,
+     "null_median_J": 0.06748
+    }
+   }
+  },
+  "curve": {
+   "next_word": [
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 2,
+     "J": 0.011875122785568237,
+     "null_J": 0.054669999999999996
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 5,
+     "J": 0.013826072216033936,
+     "null_J": 0.05401
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 6,
+     "J": 0.03508076071739197,
+     "null_J": 0.069955
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 8,
+     "J": 0.02979886531829834,
+     "null_J": 0.045715
+    },
+    {
+     "amount": 0,
+     "word": 2,
+     "country": 5,
+     "J": 0.03554755449295044,
+     "null_J": 0.042515
+    },
+    {
+     "amount": 0,
+     "word": 1,
+     "country": 4,
+     "J": 0.01208522915840149,
+     "null_J": 0.03508
+    },
+    {
+     "amount": 0,
+     "word": 2,
+     "country": 1,
+     "J": 0.014643162488937378,
+     "null_J": 0.03735
+    },
+    {
+     "amount": 0,
+     "word": 3,
+     "country": 5,
+     "J": 0.03874361515045166,
+     "null_J": 0.042715
+    },
+    {
+     "amount": 1,
+     "word": 3,
+     "country": 4,
+     "J": 0.04822242259979248,
+     "null_J": 0.039029999999999995
+    },
+    {
+     "amount": 0,
+     "word": 5,
+     "country": 4,
+     "J": 0.04099765419960022,
+     "null_J": 0.03562
+    },
+    {
+     "amount": 0,
+     "word": 4,
+     "country": 4,
+     "J": 0.03533530235290527,
+     "null_J": 0.030275
+    },
+    {
+     "amount": 0,
+     "word": 2,
+     "country": 4,
+     "J": 0.034757256507873535,
+     "null_J": 0.026915
+    },
+    {
+     "amount": 0,
+     "word": 5,
+     "country": 4,
+     "J": 0.031362444162368774,
+     "null_J": 0.025785000000000002
+    },
+    {
+     "amount": 1,
+     "word": 2,
+     "country": 3,
+     "J": 0.029410064220428467,
+     "null_J": 0.024725
+    },
+    {
+     "amount": 1,
+     "word": 3,
+     "country": 4,
+     "J": 0.03297153115272522,
+     "null_J": 0.026715
+    },
+    {
+     "amount": 9,
+     "word": 3,
+     "country": 6,
+     "J": 0.06479001045227051,
+     "null_J": 0.030715
+    },
+    {
+     "amount": 10,
+     "word": 3,
+     "country": 7,
+     "J": 0.11286118626594543,
+     "null_J": 0.031755000000000005
+    },
+    {
+     "amount": 9,
+     "word": 4,
+     "country": 5,
+     "J": 0.1159677505493164,
+     "null_J": 0.03605
+    },
+    {
+     "amount": 10,
+     "word": 9,
+     "country": 4,
+     "J": 0.1825370192527771,
+     "null_J": 0.048695
+    },
+    {
+     "amount": 10,
+     "word": 8,
+     "country": 7,
+     "J": 0.2034517228603363,
+     "null_J": 0.0539
+    },
+    {
+     "amount": 10,
+     "word": 9,
+     "country": 5,
+     "J": 0.20159664750099182,
+     "null_J": 0.064585
+    },
+    {
+     "amount": 10,
+     "word": 9,
+     "country": 7,
+     "J": 0.2030528485774994,
+     "null_J": 0.06520000000000001
+    },
+    {
+     "amount": 10,
+     "word": 10,
+     "country": 10,
+     "J": 0.15767744183540344,
+     "null_J": 0.051485
+    },
+    {
+     "amount": 9,
+     "word": 10,
+     "country": 6,
+     "J": 0.13666969537734985,
+     "null_J": 0.04738
+    },
+    {
+     "amount": 9,
+     "word": 10,
+     "country": 3,
+     "J": 0.1037135124206543,
+     "null_J": 0.04181
+    },
+    {
+     "amount": 1,
+     "word": 10,
+     "country": 0,
+     "J": 0.08577370643615723,
+     "null_J": 0.056615
+    }
+   ],
+   "paper_format": [
+    {
+     "amount": 0,
+     "word": 1,
+     "country": 0,
+     "J": 0.012950152158737183,
+     "null_J": 0.011495
+    },
+    {
+     "amount": 0,
+     "word": 1,
+     "country": 0,
+     "J": 0.013557255268096924,
+     "null_J": 0.012475
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 1,
+     "J": 0.022103548049926758,
+     "null_J": 0.02233
+    },
+    {
+     "amount": 0,
+     "word": 1,
+     "country": 0,
+     "J": 0.023115575313568115,
+     "null_J": 0.020014999999999998
+    },
+    {
+     "amount": 1,
+     "word": 0,
+     "country": 0,
+     "J": 0.024817347526550293,
+     "null_J": 0.02176
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "J": 0.022853821516036987,
+     "null_J": 0.01681
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "J": 0.021235376596450806,
+     "null_J": 0.02153
+    },
+    {
+     "amount": 1,
+     "word": 3,
+     "country": 2,
+     "J": 0.03288927674293518,
+     "null_J": 0.018314999999999998
+    },
+    {
+     "amount": 0,
+     "word": 2,
+     "country": 1,
+     "J": 0.024389445781707764,
+     "null_J": 0.017305
+    },
+    {
+     "amount": 2,
+     "word": 2,
+     "country": 1,
+     "J": 0.029127925634384155,
+     "null_J": 0.016875
+    },
+    {
+     "amount": 2,
+     "word": 2,
+     "country": 0,
+     "J": 0.022777080535888672,
+     "null_J": 0.01627
+    },
+    {
+     "amount": 3,
+     "word": 1,
+     "country": 0,
+     "J": 0.019838929176330566,
+     "null_J": 0.014415
+    },
+    {
+     "amount": 0,
+     "word": 2,
+     "country": 1,
+     "J": 0.017990082502365112,
+     "null_J": 0.015189999999999999
+    },
+    {
+     "amount": 2,
+     "word": 1,
+     "country": 0,
+     "J": 0.019760429859161377,
+     "null_J": 0.01867
+    },
+    {
+     "amount": 1,
+     "word": 0,
+     "country": 0,
+     "J": 0.021104365587234497,
+     "null_J": 0.019825000000000002
+    },
+    {
+     "amount": 1,
+     "word": 0,
+     "country": 3,
+     "J": 0.025179952383041382,
+     "null_J": 0.023960000000000002
+    },
+    {
+     "amount": 4,
+     "word": 5,
+     "country": 4,
+     "J": 0.05084192752838135,
+     "null_J": 0.027165
+    },
+    {
+     "amount": 1,
+     "word": 2,
+     "country": 4,
+     "J": 0.05295804142951965,
+     "null_J": 0.033895
+    },
+    {
+     "amount": 0,
+     "word": 5,
+     "country": 2,
+     "J": 0.06789112091064453,
+     "null_J": 0.04587
+    },
+    {
+     "amount": 0,
+     "word": 5,
+     "country": 3,
+     "J": 0.07643523812294006,
+     "null_J": 0.050705
+    },
+    {
+     "amount": 4,
+     "word": 8,
+     "country": 4,
+     "J": 0.11014699935913086,
+     "null_J": 0.05244
+    },
+    {
+     "amount": 4,
+     "word": 9,
+     "country": 3,
+     "J": 0.08320114016532898,
+     "null_J": 0.05219
+    },
+    {
+     "amount": 9,
+     "word": 10,
+     "country": 8,
+     "J": 0.2320127785205841,
+     "null_J": 0.056845
+    },
+    {
+     "amount": 9,
+     "word": 10,
+     "country": 9,
+     "J": 0.24215185642242432,
+     "null_J": 0.06013
+    },
+    {
+     "amount": 9,
+     "word": 10,
+     "country": 8,
+     "J": 0.20492202043533325,
+     "null_J": 0.05117
+    },
+    {
+     "amount": 6,
+     "word": 10,
+     "country": 6,
+     "J": 0.1474767029285431,
+     "null_J": 0.064855
+    }
+   ]
+  }
+ },
+ "Llama_3.1_8B_base": {
+  "n_valid": 10,
+  "usable": true,
+  "layers": {
+   "steer": {
+    "next_word": {
+     "n_valid": 10,
+     "amount": 5,
+     "word": 0,
+     "country": 1,
+     "either": 1,
+     "amount_yes": false,
+     "word_yes": false,
+     "either_yes": false,
+     "median_J": 0.06915205717086792,
+     "null_median_J": 0.048625
+    },
+    "paper_format": {
+     "n_valid": 10,
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "either": 0,
+     "amount_yes": false,
+     "word_yes": false,
+     "either_yes": false,
+     "median_J": 0.05145016312599182,
+     "null_median_J": 0.04521
+    },
+    "paper_format_cleaned": {
+     "n_valid": 10,
+     "amount": 2,
+     "word": 0,
+     "country": 0,
+     "either": 0,
+     "amount_yes": false,
+     "word_yes": false,
+     "either_yes": false,
+     "median_J": 0.05110424757003784,
+     "null_median_J": 0.04265
+    }
+   },
+   "extraction": {
+    "next_word": {
+     "n_valid": 10,
+     "amount": 10,
+     "word": 10,
+     "country": 2,
+     "either": 10,
+     "amount_yes": true,
+     "word_yes": true,
+     "either_yes": true,
+     "median_J": 0.17759767174720764,
+     "null_median_J": 0.077695
+    },
+    "paper_format": {
+     "n_valid": 10,
+     "amount": 10,
+     "word": 10,
+     "country": 3,
+     "either": 10,
+     "amount_yes": true,
+     "word_yes": true,
+     "either_yes": true,
+     "median_J": 0.27562031149864197,
+     "null_median_J": 0.095495
+    },
+    "paper_format_cleaned": {
+     "n_valid": 10,
+     "amount": 10,
+     "word": 10,
+     "country": 3,
+     "either": 10,
+     "amount_yes": true,
+     "word_yes": true,
+     "either_yes": true,
+     "median_J": 0.28093603253364563,
+     "null_median_J": 0.09564500000000001
+    }
+   }
+  },
+  "curve": {
+   "next_word": [
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "J": 0.016461849212646484,
+     "null_J": 0.03492
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "J": 0.007284432649612427,
+     "null_J": 0.02624
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "J": 0.010873138904571533,
+     "null_J": 0.029475
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 1,
+     "J": 0.017434000968933105,
+     "null_J": 0.027729999999999998
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 1,
+     "J": 0.014546513557434082,
+     "null_J": 0.030350000000000002
+    },
+    {
+     "amount": 1,
+     "word": 0,
+     "country": 2,
+     "J": 0.028635919094085693,
+     "null_J": 0.03255
+    },
+    {
+     "amount": 6,
+     "word": 1,
+     "country": 1,
+     "J": 0.0480002760887146,
+     "null_J": 0.034325
+    },
+    {
+     "amount": 3,
+     "word": 1,
+     "country": 2,
+     "J": 0.04234212636947632,
+     "null_J": 0.03473
+    },
+    {
+     "amount": 6,
+     "word": 2,
+     "country": 1,
+     "J": 0.06294572353363037,
+     "null_J": 0.04073
+    },
+    {
+     "amount": 9,
+     "word": 3,
+     "country": 1,
+     "J": 0.0713532567024231,
+     "null_J": 0.03816
+    },
+    {
+     "amount": 9,
+     "word": 1,
+     "country": 1,
+     "J": 0.07525426149368286,
+     "null_J": 0.03955
+    },
+    {
+     "amount": 8,
+     "word": 0,
+     "country": 0,
+     "J": 0.07450750470161438,
+     "null_J": 0.0422
+    },
+    {
+     "amount": 5,
+     "word": 0,
+     "country": 1,
+     "J": 0.06915205717086792,
+     "null_J": 0.048625
+    },
+    {
+     "amount": 2,
+     "word": 0,
+     "country": 2,
+     "J": 0.07172796130180359,
+     "null_J": 0.05033
+    },
+    {
+     "amount": 10,
+     "word": 1,
+     "country": 1,
+     "J": 0.15908026695251465,
+     "null_J": 0.05276
+    },
+    {
+     "amount": 10,
+     "word": 2,
+     "country": 2,
+     "J": 0.1614111363887787,
+     "null_J": 0.052110000000000004
+    },
+    {
+     "amount": 10,
+     "word": 1,
+     "country": 2,
+     "J": 0.17480793595314026,
+     "null_J": 0.05793
+    },
+    {
+     "amount": 10,
+     "word": 3,
+     "country": 1,
+     "J": 0.22565752267837524,
+     "null_J": 0.06787000000000001
+    },
+    {
+     "amount": 10,
+     "word": 5,
+     "country": 1,
+     "J": 0.22963842749595642,
+     "null_J": 0.07044
+    },
+    {
+     "amount": 10,
+     "word": 7,
+     "country": 1,
+     "J": 0.23087915778160095,
+     "null_J": 0.074635
+    },
+    {
+     "amount": 10,
+     "word": 8,
+     "country": 2,
+     "J": 0.2684425711631775,
+     "null_J": 0.086615
+    },
+    {
+     "amount": 10,
+     "word": 5,
+     "country": 5,
+     "J": 0.2611459195613861,
+     "null_J": 0.08904000000000001
+    },
+    {
+     "amount": 10,
+     "word": 7,
+     "country": 2,
+     "J": 0.24191418290138245,
+     "null_J": 0.095865
+    },
+    {
+     "amount": 10,
+     "word": 6,
+     "country": 3,
+     "J": 0.2312423586845398,
+     "null_J": 0.08940000000000001
+    },
+    {
+     "amount": 10,
+     "word": 8,
+     "country": 5,
+     "J": 0.25454556941986084,
+     "null_J": 0.09453500000000001
+    },
+    {
+     "amount": 10,
+     "word": 8,
+     "country": 5,
+     "J": 0.230066180229187,
+     "null_J": 0.09425
+    },
+    {
+     "amount": 10,
+     "word": 8,
+     "country": 3,
+     "J": 0.21827489137649536,
+     "null_J": 0.09193499999999999
+    },
+    {
+     "amount": 10,
+     "word": 10,
+     "country": 3,
+     "J": 0.19415786862373352,
+     "null_J": 0.08357500000000001
+    },
+    {
+     "amount": 10,
+     "word": 10,
+     "country": 2,
+     "J": 0.17759767174720764,
+     "null_J": 0.077695
+    },
+    {
+     "amount": 10,
+     "word": 10,
+     "country": 1,
+     "J": 0.16846492886543274,
+     "null_J": 0.068355
+    },
+    {
+     "amount": 10,
+     "word": 10,
+     "country": 0,
+     "J": 0.16929906606674194,
+     "null_J": 0.074865
+    },
+    {
+     "amount": 10,
+     "word": 9,
+     "country": 5,
+     "J": 0.1901189386844635,
+     "null_J": 0.07532
+    }
+   ],
+   "paper_format": [
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "J": 0.019404172897338867,
+     "null_J": 0.019979999999999998
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "J": 0.020369231700897217,
+     "null_J": 0.021554999999999998
+    },
+    {
+     "amount": 2,
+     "word": 0,
+     "country": 0,
+     "J": 0.02970278263092041,
+     "null_J": 0.02796
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "J": 0.0178128182888031,
+     "null_J": 0.02062
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "J": 0.01963701844215393,
+     "null_J": 0.019815
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "J": 0.02069544792175293,
+     "null_J": 0.02016
+    },
+    {
+     "amount": 1,
+     "word": 0,
+     "country": 0,
+     "J": 0.028414368629455566,
+     "null_J": 0.023039999999999998
+    },
+    {
+     "amount": 3,
+     "word": 0,
+     "country": 0,
+     "J": 0.02982202172279358,
+     "null_J": 0.024925
+    },
+    {
+     "amount": 2,
+     "word": 1,
+     "country": 0,
+     "J": 0.03756380081176758,
+     "null_J": 0.032005
+    },
+    {
+     "amount": 2,
+     "word": 1,
+     "country": 0,
+     "J": 0.03549167513847351,
+     "null_J": 0.03116
+    },
+    {
+     "amount": 2,
+     "word": 1,
+     "country": 0,
+     "J": 0.0400223433971405,
+     "null_J": 0.03144
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "J": 0.0431160032749176,
+     "null_J": 0.03789
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "J": 0.05145016312599182,
+     "null_J": 0.04521
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "J": 0.05215644836425781,
+     "null_J": 0.047645
+    },
+    {
+     "amount": 0,
+     "word": 1,
+     "country": 0,
+     "J": 0.05809146165847778,
+     "null_J": 0.055819999999999995
+    },
+    {
+     "amount": 0,
+     "word": 1,
+     "country": 1,
+     "J": 0.06343105435371399,
+     "null_J": 0.056955000000000006
+    },
+    {
+     "amount": 5,
+     "word": 5,
+     "country": 1,
+     "J": 0.09158647060394287,
+     "null_J": 0.06468499999999999
+    },
+    {
+     "amount": 9,
+     "word": 7,
+     "country": 0,
+     "J": 0.16583195328712463,
+     "null_J": 0.07561
+    },
+    {
+     "amount": 10,
+     "word": 9,
+     "country": 0,
+     "J": 0.17419353127479553,
+     "null_J": 0.07574
+    },
+    {
+     "amount": 10,
+     "word": 9,
+     "country": 1,
+     "J": 0.1801198124885559,
+     "null_J": 0.07935500000000001
+    },
+    {
+     "amount": 10,
+     "word": 8,
+     "country": 1,
+     "J": 0.19665732979774475,
+     "null_J": 0.08479
+    },
+    {
+     "amount": 9,
+     "word": 8,
+     "country": 2,
+     "J": 0.1995323896408081,
+     "null_J": 0.09021
+    },
+    {
+     "amount": 10,
+     "word": 8,
+     "country": 1,
+     "J": 0.1961580514907837,
+     "null_J": 0.089825
+    },
+    {
+     "amount": 9,
+     "word": 8,
+     "country": 1,
+     "J": 0.2174159288406372,
+     "null_J": 0.09326000000000001
+    },
+    {
+     "amount": 10,
+     "word": 8,
+     "country": 2,
+     "J": 0.2771354615688324,
+     "null_J": 0.107125
+    },
+    {
+     "amount": 10,
+     "word": 9,
+     "country": 2,
+     "J": 0.28496113419532776,
+     "null_J": 0.110595
+    },
+    {
+     "amount": 10,
+     "word": 9,
+     "country": 3,
+     "J": 0.2851835787296295,
+     "null_J": 0.10677500000000001
+    },
+    {
+     "amount": 10,
+     "word": 10,
+     "country": 2,
+     "J": 0.30976712703704834,
+     "null_J": 0.107515
+    },
+    {
+     "amount": 10,
+     "word": 10,
+     "country": 3,
+     "J": 0.27562031149864197,
+     "null_J": 0.095495
+    },
+    {
+     "amount": 10,
+     "word": 10,
+     "country": 5,
+     "J": 0.24617618322372437,
+     "null_J": 0.08578
+    },
+    {
+     "amount": 9,
+     "word": 10,
+     "country": 4,
+     "J": 0.24133571982383728,
+     "null_J": 0.08754
+    },
+    {
+     "amount": 7,
+     "word": 9,
+     "country": 7,
+     "J": 0.19793730974197388,
+     "null_J": 0.07624
+    }
+   ]
+  }
+ },
+ "Llama_3.1_8B_instruct": {
+  "n_valid": 10,
+  "usable": true,
+  "layers": {
+   "steer": {
+    "next_word": {
+     "n_valid": 10,
+     "amount": 2,
+     "word": 0,
+     "country": 2,
+     "either": 2,
+     "amount_yes": false,
+     "word_yes": false,
+     "either_yes": false,
+     "median_J": 0.05159872770309448,
+     "null_median_J": 0.03902
+    },
+    "paper_format": {
+     "n_valid": 10,
+     "amount": 0,
+     "word": 1,
+     "country": 0,
+     "either": 1,
+     "amount_yes": false,
+     "word_yes": false,
+     "either_yes": false,
+     "median_J": 0.03441992402076721,
+     "null_median_J": 0.034265000000000004
+    },
+    "paper_format_cleaned": {
+     "n_valid": 10,
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "either": 0,
+     "amount_yes": false,
+     "word_yes": false,
+     "either_yes": false,
+     "median_J": 0.0322624146938324,
+     "null_median_J": 0.03301
+    }
+   },
+   "extraction": {
+    "next_word": {
+     "n_valid": 10,
+     "amount": 10,
+     "word": 10,
+     "country": 4,
+     "either": 10,
+     "amount_yes": true,
+     "word_yes": true,
+     "either_yes": true,
+     "median_J": 0.15490299463272095,
+     "null_median_J": 0.07069500000000001
+    },
+    "paper_format": {
+     "n_valid": 10,
+     "amount": 9,
+     "word": 10,
+     "country": 5,
+     "either": 10,
+     "amount_yes": true,
+     "word_yes": true,
+     "either_yes": true,
+     "median_J": 0.28439462184906006,
+     "null_median_J": 0.084365
+    },
+    "paper_format_cleaned": {
+     "n_valid": 10,
+     "amount": 9,
+     "word": 10,
+     "country": 4,
+     "either": 10,
+     "amount_yes": true,
+     "word_yes": true,
+     "either_yes": true,
+     "median_J": 0.2903349697589874,
+     "null_median_J": 0.085735
+    }
+   }
+  },
+  "curve": {
+   "next_word": [
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "J": 0.01634553074836731,
+     "null_J": 0.035915
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "J": 0.007145583629608154,
+     "null_J": 0.028365
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "J": 0.010677903890609741,
+     "null_J": 0.030699999999999998
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 1,
+     "J": 0.01579415798187256,
+     "null_J": 0.028310000000000002
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 2,
+     "J": 0.013448089361190796,
+     "null_J": 0.02972
+    },
+    {
+     "amount": 1,
+     "word": 0,
+     "country": 0,
+     "J": 0.02576199173927307,
+     "null_J": 0.032189999999999996
+    },
+    {
+     "amount": 4,
+     "word": 0,
+     "country": 2,
+     "J": 0.04508599638938904,
+     "null_J": 0.03094
+    },
+    {
+     "amount": 2,
+     "word": 0,
+     "country": 2,
+     "J": 0.03502178192138672,
+     "null_J": 0.031075
+    },
+    {
+     "amount": 4,
+     "word": 0,
+     "country": 3,
+     "J": 0.0530981719493866,
+     "null_J": 0.0349
+    },
+    {
+     "amount": 9,
+     "word": 1,
+     "country": 1,
+     "J": 0.06013867259025574,
+     "null_J": 0.033635
+    },
+    {
+     "amount": 8,
+     "word": 0,
+     "country": 0,
+     "J": 0.05683860182762146,
+     "null_J": 0.03254
+    },
+    {
+     "amount": 7,
+     "word": 0,
+     "country": 1,
+     "J": 0.05817413330078125,
+     "null_J": 0.033025
+    },
+    {
+     "amount": 2,
+     "word": 0,
+     "country": 2,
+     "J": 0.05159872770309448,
+     "null_J": 0.03902
+    },
+    {
+     "amount": 1,
+     "word": 0,
+     "country": 2,
+     "J": 0.05043274164199829,
+     "null_J": 0.0373
+    },
+    {
+     "amount": 9,
+     "word": 2,
+     "country": 1,
+     "J": 0.08976981043815613,
+     "null_J": 0.040445
+    },
+    {
+     "amount": 8,
+     "word": 2,
+     "country": 2,
+     "J": 0.09603866934776306,
+     "null_J": 0.039889999999999995
+    },
+    {
+     "amount": 10,
+     "word": 3,
+     "country": 1,
+     "J": 0.1336841583251953,
+     "null_J": 0.043859999999999996
+    },
+    {
+     "amount": 10,
+     "word": 3,
+     "country": 3,
+     "J": 0.20227369666099548,
+     "null_J": 0.05433
+    },
+    {
+     "amount": 10,
+     "word": 7,
+     "country": 4,
+     "J": 0.20930704474449158,
+     "null_J": 0.055665000000000006
+    },
+    {
+     "amount": 10,
+     "word": 7,
+     "country": 3,
+     "J": 0.21339237689971924,
+     "null_J": 0.06332499999999999
+    },
+    {
+     "amount": 10,
+     "word": 9,
+     "country": 4,
+     "J": 0.2403140664100647,
+     "null_J": 0.07452
+    },
+    {
+     "amount": 10,
+     "word": 6,
+     "country": 6,
+     "J": 0.24957874417304993,
+     "null_J": 0.07551
+    },
+    {
+     "amount": 10,
+     "word": 8,
+     "country": 5,
+     "J": 0.22885873913764954,
+     "null_J": 0.084145
+    },
+    {
+     "amount": 10,
+     "word": 10,
+     "country": 3,
+     "J": 0.21610760688781738,
+     "null_J": 0.07692
+    },
+    {
+     "amount": 10,
+     "word": 8,
+     "country": 4,
+     "J": 0.23166406154632568,
+     "null_J": 0.08078
+    },
+    {
+     "amount": 10,
+     "word": 9,
+     "country": 3,
+     "J": 0.21450188755989075,
+     "null_J": 0.081005
+    },
+    {
+     "amount": 10,
+     "word": 9,
+     "country": 5,
+     "J": 0.19732961058616638,
+     "null_J": 0.08166
+    },
+    {
+     "amount": 10,
+     "word": 10,
+     "country": 2,
+     "J": 0.17352420091629028,
+     "null_J": 0.07302
+    },
+    {
+     "amount": 10,
+     "word": 10,
+     "country": 4,
+     "J": 0.15490299463272095,
+     "null_J": 0.07069500000000001
+    },
+    {
+     "amount": 10,
+     "word": 10,
+     "country": 3,
+     "J": 0.15207374095916748,
+     "null_J": 0.06439
+    },
+    {
+     "amount": 10,
+     "word": 10,
+     "country": 1,
+     "J": 0.1584932506084442,
+     "null_J": 0.07197999999999999
+    },
+    {
+     "amount": 9,
+     "word": 9,
+     "country": 6,
+     "J": 0.17980915307998657,
+     "null_J": 0.076625
+    }
+   ],
+   "paper_format": [
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "J": 0.01653069257736206,
+     "null_J": 0.0184
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "J": 0.018344789743423462,
+     "null_J": 0.023135
+    },
+    {
+     "amount": 2,
+     "word": 0,
+     "country": 0,
+     "J": 0.02626398205757141,
+     "null_J": 0.02685
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "J": 0.018693506717681885,
+     "null_J": 0.020985
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "J": 0.018634140491485596,
+     "null_J": 0.019565
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "J": 0.02024957537651062,
+     "null_J": 0.019909999999999997
+    },
+    {
+     "amount": 1,
+     "word": 0,
+     "country": 0,
+     "J": 0.023072391748428345,
+     "null_J": 0.021575
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "J": 0.02531224489212036,
+     "null_J": 0.02198
+    },
+    {
+     "amount": 1,
+     "word": 0,
+     "country": 0,
+     "J": 0.029569000005722046,
+     "null_J": 0.02458
+    },
+    {
+     "amount": 2,
+     "word": 0,
+     "country": 0,
+     "J": 0.03279027342796326,
+     "null_J": 0.026705
+    },
+    {
+     "amount": 2,
+     "word": 0,
+     "country": 0,
+     "J": 0.0323997437953949,
+     "null_J": 0.02677
+    },
+    {
+     "amount": 1,
+     "word": 0,
+     "country": 0,
+     "J": 0.031090646982192993,
+     "null_J": 0.02858
+    },
+    {
+     "amount": 0,
+     "word": 1,
+     "country": 0,
+     "J": 0.03441992402076721,
+     "null_J": 0.034265000000000004
+    },
+    {
+     "amount": 1,
+     "word": 0,
+     "country": 0,
+     "J": 0.03677049279212952,
+     "null_J": 0.036795
+    },
+    {
+     "amount": 0,
+     "word": 0,
+     "country": 0,
+     "J": 0.04362085461616516,
+     "null_J": 0.04337
+    },
+    {
+     "amount": 0,
+     "word": 1,
+     "country": 0,
+     "J": 0.050686150789260864,
+     "null_J": 0.04496
+    },
+    {
+     "amount": 4,
+     "word": 1,
+     "country": 2,
+     "J": 0.06956973671913147,
+     "null_J": 0.047674999999999995
+    },
+    {
+     "amount": 10,
+     "word": 7,
+     "country": 2,
+     "J": 0.14066481590270996,
+     "null_J": 0.059899999999999995
+    },
+    {
+     "amount": 10,
+     "word": 6,
+     "country": 2,
+     "J": 0.13397982716560364,
+     "null_J": 0.061295
+    },
+    {
+     "amount": 10,
+     "word": 6,
+     "country": 4,
+     "J": 0.13283732533454895,
+     "null_J": 0.06278500000000001
+    },
+    {
+     "amount": 9,
+     "word": 5,
+     "country": 4,
+     "J": 0.15172380208969116,
+     "null_J": 0.066525
+    },
+    {
+     "amount": 9,
+     "word": 6,
+     "country": 3,
+     "J": 0.14922624826431274,
+     "null_J": 0.071005
+    },
+    {
+     "amount": 9,
+     "word": 7,
+     "country": 4,
+     "J": 0.1438179314136505,
+     "null_J": 0.0753
+    },
+    {
+     "amount": 8,
+     "word": 7,
+     "country": 4,
+     "J": 0.16412138938903809,
+     "null_J": 0.07713500000000001
+    },
+    {
+     "amount": 10,
+     "word": 9,
+     "country": 6,
+     "J": 0.23960930109024048,
+     "null_J": 0.085505
+    },
+    {
+     "amount": 10,
+     "word": 10,
+     "country": 4,
+     "J": 0.24546575546264648,
+     "null_J": 0.086995
+    },
+    {
+     "amount": 10,
+     "word": 9,
+     "country": 2,
+     "J": 0.24583593010902405,
+     "null_J": 0.08868999999999999
+    },
+    {
+     "amount": 9,
+     "word": 10,
+     "country": 5,
+     "J": 0.308388352394104,
+     "null_J": 0.094235
+    },
+    {
+     "amount": 9,
+     "word": 10,
+     "country": 5,
+     "J": 0.28439462184906006,
+     "null_J": 0.084365
+    },
+    {
+     "amount": 10,
+     "word": 10,
+     "country": 8,
+     "J": 0.2538659870624542,
+     "null_J": 0.07705999999999999
+    },
+    {
+     "amount": 9,
+     "word": 10,
+     "country": 8,
+     "J": 0.25505152344703674,
+     "null_J": 0.083005
+    },
+    {
+     "amount": 9,
+     "word": 9,
+     "country": 7,
+     "J": 0.21755510568618774,
+     "null_J": 0.079185
+    }
+   ]
+  }
+ }
+}
